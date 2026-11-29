@@ -3,7 +3,7 @@ on:
   schedule: [{cron: "0 11 * * *"}]
   workflow_dispatch:
   push:
-    paths: ["page.txt", "data/refresh.txt"]
+    paths: ["page.txt", "**/page.txt", "data/refresh.txt"]
 permissions: {contents: write}
 concurrency: {group: rebuild, cancel-in-progress: false}
 jobs:
@@ -17,5 +17,12 @@ jobs:
       - run: python build.py
       - run: |
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add -A && (git commit -m "Update" || true)
-          git pull --rebase && git push
+          git add -A
+          git commit -m "Update" || exit 0          # nothing changed: nothing to push
+          for i in 1 2 3 4 5; do
+            # docs/index.html is generated, so if it clashes with a newer copy, keep ours
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

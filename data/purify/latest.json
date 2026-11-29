@@ -1,0 +1,153 @@
+{
+ "guild": "Purify",
+ "server": "bera",
+ "source": "https://mapleidle.gg/guild/bera/Purify",
+ "updated": "2026-11-29",
+ "members": [
+  {
+   "rank": 1,
+   "name": "WabbiSabbi",
+   "class": "Night Lord",
+   "role": "",
+   "level": 114,
+   "cp_text": "7AA 146T",
+   "cp": 7146
+  },
+  {
+   "rank": 2,
+   "name": "DeepenCider",
+   "class": "Bowmaster",
+   "role": "",
+   "level": 114,
+   "cp_text": "4AA 600T",
+   "cp": 4600
+  },
+  {
+   "rank": 3,
+   "name": "KirasDaad",
+   "class": "Paladin",
+   "role": "",
+   "level": 114,
+   "cp_text": "4AA 261T",
+   "cp": 4261
+  },
+  {
+   "rank": 4,
+   "name": "jovfjovf",
+   "class": "Marksman",
+   "role": "",
+   "level": 113,
+   "cp_text": "3AA 699T",
+   "cp": 3699
+  },
+  {
+   "rank": 5,
+   "name": "KremePiePro",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 112,
+   "cp_text": "3AA 549T",
+   "cp": 3549
+  },
+  {
+   "rank": 6,
+   "name": "Iquy",
+   "class": "Night Lord",
+   "role": "",
+   "level": 111,
+   "cp_text": "3AA 137T",
+   "cp": 3137
+  },
+  {
+   "rank": 7,
+   "name": "JustHarry",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 113,
+   "cp_text": "2AA 855T",
+   "cp": 2855
+  },
+  {
+   "rank": 8,
+   "name": "Baucer",
+   "class": "Night Lord",
+   "role": "",
+   "level": 113,
+   "cp_text": "2AA 471T",
+   "cp": 2471
+  },
+  {
+   "rank": 9,
+   "name": "Turtleclurp",
+   "class": "Night Lord",
+   "role": "",
+   "level": 111,
+   "cp_text": "2AA 370T",
+   "cp": 2370
+  },
+  {
+   "rank": 10,
+   "name": "aokun",
+   "class": "Bishop",
+   "role": "",
+   "level": 111,
+   "cp_text": "2AA 273T",
+   "cp": 2273
+  },
+  {
+   "rank": 11,
+   "name": "delsonpls",
+   "class": "Bishop",
+   "role": "",
+   "level": 113,
+   "cp_text": "1AA 655T",
+   "cp": 1655
+  },
+  {
+   "rank": 12,
+   "name": "Fgts",
+   "class": "Marksman",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 570T",
+   "cp": 1570
+  },
+  {
+   "rank": 13,
+   "name": "XSIV",
+   "class": "Shadower",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 381T",
+   "cp": 1381
+  },
+  {
+   "rank": 14,
+   "name": "birkenstalk",
+   "class": "Ice/Lightning Mage",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 258T",
+   "cp": 1258
+  },
+  {
+   "rank": 15,
+   "name": "FatherGreeb",
+   "class": "Ice/Lightning Mage",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 190T",
+   "cp": 1190
+  },
+  {
+   "rank": 16,
+   "name": "DBreak",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 74T",
+   "cp": 1074
+  }
+ ],
+ "page_hash": "86cb3823e933abcd65f5a65c16017f3a9a8b9a4b19dcc17577b6635093f8d4f7"
+}

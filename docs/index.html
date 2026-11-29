@@ -7,7 +7,7 @@
 
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
-@font-face{font-family:"Honey Mushroom";src:url("fonts/honey-mushroom.ttf.otf?v=1795982366") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Honey Mushroom";src:url("fonts/honey-mushroom.ttf.otf?v=1795982569") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 :root{--display:"Honey Mushroom",Cinzel,Georgia,serif;--serif:"Veloire",Cinzel,Georgia,serif;--bg:#0d0b09;--wood:#1f1710;--wood2:#15100b;--line:#7a5a2c;--gold:#e4b46c;--gold2:#cc9c54;--maple:#c4451c;--ink:#fbe9c8;--muted:#c0a885;--lav:#ee9b8c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,6 +25,8 @@ nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
 .grp{margin:16px 10px 6px;font:400 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
 nav a:hover{background:#2f2018;text-decoration:none}
+nav a.grp{margin:14px 0 2px;padding:7px 12px;font:400 24px/1.2 var(--display);letter-spacing:.05em;color:var(--gold)}
+nav a.grp:first-child{margin-top:0}
 nav a.on{background:#3a2616;color:var(--gold);border-left-color:var(--gold);font-weight:700}
 .foot{margin-top:auto;padding:16px 10px 0;color:#8f7d68;font-size:12px}
 .content{flex:1;min-width:0}
@@ -125,7 +127,8 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .brand{display:flex;align-items:center;gap:10px} .brand h1{font-size:18px} .brand p{margin:0}
   .brand.haslogo{text-align:left} .logo{width:46px;margin:0}
   nav{margin-top:8px;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:2px}
-  .grp,.foot{display:none}
+  div.grp,.foot{display:none}
+  nav a.grp{margin:0;padding:6px 14px;font-size:17px}
   nav a[data-gn]::before{content:attr(data-gn) " \00b7 ";color:var(--muted)}
   nav a{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px;border-left-width:1px}
   nav a.on{border-color:var(--gold)}
@@ -135,16 +138,16 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
 }
 </style>
 <aside>
-  <div class="brand haslogo"><img class=logo src="omakase-logo.png?v=1795982366" alt="Omakase logo"><h1 class=sr>Omakase</h1><p>Bera 5 · 30 members</p></div>
+  <div class="brand haslogo"><img class=logo src="omakase-logo.png?v=1795982569" alt="Omakase logo"><h1 class=sr>Omakase</h1><p>Bera 5 · 30 members</p></div>
   <nav aria-label="Pages">
-    <div class=grp>Omakase</div><a href='#home' data-s=home>Omakase</a><a href='#scores' data-s=scores data-gn='Omakase'>Score Analysis</a><a href='#lookup' data-s=lookup data-gn='Omakase'>Player Lookup</a><div class=grp>Purify</div><a href='#purify-home' data-s=purify-home>Purify</a><a href='#purify-scores' data-s=purify-scores data-gn='Purify'>Score Analysis</a><a href='#purify-lookup' data-s=purify-lookup data-gn='Purify'>Player Lookup</a><div class=grp>Site</div><a href='#about' data-s=about>About &amp; Credits</a>
+    <a class=grp href='#home' data-s=home>Omakase</a><a href='#scores' data-s=scores data-gn='Omakase'>Score Analysis</a><a href='#lookup' data-s=lookup data-gn='Omakase'>Player Lookup</a><a class=grp href='#purify-home' data-s=purify-home>Purify</a><a href='#purify-scores' data-s=purify-scores data-gn='Purify'>Score Analysis</a><a href='#purify-lookup' data-s=purify-lookup data-gn='Purify'>Player Lookup</a><div class=grp>Site</div><a href='#about' data-s=about>About &amp; Credits</a>
   </nav>
   <div class=foot>Updated 2026-11-29</div>
 </aside>
 <div class=content><div class=inner>
 <section class="sec gsec on" id=home>
   <div class=welcome><p class=wel-lead>The kitchen is open, the tables are set, and your seat is waiting. Whether you&#x27;re here to compete, relax, chat, or simply enjoy the company, we&#x27;re happy to have you at the table.</p><h2 class=wel-title>Welcome to Omakase.</h2><p class=wel-sub>Now, let&#x27;s see what the chef has in store.</p></div>
-  <img class=banner src="omakase-banner.jpg?v=1795982366" alt="Omakase guild banner">
+  <img class=banner src="omakase-banner.jpg?v=1795982569" alt="Omakase guild banner">
   <h2 class=title>Omakase Overview</h2><p class=sub>Bera 5 · Formerly B28 → B10 · updated 2026-11-29</p>
   <div class=cards><div class=card><b>30</b>members</div><div class=card><b>1AB 693AA</b>total CP</div><div class=card><b>56AA 462T</b>average CP</div><div class=card><b>13AA 625T</b>median CP</div><div class=card><b>116.4</b>average level</div></div>
   <h2 class=h>All Members by CP</h2><p class=hint>Click a name for details. Click a column heading to sort.</p>

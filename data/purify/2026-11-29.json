@@ -11,7 +11,44 @@
    "role": "",
    "level": 114,
    "cp_text": "7AA 146T",
-   "cp": 7146
+   "cp": 7146,
+   "scores": {
+    "boss-battle": {
+     "score": 86000000000,
+     "cp": "7.1AA",
+     "vs_all": "-13.1%",
+     "vs_class": "-11.1%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 176000000000,
+     "cp": "6.1AA",
+     "vs_all": "-41.3%",
+     "vs_class": "-39.5%",
+     "date": "Nov 15, 2026"
+    },
+    "guild-war": {
+     "score": 146000000000,
+     "cp": "7.1AA",
+     "vs_all": "-13.1%",
+     "vs_class": "-12.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5200000,
+     "cp": "1.4AA",
+     "vs_all": "-31.1%",
+     "vs_class": "-32.6%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 37000000000000000,
+     "cp": "7.1AA",
+     "vs_all": "-17.7%",
+     "vs_class": "-9.4%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 2,
@@ -20,7 +57,44 @@
    "role": "",
    "level": 114,
    "cp_text": "4AA 600T",
-   "cp": 4600
+   "cp": 4600,
+   "scores": {
+    "boss-battle": {
+     "score": 96000000000,
+     "cp": "4AA",
+     "vs_all": "+30.0%",
+     "vs_class": "+24.2%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 294000000000,
+     "cp": "3.4AA",
+     "vs_all": "+36.6%",
+     "vs_class": "+35.8%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 168000000000,
+     "cp": "3.5AA",
+     "vs_all": "+47.8%",
+     "vs_class": "+28.8%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 11000000,
+     "cp": "857T",
+     "vs_all": "+62.6%",
+     "vs_class": "+10.7%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 44000000000000000,
+     "cp": "3.5AA",
+     "vs_all": "+109.4%",
+     "vs_class": "+107.2%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 3,
@@ -29,7 +103,44 @@
    "role": "",
    "level": 114,
    "cp_text": "4AA 261T",
-   "cp": 4261
+   "cp": 4261,
+   "scores": {
+    "boss-battle": {
+     "score": 117000000000,
+     "cp": "4.3AA",
+     "vs_all": "+53.9%",
+     "vs_class": "+45.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 322000000000,
+     "cp": "3.4AA",
+     "vs_all": "+50.5%",
+     "vs_class": "+39.0%",
+     "date": "Nov 15, 2026"
+    },
+    "guild-war": {
+     "score": 177000000000,
+     "cp": "4AA",
+     "vs_all": "+44.2%",
+     "vs_class": "+42.0%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5200000,
+     "cp": "1.4AA",
+     "vs_all": "-31.5%",
+     "vs_class": "-9.9%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 52000000000000000,
+     "cp": "4AA",
+     "vs_all": "+112.4%",
+     "vs_class": "+91.7%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 4,
@@ -38,7 +149,44 @@
    "role": "",
    "level": 113,
    "cp_text": "3AA 699T",
-   "cp": 3699
+   "cp": 3699,
+   "scores": {
+    "boss-battle": {
+     "score": 80000000000,
+     "cp": "3.5AA",
+     "vs_all": "+17.2%",
+     "vs_class": "+11.3%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 165000000000,
+     "cp": "2.6AA",
+     "vs_all": "-10.1%",
+     "vs_class": "-14.6%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 120000000000,
+     "cp": "3AA",
+     "vs_all": "+15.0%",
+     "vs_class": "+10.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 7300000,
+     "cp": "355T",
+     "vs_all": "+33.7%",
+     "vs_class": "+20.6%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 17000000000000000,
+     "cp": "3.5AA",
+     "vs_all": "-16.0%",
+     "vs_class": "-23.6%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 5,
@@ -47,7 +195,44 @@
    "role": "",
    "level": 112,
    "cp_text": "3AA 549T",
-   "cp": 3549
+   "cp": 3549,
+   "scores": {
+    "boss-battle": {
+     "score": 59000000000,
+     "cp": "3.1AA",
+     "vs_all": "-8.9%",
+     "vs_class": "-4.3%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 171000000000,
+     "cp": "2.5AA",
+     "vs_all": "-5.5%",
+     "vs_class": "+1.3%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 109000000000,
+     "cp": "2.8AA",
+     "vs_all": "+8.0%",
+     "vs_class": "+10.8%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5500000,
+     "cp": "627T",
+     "vs_all": "-12.5%",
+     "vs_class": "-5.7%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 13000000000000000,
+     "cp": "3.1AA",
+     "vs_all": "-31.3%",
+     "vs_class": "-24.9%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 6,
@@ -56,7 +241,44 @@
    "role": "",
    "level": 111,
    "cp_text": "3AA 137T",
-   "cp": 3137
+   "cp": 3137,
+   "scores": {
+    "boss-battle": {
+     "score": 54000000000,
+     "cp": "2.5AA",
+     "vs_all": "-7.9%",
+     "vs_class": "-5.8%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 114000000000,
+     "cp": "2.1AA",
+     "vs_all": "-30.2%",
+     "vs_class": "-28.1%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 92000000000,
+     "cp": "2.5AA",
+     "vs_all": "-3.1%",
+     "vs_class": "-2.4%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5000000,
+     "cp": "200T",
+     "vs_all": "+5.7%",
+     "vs_class": "+3.5%",
+     "date": "Sep 10, 2026"
+    },
+    "world-boss": {
+     "score": 12000000000000000,
+     "cp": "2.5AA",
+     "vs_all": "-19.4%",
+     "vs_class": "-11.3%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 7,
@@ -65,7 +287,44 @@
    "role": "",
    "level": 113,
    "cp_text": "2AA 855T",
-   "cp": 2855
+   "cp": 2855,
+   "scores": {
+    "boss-battle": {
+     "score": 104000000000,
+     "cp": "2.8AA",
+     "vs_all": "+69.0%",
+     "vs_class": "+77.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 227000000000,
+     "cp": "2.7AA",
+     "vs_all": "+22.0%",
+     "vs_class": "+30.8%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 129000000000,
+     "cp": "2.7AA",
+     "vs_all": "+29.1%",
+     "vs_class": "+32.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 6500000,
+     "cp": "267T",
+     "vs_all": "+26.8%",
+     "vs_class": "+36.6%",
+     "date": "Sep 10, 2026"
+    },
+    "world-boss": {
+     "score": 21000000000000000,
+     "cp": "2.8AA",
+     "vs_all": "+28.6%",
+     "vs_class": "+40.6%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 8,
@@ -74,7 +333,44 @@
    "role": "",
    "level": 113,
    "cp_text": "2AA 471T",
-   "cp": 2471
+   "cp": 2471,
+   "scores": {
+    "boss-battle": {
+     "score": 57000000000,
+     "cp": "2.4AA",
+     "vs_all": "+1.0%",
+     "vs_class": "+3.2%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 125000000000,
+     "cp": "2AA",
+     "vs_all": "-21.0%",
+     "vs_class": "-18.6%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 92000000000,
+     "cp": "1.9AA",
+     "vs_all": "+12.0%",
+     "vs_class": "+12.7%",
+     "date": "Nov 17, 2026"
+    },
+    "training": {
+     "score": 5400000,
+     "cp": "334T",
+     "vs_all": "-0.5%",
+     "vs_class": "-2.6%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 10000000000000000,
+     "cp": "2.3AA",
+     "vs_all": "-22.8%",
+     "vs_class": "-15.0%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 9,
@@ -83,7 +379,44 @@
    "role": "",
    "level": 111,
    "cp_text": "2AA 370T",
-   "cp": 2370
+   "cp": 2370,
+   "scores": {
+    "boss-battle": {
+     "score": 57000000000,
+     "cp": "2.1AA",
+     "vs_all": "+8.4%",
+     "vs_class": "+10.8%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 136000000000,
+     "cp": "1.7AA",
+     "vs_all": "-6.4%",
+     "vs_class": "-3.5%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 87000000000,
+     "cp": "2.1AA",
+     "vs_all": "+0.7%",
+     "vs_class": "+1.4%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 7400000,
+     "cp": "159T",
+     "vs_all": "+64.8%",
+     "vs_class": "+61.3%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 11000000000000000,
+     "cp": "2.1AA",
+     "vs_all": "-11.2%",
+     "vs_class": "-2.3%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 10,
@@ -92,7 +425,44 @@
    "role": "",
    "level": 111,
    "cp_text": "2AA 273T",
-   "cp": 2273
+   "cp": 2273,
+   "scores": {
+    "boss-battle": {
+     "score": 49000000000,
+     "cp": "1.9AA",
+     "vs_all": "-3.1%",
+     "vs_class": "-0.2%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 111000000000,
+     "cp": "1.5AA",
+     "vs_all": "-17.1%",
+     "vs_class": "-17.9%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 92000000000,
+     "cp": "1.7AA",
+     "vs_all": "+18.4%",
+     "vs_class": "+17.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 7100000,
+     "cp": "275T",
+     "vs_all": "+38.2%",
+     "vs_class": "+38.8%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 7600000000000000,
+     "cp": "1.7AA",
+     "vs_all": "-20.8%",
+     "vs_class": "-19.7%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 11,
@@ -101,7 +471,44 @@
    "role": "",
    "level": 113,
    "cp_text": "1AA 655T",
-   "cp": 1655
+   "cp": 1655,
+   "scores": {
+    "boss-battle": {
+     "score": 38000000000,
+     "cp": "1AA",
+     "vs_all": "+5.0%",
+     "vs_class": "+8.2%",
+     "date": "Nov 19, 2026"
+    },
+    "conquest": {
+     "score": 145000000000,
+     "cp": "985T",
+     "vs_all": "+38.1%",
+     "vs_class": "+36.9%",
+     "date": "Nov 15, 2026"
+    },
+    "guild-war": {
+     "score": 105000000000,
+     "cp": "1.1AA",
+     "vs_all": "+70.0%",
+     "vs_class": "+68.7%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5900000,
+     "cp": "60T",
+     "vs_all": "+66.3%",
+     "vs_class": "+67.0%",
+     "date": "Sep 10, 2026"
+    },
+    "world-boss": {
+     "score": 12000000000000000,
+     "cp": "1AA",
+     "vs_all": "+114.7%",
+     "vs_class": "+117.6%",
+     "date": "Nov 18, 2026"
+    }
+   }
   },
   {
    "rank": 12,
@@ -110,7 +517,44 @@
    "role": "",
    "level": 112,
    "cp_text": "1AA 570T",
-   "cp": 1570
+   "cp": 1570,
+   "scores": {
+    "boss-battle": {
+     "score": 52000000000,
+     "cp": "1.5AA",
+     "vs_all": "+18.2%",
+     "vs_class": "+12.3%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 113000000000,
+     "cp": "1.1AA",
+     "vs_all": "-1.0%",
+     "vs_class": "-6.0%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 90000000000,
+     "cp": "1AA",
+     "vs_all": "+50.8%",
+     "vs_class": "+44.9%",
+     "date": "Nov 10, 2026"
+    },
+    "training": {
+     "score": 6900000,
+     "cp": "419T",
+     "vs_all": "+20.3%",
+     "vs_class": "+8.4%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 3600000000000000,
+     "cp": "1AA",
+     "vs_all": "-35.2%",
+     "vs_class": "-41.1%",
+     "date": "Nov 11, 2026"
+    }
+   }
   },
   {
    "rank": 13,
@@ -119,7 +563,44 @@
    "role": "",
    "level": 112,
    "cp_text": "1AA 381T",
-   "cp": 1381
+   "cp": 1381,
+   "scores": {
+    "boss-battle": {
+     "score": 55000000000,
+     "cp": "1.4AA",
+     "vs_all": "+28.6%",
+     "vs_class": "+31.0%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 183000000000,
+     "cp": "1.4AA",
+     "vs_all": "+43.4%",
+     "vs_class": "+47.0%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 105000000000,
+     "cp": "1.4AA",
+     "vs_all": "+50.3%",
+     "vs_class": "+48.7%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5500000,
+     "cp": "242T",
+     "vs_all": "+10.2%",
+     "vs_class": "+22.5%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 11000000000000000,
+     "cp": "1.4AA",
+     "vs_all": "+46.2%",
+     "vs_class": "+59.7%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 14,
@@ -128,7 +609,37 @@
    "role": "",
    "level": 112,
    "cp_text": "1AA 258T",
-   "cp": 1258
+   "cp": 1258,
+   "scores": {
+    "conquest": {
+     "score": 103000000000,
+     "cp": "1AA",
+     "vs_all": "-4.7%",
+     "vs_class": "+7.3%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 51000000000,
+     "cp": "1.1AA",
+     "vs_all": "-18.2%",
+     "vs_class": "-8.0%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5200000,
+     "cp": "341T",
+     "vs_all": "-3.4%",
+     "vs_class": "+10.7%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 2900000000000000,
+     "cp": "1.1AA",
+     "vs_all": "-53.7%",
+     "vs_class": "-38.9%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 15,
@@ -137,7 +648,44 @@
    "role": "",
    "level": 112,
    "cp_text": "1AA 190T",
-   "cp": 1190
+   "cp": 1190,
+   "scores": {
+    "boss-battle": {
+     "score": 49000000000,
+     "cp": "1.1AA",
+     "vs_all": "+29.6%",
+     "vs_class": "+44.4%",
+     "date": "Nov 19, 2026"
+    },
+    "conquest": {
+     "score": 149000000000,
+     "cp": "1.1AA",
+     "vs_all": "+32.0%",
+     "vs_class": "+48.6%",
+     "date": "Nov 22, 2026"
+    },
+    "guild-war": {
+     "score": 91000000000,
+     "cp": "1.1AA",
+     "vs_all": "+43.6%",
+     "vs_class": "+61.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 4600000,
+     "cp": "158T",
+     "vs_all": "+1.9%",
+     "vs_class": "+16.8%",
+     "date": "Sep 10, 2026"
+    },
+    "world-boss": {
+     "score": 10000000000000000,
+     "cp": "1.2AA",
+     "vs_all": "+58.9%",
+     "vs_class": "+109.5%",
+     "date": "Nov 25, 2026"
+    }
+   }
   },
   {
    "rank": 16,
@@ -146,8 +694,45 @@
    "role": "",
    "level": 112,
    "cp_text": "1AA 74T",
-   "cp": 1074
+   "cp": 1074,
+   "scores": {
+    "boss-battle": {
+     "score": 31000000000,
+     "cp": "949T",
+     "vs_all": "-11.0%",
+     "vs_class": "-6.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 102000000000,
+     "cp": "809T",
+     "vs_all": "+8.7%",
+     "vs_class": "+16.5%",
+     "date": "Nov 15, 2026"
+    },
+    "guild-war": {
+     "score": 55000000000,
+     "cp": "926T",
+     "vs_all": "-3.1%",
+     "vs_class": "-0.5%",
+     "date": "Nov 24, 2026"
+    },
+    "training": {
+     "score": 5300000,
+     "cp": "225T",
+     "vs_all": "+9.2%",
+     "vs_class": "+17.7%",
+     "date": "Sep 10, 2026"
+    },
+    "world-boss": {
+     "score": 6000000000000000,
+     "cp": "926T",
+     "vs_all": "+19.7%",
+     "vs_class": "+30.8%",
+     "date": "Nov 25, 2026"
+    }
+   }
   }
  ],
- "page_hash": "86cb3823e933abcd65f5a65c16017f3a9a8b9a4b19dcc17577b6635093f8d4f7"
+ "page_hash": "4027522100cafaa5bba8ab89cf50b6b79049f3a5ce51cd2b794421e9ccd671ca"
 }

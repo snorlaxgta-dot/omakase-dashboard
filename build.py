@@ -4,7 +4,7 @@ First guild  = the original one: its files stay where they always were (data/, p
 Other guilds = same layout inside their own folders (data/<key>/, <key>/page.txt, <key>/scores/, docs/fashion/<key>/).
 A guild whose data hasn't been collected yet still gets its pages, with a short "not collected yet" note.
 """
-import json, glob, html, statistics, collections, math, os, re, datetime
+import json, glob, html, statistics, collections, math, os, re, datetime, shutil, zipfile, urllib.parse
 
 E_ = html.escape
 cfg = json.load(open("config.json"))
@@ -272,9 +272,7 @@ TEMPLATE = r"""<!doctype html><meta charset=utf-8><meta name=viewport content="w
 __HEAD_EXTRA__
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
-@font-face{font-family:"Veloire";src:url("fonts/veloire.otf") format("opentype"),url("fonts/veloire.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Honey Mushroom";src:url("fonts/honey-mushroom.ttf") format("truetype"),url("fonts/honey-mushroom.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
-:root{--display:"Honey Mushroom",Cinzel,Georgia,serif;--serif:"Veloire",Cinzel,Georgia,serif;--bg:#0d0b09;--wood:#1f1710;--wood2:#15100b;--line:#7a5a2c;--gold:#e4b46c;--gold2:#cc9c54;--maple:#c4451c;--ink:#fbe9c8;--muted:#c0a885;--lav:#ee9b8c}
+__FONTFACES__:root{--display:"Honey Mushroom",Cinzel,Georgia,serif;--serif:"Veloire",Cinzel,Georgia,serif;--bg:#0d0b09;--wood:#1f1710;--wood2:#15100b;--line:#7a5a2c;--gold:#e4b46c;--gold2:#cc9c54;--maple:#c4451c;--ink:#fbe9c8;--muted:#c0a885;--lav:#ee9b8c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;display:flex;min-height:100vh;color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(900px 420px at 60% 0,#cc9c5424,transparent),linear-gradient(#0d0b09,#130e0a 45%,#0a0806);background-attachment:fixed}
@@ -477,6 +475,49 @@ document.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)retu
 pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
 </script>"""
 
+FONT_FMT = {".ttf": "truetype", ".otf": "opentype", ".woff2": "woff2", ".woff": "woff"}
+FONT_DIRS = ("docs/fonts", "docs", "fonts", ".")
+
+
+def _norm(n):
+    return n.lower().replace(" ", "").replace("-", "").replace("_", "")
+
+
+def font_face(family, key):
+    """Find the font file for `family` (any name containing `key`, in any of FONT_DIRS, or inside a .zip),
+    copy it into docs/fonts/ and return the @font-face rule. Returns "" if there is no such file."""
+    os.makedirs("docs/fonts", exist_ok=True)
+    for d in FONT_DIRS:                      # unpack zips that were uploaded as they came from the font site
+        for zf in glob.glob(os.path.join(d, "*.zip")):
+            try:
+                with zipfile.ZipFile(zf) as z:
+                    for m in z.namelist():
+                        base = os.path.basename(m)
+                        if base and os.path.splitext(base)[1].lower() in FONT_FMT and key in _norm(base):
+                            dest = os.path.join("docs", "fonts", base)
+                            if not os.path.exists(dest):
+                                open(dest, "wb").write(z.read(m))
+            except zipfile.BadZipFile:
+                pass
+    cands = []
+    for d in FONT_DIRS:
+        for f in glob.glob(os.path.join(d, "*")):
+            low = _norm(os.path.basename(f))
+            if os.path.splitext(low)[1] in FONT_FMT and key in low:
+                cands.append((("italic" in low or "oblique" in low), ("bold" in low), d != "docs/fonts", f))
+    if not cands:
+        print(f"font {family}: no file found (looked for a .ttf/.otf/.woff with '{key}' in its name)")
+        return ""
+    f = sorted(cands)[0][3]; n = os.path.basename(f); dest = os.path.join("docs", "fonts", n)
+    if os.path.abspath(f) != os.path.abspath(dest):
+        shutil.copyfile(f, dest)
+    print(f"font {family}: using {f}")
+    return (f'@font-face{{font-family:"{family}";src:url("fonts/{urllib.parse.quote(n)}?v={int(os.path.getmtime(dest))}") '
+            f'format("{FONT_FMT[os.path.splitext(n)[1].lower()]}");font-weight:400;font-style:normal;font-display:swap}}\n')
+
+
+fontfaces = font_face("Veloire", "veloire") + font_face("Honey Mushroom", "honeymushroom")
+
 LOGO = "omakase-logo.png"       # files inside docs/ ; missing files are simply skipped
 SITE_URL = cfg.get("site_url", "https://snorlaxgta-dot.github.io/omakase-dashboard/")
 def has(f): return os.path.exists("docs/" + f)
@@ -505,6 +546,7 @@ def js_json(o):
 page = TEMPLATE
 for tok, val in {
     "__TITLE__": E_(" & ".join(g["name"] for g in guilds)),
+    "__FONTFACES__": fontfaces,
     "__BRAND__": E_(guilds[0]["name"]),
     "__LOGO__": logo_html.replace("{}", E_(guilds[0]["name"])),
     "__BRANDCLS__": " haslogo" if logo_html else "",

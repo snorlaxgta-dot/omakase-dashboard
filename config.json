@@ -5,7 +5,20 @@
  "delay_seconds": 3,
  "user_agent": "OmakaseGuildDashboard/1.0 (+https://snorlaxgta-dot.github.io/omakase-dashboard/)",
  "guilds": [
-  {"key": "omakase", "name": "Omakase", "server": "bera"},
-  {"key": "purify", "name": "Purify", "server": "bera"}
- ]
+  {
+   "key": "omakase",
+   "name": "Omakase",
+   "server": "bera",
+   "server_label": "Bera 5",
+   "origin": "Formerly B10 → B28"
+  },
+  {
+   "key": "purify",
+   "name": "Purify",
+   "server": "bera",
+   "server_label": "Bera 5",
+   "origin": "Formerly B10 → B28"
+  }
+ ],
+ "server_history": "Bera 5 was formed by merging the old B10 and B28 servers. Our guilds started on B10, then moved to B28, and now play on B5."
 }

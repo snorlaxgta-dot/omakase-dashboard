@@ -17,6 +17,8 @@ def load_guilds(cfg):
         g = dict(g); k = g["key"]
         g["primary"] = (i == 0)
         g.setdefault("server", cfg.get("server", "bera"))
+        g.setdefault("server_label", cfg.get("server_label") or g["server"].title())   # what visitors see, e.g. "Bera 5"
+        g.setdefault("origin", "")                                                      # optional, e.g. "Old B28"
         if i == 0:
             g.update(data="data", page="page.txt", scores_dir="scores", fdir="docs/fashion", fjson="data/fashion.json", fweb="fashion")
             g.setdefault("banner", "omakase-banner.jpg")
@@ -26,6 +28,10 @@ def load_guilds(cfg):
             g.setdefault("banner", "")
         out.append(g)
     return out
+
+
+def where(g):
+    return g["server_label"] + (f" · {g['origin']}" if g.get("origin") else "")
 
 
 def fmt(t):
@@ -192,7 +198,7 @@ def build_guild(g):
 
     home = f"""<section class="sec gsec{' on' if primary else ''}" id={P('home')}>
   {banner}
-  <h2 class=title>{E_(name)} Overview</h2><p class=sub>{E_(g['server'].title())} · updated {E_(d['updated'])}</p>
+  <h2 class=title>{E_(name)} Overview</h2><p class=sub>{E_(where(g))} · updated {E_(d['updated'])}</p>
   <div class=cards>{cards}</div>
   <h2 class=h>CP Distribution</h2><p class=hint>Every roster slot, ranked. Click a name for details.</p>
   <div>{mbars}</div>
@@ -224,6 +230,9 @@ def build_guild(g):
             sc_cls = "".join(f"<option value='{E_(c)}'>{E_(c)}</option>" for c in sorted({m['class'] for m, _ in items}))
             tools = (f"<div class=tools><input type=search class=sq placeholder='Search character' aria-label='Search character'>"
                      f"<select class=sf aria-label='Filter by class'><option value=''>All classes</option>{sc_cls}</select>"
+                     f"<select class=sp aria-label='Performance'><option value=''>All players</option>"
+                     f"<option value='all+'>Above average (+ vs All)</option><option value='all-'>Below average (- vs All)</option>"
+                     f"<option value='cls+'>Above class average (+ vs Class)</option><option value='cls-'>Below class average (- vs Class)</option></select>"
                      f"<label class=sl>Sort by</label>"
                      f"<select class=ss aria-label='Sort by'><option value=4 selected>Best Score</option><option value=5>CP at Score</option>"
                      f"<option value=6>vs All</option><option value=7>vs Class</option><option value=3>Level</option>"
@@ -387,6 +396,7 @@ __SECTIONS__
   <h2 class=title>About &amp; Credits</h2>
   <p>All guild statistics come from <a href="https://mapleidle.gg">MapleIdle.gg</a>, a fan-made project. Huge thanks to its creator for collecting and publishing this data.</p>
   <p>This is an unofficial fan site for the __NAMES__ guild(s). It is not affiliated with Nexon or MapleIdle.gg.</p>
+__HISTORY__
   <p>Sources: __SOURCES__. The numbers refresh once a day.</p>
 </section>
 </div>
@@ -424,13 +434,15 @@ document.querySelectorAll('table.sortable').forEach(t=>{const ths=[...t.querySel
 
 document.querySelectorAll('.panel').forEach(p=>{
   const t=p.querySelector('table'),ss=p.querySelector('.ss');if(!t||!ss)return;
-  const sd=p.querySelector('.sd'),sq=p.querySelector('.sq'),sf=p.querySelector('.sf'),cn=p.querySelector('.cnt'),rows=[...t.tBodies[0].rows];
+  const sd=p.querySelector('.sd'),sq=p.querySelector('.sq'),sf=p.querySelector('.sf'),sp=p.querySelector('.sp'),cn=p.querySelector('.cnt'),rows=[...t.tBodies[0].rows];
   p.dataset.dir=-1;
   function go(){const dir=+p.dataset.dir;applySort(t,+ss.value,dir);sd.textContent=dir<0?'\u2193 Descending':'\u2191 Ascending'}
   function filt(){const s=sq.value.trim().toLowerCase(),c=sf.value;let n=0;
-    rows.forEach(r=>{const ok=(!s||r.dataset.name.includes(s))&&(!c||r.dataset.cls===c);r.hidden=!ok;if(ok)n++});
+    const m=sp.value,col=m.startsWith('all')?6:7;
+    const perf=r=>{if(!m)return true;const v=r.cells[col].dataset.v;if(v===''||v==null)return false;return m.endsWith('+')?+v>0:+v<0};
+    rows.forEach(r=>{const ok=(!s||r.dataset.name.includes(s))&&(!c||r.dataset.cls===c)&&perf(r);r.hidden=!ok;if(ok)n++});
     cn.textContent=n+' of '+rows.length+' players'}
-  ss.onchange=go;sd.onclick=()=>{p.dataset.dir=-(+p.dataset.dir);go()};sq.oninput=filt;sf.onchange=filt;filt()});
+  ss.onchange=go;sd.onclick=()=>{p.dataset.dir=-(+p.dataset.dir);go()};sq.oninput=filt;sf.onchange=filt;sp.onchange=filt;filt()});
 
 document.querySelectorAll('.gsec').forEach(sec=>{
   const q=sec.querySelector('.q'),cf=sec.querySelector('.cf'),cnt=sec.querySelector('.cnt'),all=[...sec.querySelectorAll('table.sortable tbody tr')];
@@ -552,10 +564,11 @@ for tok, val in {
     "__BRANDCLS__": " haslogo" if logo_html else "",
     "__H1ATTR__": " class=sr" if logo_html else "",
     "__HEAD_EXTRA__": head_extra.replace("{}", E_(" & ".join(g["name"] for g in guilds))),
-    "__BRANDSUB__": E_(f"{guilds[0]['server'].title()} · {first['count']} members"),
+    "__BRANDSUB__": E_(f"{guilds[0]['server_label']} · {first['count']} members"),
     "__NAV__": nav,
     "__UPDATED__": E_(first["updated"] or "-"),
     "__SECTIONS__": "\n".join(p["sections"] for p in parts),
+    "__HISTORY__": (f"<p>{E_(cfg['server_history'])}</p>" if cfg.get("server_history") else ""),
     "__NAMES__": E_(" and ".join(g["name"] for g in guilds)),
     "__SOURCES__": ", ".join(f'<a href="{E_(p["source"])}">{E_(g["name"])} on MapleIdle.gg</a>' for g, p in zip(guilds, parts)),
     "__ADMLINKS__": " &middot; " + " &middot; ".join(

@@ -10,15 +10,15 @@
    "name": "Omakase",
    "server": "bera",
    "server_label": "Bera 5",
-   "origin": "Formerly B10 → B28"
+   "origin": "Formerly B28 → B10"
   },
   {
    "key": "purify",
    "name": "Purify",
    "server": "bera",
    "server_label": "Bera 5",
-   "origin": "Formerly B10 → B28"
+   "origin": "Formerly B28 → B10"
   }
  ],
- "server_history": "Bera 5 was formed by merging the old B10 and B28 servers. Our guilds started on B10, then moved to B28, and now play on B5."
+ "server_history": "Our guilds started on B28, then moved to B10, and now play on B5."
 }

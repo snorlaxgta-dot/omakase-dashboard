@@ -392,7 +392,7 @@ __SECTIONS__
   <p>Sources: __SOURCES__. The numbers refresh once a day.</p>
 </section>
 </div>
-<footer>Data from <a href="https://mapleidle.gg">MapleIdle.gg</a>. Unofficial fan site.<span id=adm hidden> &middot; <a href="#" id=rf>Refresh data</a></span></footer></div>
+<footer>Data from <a href="https://mapleidle.gg">MapleIdle.gg</a>. Unofficial fan site.<span id=adm hidden>__ADMLINKS__</span></footer></div>
 <dialog id=pop></dialog>
 <script>
 const FASHION = __FASHION__;
@@ -448,7 +448,8 @@ document.querySelectorAll('.lksec').forEach(sec=>{
 
 const REFRESH_URL=__REFRESHURL__;
 if(/[?&]admin\b/.test(location.search)){document.getElementById('adm').hidden=false;
-  document.getElementById('rf').onclick=e=>{e.preventDefault();window.open(REFRESH_URL,'_blank')}}
+  document.querySelectorAll('#adm a[data-rf]').forEach(a=>a.onclick=e=>{e.preventDefault();
+    window.open(REFRESH_URL+(a.dataset.rf==='all'?'':'='+a.dataset.rf),'_blank')})}
 const pop=document.getElementById('pop');
 const mk=(t,c,x)=>{const e=document.createElement(t);e.className=c;e.textContent=x;return e};
 function pcell(v){const td=document.createElement('td');td.textContent=v||'-';if(v)td.className=v.startsWith('-')?'neg':'pos';return td}
@@ -515,6 +516,8 @@ for tok, val in {
     "__SECTIONS__": "\n".join(p["sections"] for p in parts),
     "__NAMES__": E_(" and ".join(g["name"] for g in guilds)),
     "__SOURCES__": ", ".join(f'<a href="{E_(p["source"])}">{E_(g["name"])} on MapleIdle.gg</a>' for g, p in zip(guilds, parts)),
+    "__ADMLINKS__": " &middot; " + " &middot; ".join(
+        ['<a href="#" data-rf="all">Refresh all</a>'] + [f'<a href="#" data-rf="{E_(g["key"])}">Refresh {E_(g["name"])}</a>' for g in guilds]),
     "__REFRESHURL__": json.dumps(first["source"] + "#omakase-refresh"),
     "__FASHION__": js_json({g["key"]: p["fashion"] for g, p in zip(guilds, parts)}),
     "__SCORES__": js_json({g["key"]: p["scores"] for g, p in zip(guilds, parts)}),

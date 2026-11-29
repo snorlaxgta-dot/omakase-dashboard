@@ -112,10 +112,11 @@ def role_tag(m):
 def build_guild(g):
     key, name, primary = g["key"], g["name"], g["primary"]
     P = (lambda b: b) if primary else (lambda b: f"{key}-{b}")
-    nav_labels = ("Home", "Score Analysis", "Player Lookup") if primary else (name, f"{name} Score Analysis", f"{name} Player Lookup")
-    nav = (f"<a href='#{P('home')}' data-s={P('home')}>{E_(nav_labels[0])}</a>"
-           f"<a href='#{P('scores')}' data-s={P('scores')}>{E_(nav_labels[1])}</a>"
-           f"<a href='#{P('lookup')}' data-s={P('lookup')}>{E_(nav_labels[2])}</a>")
+    # first link = the guild's name (its home page); the others are plain. On phones the group headings are
+    # hidden, so those two carry the guild name as a prefix via data-gn (see the CSS).
+    nav = (f"<a href='#{P('home')}' data-s={P('home')}>{E_(name)}</a>"
+           f"<a href='#{P('scores')}' data-s={P('scores')} data-gn='{E_(name)}'>Score Analysis</a>"
+           f"<a href='#{P('lookup')}' data-s={P('lookup')} data-gn='{E_(name)}'>Player Lookup</a>")
     res = {"nav": nav, "fashion": {}, "scores": {}, "updated": "", "count": 0,
            "source": f"{cfg['base'].rstrip('/')}/guild/{g['server']}/{name}"}
 
@@ -440,6 +441,7 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .brand.haslogo{text-align:left} .logo{width:46px;margin:0}
   nav{margin-top:8px;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:2px}
   .grp,.foot{display:none}
+  nav a[data-gn]::before{content:attr(data-gn) " \00b7 ";color:var(--muted)}
   nav a{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px;border-left-width:1px}
   nav a.on{border-color:var(--gold)}
   .inner{padding:16px 14px 6px} footer{padding:6px 14px 40px}

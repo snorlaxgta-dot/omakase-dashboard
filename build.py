@@ -157,21 +157,51 @@ def build_guild(g):
         (fmt(int(statistics.median(m["cp"] for m in ms))), "median CP"),
         (round(sum(lv) / len(lv), 1), "average level")])
 
-    bk = collections.Counter(int(math.log2(max(m["cp"], 1))) for m in ms)
-    lo, hi, bmax = min(bk), max(bk), max(bk.values())
-    dist = ""
-    for k in range(hi, lo - 1, -1):
-        c = bk.get(k, 0)
-        label = f"{short(2**k)} to {short(2**(k+1))}"
-        w = max(3, c / bmax * 100) if c else 1
-        dist += (f"<div class=hrow title='{label}: {c} member{'s' if c != 1 else ''}'><span class=lb>{label}</span>"
-                 f"<span class=tr><i class='{'' if c else 'zero'}' style='width:{w:.1f}%'></i></span><span class=ct>{c}</span></div>")
+    # ---- CP distribution as round charts (two views: share of total CP per member, members per CP bracket)
+    PALETTE = ["#e4b46c", "#c4451c", "#ee9b8c", "#cc9c54", "#fbe9c8", "#b0261c", "#f0a15a", "#d9824a", "#a8793a"]
+    OTHERS = "#5b4630"
 
-    mbars = "".join(
-        f"<div class=mrow><span class=mn>{btn(m)}</span>"
-        f"<span class=mt><i style='width:{max(1.5, m['cp']/mx*100):.1f}%'></i></span>"
-        f"<span class=mv>{E_(m['cp_text'])}</span></div>"
-        for m in sorted(ms, key=lambda m: -m["cp"]))
+    def mix(c1, c2, t):
+        a_, b_ = [int(c1[i:i + 2], 16) for i in (1, 3, 5)], [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+        return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a_, b_))
+
+    def donut_view(slices, big, small, label):
+        R = 80; C = 2 * math.pi * R
+        tot = sum(s["v"] for s in slices) or 1
+        gap = 1.6 if len(slices) > 1 else 0
+        cum, circles, legend = 0.0, "", ""
+        for i, s in enumerate(slices):
+            L = s["v"] / tot * C
+            dash = max(L - gap, 0.6)
+            pt = f"{s['v'] / tot * 100:.1f}%"
+            at = f"data-s={i} data-l='{E_(s['label'])}' data-v='{E_(s['text'])}' data-p='{pt}'"
+            circles += (f"<circle class=sl {at} cx=110 cy=110 r={R} fill=none stroke='{s['color']}' stroke-width=34 "
+                        f"stroke-dasharray='{dash:.2f} {C - dash:.2f}' stroke-dashoffset='{-cum:.2f}'></circle>")
+            legend += (f"<div class=dl {at}><i class=dot style='background:{s['color']}'></i>"
+                       f"<span class=dn>{s.get('html') or E_(s['label'])}</span><span class=dv>{E_(s['text'])}</span><span class=dp>{pt}</span></div>")
+            cum += L
+        return (f"<div class=dview><div class=dwrap><svg viewBox='0 0 220 220' role=img aria-label='{E_(label)}'>"
+                f"<g transform='rotate(-90 110 110)'>{circles}</g></svg>"
+                f"<div class=dc><b>{E_(big)}</b><span>{E_(small)}</span></div></div><div class=dleg>{legend}</div></div>")
+
+    by_cp = sorted(ms, key=lambda m: -m["cp"])
+    if len(by_cp) > 9:
+        top, rest = by_cp[:8], by_cp[8:]
+        mslices = [{"label": m["name"], "v": m["cp"], "text": m["cp_text"], "color": PALETTE[i], "html": btn(m)} for i, m in enumerate(top)]
+        mslices.append({"label": f"Others ({len(rest)})", "v": sum(m["cp"] for m in rest), "text": fmt(sum(m["cp"] for m in rest)), "color": OTHERS})
+    else:
+        mslices = [{"label": m["name"], "v": m["cp"], "text": m["cp_text"], "color": PALETTE[i], "html": btn(m)} for i, m in enumerate(by_cp)]
+
+    bk = collections.Counter(int(math.log2(max(m["cp"], 1))) for m in ms)
+    ks = [k for k in range(max(bk), min(bk) - 1, -1) if bk.get(k)]
+    bslices = [{"label": f"{short(2**k)} to {short(2**(k+1))}", "v": bk[k], "text": f"{bk[k]} member{'s' if bk[k] != 1 else ''}",
+                "color": mix("#e4b46c", "#7a3a1e", i / max(len(ks) - 1, 1))} for i, k in enumerate(ks)]
+
+    donut = (f"<div class=donut><div class=dtabs><button type=button class='dtab on'>Share of total CP</button>"
+             f"<button type=button class=dtab>Members per CP bracket</button></div>"
+             f"{donut_view(mslices, fmt(total), 'total CP', 'Share of total CP by member')}"
+             + donut_view(bslices, str(len(ms)), "members", "Members per CP bracket").replace("<div class=dview>", "<div class=dview hidden>", 1)
+             + "</div>")
 
     roles = bars(collections.Counter((m.get("role") or "Member") for m in ms))
     cls_html = bars(collections.Counter(m["class"] for m in ms))
@@ -196,18 +226,29 @@ def build_guild(g):
     if bf and os.path.exists("docs/" + bf):
         banner = f'<img class=banner src="{E_(bf)}?v={int(os.path.getmtime("docs/" + bf))}" alt="{E_(name)} guild banner">'
 
+    welcome_html = ""
+    if (g.get("welcome") or "").strip():
+        blocks = [x.strip() for x in re.split(r"\n\s*\n", g["welcome"].strip()) if x.strip()]
+        wp = []
+        for i, blk in enumerate(blocks):
+            lines = [l.strip() for l in blk.split("\n") if l.strip()]
+            if i == 0:
+                wp.append("<p class=wel-lead>" + "<br>".join(E_(l) for l in lines) + "</p>")
+            else:
+                wp.append(f"<h2 class=wel-title>{E_(lines[0])}</h2>" + "".join(f"<p class=wel-sub>{E_(l)}</p>" for l in lines[1:]))
+        welcome_html = "<div class=welcome>" + "".join(wp) + "</div>"
+
     home = f"""<section class="sec gsec{' on' if primary else ''}" id={P('home')}>
+  {welcome_html}
   {banner}
   <h2 class=title>{E_(name)} Overview</h2><p class=sub>{E_(where(g))} · updated {E_(d['updated'])}</p>
   <div class=cards>{cards}</div>
-  <h2 class=h>CP Distribution</h2><p class=hint>Every roster slot, ranked. Click a name for details.</p>
-  <div>{mbars}</div>
-  <h3 class=sh>CP brackets</h3><p class=hint>Members per Combat Power bracket. Each bracket is twice the size of the one below it.</p>
-  <div>{dist}</div>
   <h2 class=h>All Members by CP</h2><p class=hint>Click a name for details. Click a column heading to sort.</p>
   <div class=tools><input type=search class=q placeholder="Search character" aria-label="Search character">
     <select class=cf aria-label="Filter by class"><option value="">All classes</option>{cls_opts}</select><span class=cnt></span></div>
   <div class=tw><table class=sortable><thead><tr><th>#</th><th>Character</th><th>Class</th><th data-first=desc>Level</th><th data-first=desc>Combat Power</th><th>Change since last update</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <h2 class=h>CP Distribution</h2><p class=hint>Hover a slice for details. Switch the view with the buttons. Click a name to open their profile.</p>
+  {donut}
   <h2 class=h>Rank Distribution</h2><p class=hint>Guild titles across the roster</p>
   <div>{roles}</div>
   <h2 class=h>Classes</h2><p class=hint>Members per class</p>
@@ -340,6 +381,29 @@ td:nth-child(5){white-space:nowrap}
 .lr{background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;min-width:0}
 .lr span{color:var(--muted);font-size:13px}
 .about p{max-width:680px}
+.welcome{max-width:780px;margin:4px auto 22px;text-align:center;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(var(--wood),var(--wood2));box-shadow:inset 0 1px 0 #ffffff14}
+.wel-lead{margin:0 0 14px;font-size:16px;line-height:1.7}
+.wel-title{font:400 34px/1.2 var(--display);color:var(--gold);margin:6px 0 4px;letter-spacing:.03em}
+.wel-sub{margin:0;font-style:italic;color:var(--muted);font-size:16px}
+.donut{margin-top:6px}
+.dtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.dtab{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.dtab:hover{background:#33221a} .dtab.on{border-color:var(--gold);color:var(--gold);background:#3a2616;font-weight:700}
+.dview{display:flex;flex-wrap:wrap;gap:28px;align-items:center} .dview[hidden]{display:none}
+.dwrap{position:relative;width:min(100%,290px);flex:none}
+.dwrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px #0009)}
+.sl{transition:stroke-width .15s,opacity .15s;cursor:pointer} .sl.hl{stroke-width:41}
+.dview.hov .sl:not(.hl){opacity:.4}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24%;pointer-events:none}
+.dc b{font:400 clamp(18px,2.4vw,26px)/1.15 var(--serif);color:var(--gold);overflow-wrap:anywhere}
+.dc span{color:var(--ink);font-size:14px;line-height:1.3} .dc i{font-style:normal;color:var(--muted);font-size:13px}
+.dleg{flex:1;min-width:250px;display:grid;gap:3px}
+.dl{display:grid;grid-template-columns:14px minmax(0,1fr) auto 54px;gap:10px;align-items:center;padding:5px 8px;border-radius:8px;font-size:14px}
+.dl.hl{background:#2a1c14}
+.dot{width:12px;height:12px;border-radius:4px;display:block}
+.dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv{color:var(--gold);font-family:var(--serif);font-size:15px;white-space:nowrap}
+.dp{color:var(--muted);text-align:right;font-size:13px}
 dialog{max-height:90vh;overflow:auto;max-width:min(92vw,560px)}
 .pstw{margin:16px 0 4px;text-align:left}
 .pstt{font:400 15px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px;text-align:center}
@@ -471,6 +535,16 @@ function statsBlock(rows){const w=document.createElement('div');w.className='pst
     tr.insertCell().textContent=r.label;const s=tr.insertCell();s.textContent=r.score;s.className='sc';
     tr.appendChild(pcell(r.vs_all));tr.appendChild(pcell(r.vs_class))});
   w.appendChild(t);return w}
+document.querySelectorAll('.donut').forEach(box=>{
+  const tabs=[...box.querySelectorAll('.dtab')],views=[...box.querySelectorAll('.dview')];
+  tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));views.forEach((v,j)=>v.hidden=j!==i)});
+  views.forEach(v=>{const c=v.querySelector('.dc'),def=c.innerHTML;
+    const on=el=>{v.classList.add('hov');v.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+      v.querySelectorAll('[data-s="'+el.dataset.s+'"]').forEach(x=>x.classList.add('hl'));
+      c.replaceChildren(mk('b','',el.dataset.l),mk('span','',el.dataset.v),mk('i','',el.dataset.p))};
+    const off=()=>{v.classList.remove('hov');v.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));c.innerHTML=def};
+    v.querySelectorAll('[data-s]').forEach(el=>{el.addEventListener('mouseenter',()=>on(el));el.addEventListener('mouseleave',off);
+      el.addEventListener('click',e=>{if(!e.target.closest('.nm'))on(el)})})})});
 document.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)return;
   const gk=b.dataset.g||'',nk=(b.dataset.n||'').toLowerCase();
   const nodes=[mk('h3','',b.dataset.n),mk('div','meta',b.dataset.c+' \u00b7 Lv '+b.dataset.l),mk('div','big',b.dataset.cp),mk('div','meta','Combat Power \u00b7 Rank #'+b.dataset.r)];

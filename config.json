@@ -10,7 +10,8 @@
    "name": "Omakase",
    "server": "bera",
    "server_label": "Bera 5",
-   "origin": "Formerly B28 → B10"
+   "origin": "Formerly B28 → B10",
+   "welcome": "The kitchen is open, the tables are set, and your seat is waiting. Whether you're here to compete, relax, chat, or simply enjoy the company, we're happy to have you at the table.\n\nWelcome to Omakase.\nNow, let's see what the chef has in store."
   },
   {
    "key": "purify",
@@ -20,5 +21,5 @@
    "origin": "Formerly B28 → B10"
   }
  ],
- "server_history": "Our guilds started on B28, then moved to B10, and now play on B5."
+ "server_history": "Bera 5 was formed by merging the old B28 and B10 servers. Our guilds started on B28, then moved to B10, and now play on B5."
 }

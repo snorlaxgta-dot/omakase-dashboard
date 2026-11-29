@@ -114,7 +114,7 @@ def build_guild(g):
     P = (lambda b: b) if primary else (lambda b: f"{key}-{b}")
     # first link = the guild's name (its home page); the others are plain. On phones the group headings are
     # hidden, so those two carry the guild name as a prefix via data-gn (see the CSS).
-    nav = (f"<a href='#{P('home')}' data-s={P('home')}>{E_(name)}</a>"
+    nav = (f"<a class=grp href='#{P('home')}' data-s={P('home')}>{E_(name)}</a>"
            f"<a href='#{P('scores')}' data-s={P('scores')} data-gn='{E_(name)}'>Score Analysis</a>"
            f"<a href='#{P('lookup')}' data-s={P('lookup')} data-gn='{E_(name)}'>Player Lookup</a>")
     res = {"nav": nav, "fashion": {}, "scores": {}, "updated": "", "count": 0,
@@ -340,6 +340,8 @@ nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
 .grp{margin:16px 10px 6px;font:400 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
 nav a:hover{background:#2f2018;text-decoration:none}
+nav a.grp{margin:14px 0 2px;padding:7px 12px;font:400 24px/1.2 var(--display);letter-spacing:.05em;color:var(--gold)}
+nav a.grp:first-child{margin-top:0}
 nav a.on{background:#3a2616;color:var(--gold);border-left-color:var(--gold);font-weight:700}
 .foot{margin-top:auto;padding:16px 10px 0;color:#8f7d68;font-size:12px}
 .content{flex:1;min-width:0}
@@ -440,7 +442,8 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .brand{display:flex;align-items:center;gap:10px} .brand h1{font-size:18px} .brand p{margin:0}
   .brand.haslogo{text-align:left} .logo{width:46px;margin:0}
   nav{margin-top:8px;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:2px}
-  .grp,.foot{display:none}
+  div.grp,.foot{display:none}
+  nav a.grp{margin:0;padding:6px 14px;font-size:17px}
   nav a[data-gn]::before{content:attr(data-gn) " \00b7 ";color:var(--muted)}
   nav a{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 12px;border-left-width:1px}
   nav a.on{border-color:var(--gold)}
@@ -625,7 +628,7 @@ first = parts[0]
 
 nav = ""
 for g, p in zip(guilds, parts):
-    nav += f"<div class=grp>{E_(g['name'])}</div>" + p["nav"]
+    nav += p["nav"]
 nav += "<div class=grp>Site</div><a href='#about' data-s=about>About &amp; Credits</a>"
 
 def js_json(o):

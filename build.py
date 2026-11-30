@@ -384,6 +384,21 @@ td:nth-child(5){white-space:nowrap}
 .lr{background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;min-width:0}
 .lr span{color:var(--muted);font-size:13px}
 .about p{max-width:680px}
+nav a.cta{margin:2px 0 4px;border:1px solid var(--gold2);color:var(--gold);font-weight:700;text-align:center}
+nav a.cta:hover{background:#3a2616}
+.appform{max-width:680px;display:grid;gap:16px;margin-top:18px}
+.appform label{display:grid;gap:6px;color:var(--muted);font-size:14px}
+.appform input,.appform select,.appform textarea{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+.appform textarea{resize:vertical}
+.appform input:focus,.appform select:focus,.appform textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.appform button{justify-self:start;font:inherit;font-weight:700;color:#1a1008;background:linear-gradient(var(--gold),var(--gold2));border:0;border-radius:10px;padding:11px 24px;cursor:pointer}
+.appform button:disabled{opacity:.5;cursor:not-allowed}
+.appreq{margin:0;padding:10px 14px;border-left:3px solid var(--gold2);background:var(--wood2);border-radius:6px;color:var(--ink);font-size:14px;white-space:pre-line}
+.appreq[hidden]{display:none}
+#appmsg{margin:0;min-height:1.4em} #appmsg.good{color:#7fd99a} #appmsg.bad{color:#ff8a7a}
+.appnote{margin:0;color:var(--muted);font-size:12px}
 .welcome{max-width:780px;margin:4px auto 22px;text-align:center;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(var(--wood),var(--wood2));box-shadow:inset 0 1px 0 #ffffff14}
 .wel-lead{margin:0 0 14px;font-size:16px;line-height:1.7}
 .wel-title{font:400 34px/1.2 var(--display);color:var(--gold);margin:6px 0 4px;letter-spacing:.03em}
@@ -525,6 +540,22 @@ document.querySelectorAll('.lksec').forEach(sec=>{
   const lq=sec.querySelector('.lq');
   lq.oninput=()=>{const s=lq.value.trim().toLowerCase();sec.querySelectorAll('.lres [data-name]').forEach(x=>x.hidden=!!s&&!x.dataset.name.includes(s))}});
 
+const APPLY={endpoint:__APPLYEP__,req:__APPLYREQ__};
+(function(){const af=document.getElementById('appform');if(!af)return;
+  const t0=Date.now(),msg=document.getElementById('appmsg'),btn=document.getElementById('appbtn'),reqp=document.getElementById('appreq');
+  af.guild.onchange=()=>{const r=APPLY.req[af.guild.value]||'';reqp.textContent=r;reqp.hidden=!r};
+  if(!APPLY.endpoint){btn.disabled=true;msg.textContent='Applications are not open yet. Please check back soon.'}
+  af.onsubmit=async e=>{e.preventDefault();msg.className='';
+    const d=Object.fromEntries(new FormData(af));d.t=Date.now()-t0;
+    if(!d.guild||d.ign.trim().length<2||d.discord.trim().length<2||d.reason.trim().length<10){
+      msg.className='bad';msg.textContent='Please choose a guild and fill in your in-game name, Discord username and a short reason.';return}
+    btn.disabled=true;msg.textContent='Sending...';
+    try{const r=await fetch(APPLY.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){af.reset();reqp.hidden=true;msg.className='good';btn.textContent='Sent';
+        msg.textContent='Thank you! Your application has been sent to the officers. We will contact you on Discord.'}
+      else{msg.className='bad';msg.textContent=j.error||'Something went wrong. Please try again.';btn.disabled=false}
+    }catch(err){msg.className='bad';msg.textContent='Could not send your application. Please try again in a moment.';btn.disabled=false}}})();
 const REFRESH_URL=__REFRESHURL__;
 if(/[?&]admin\b/.test(location.search)){document.getElementById('adm').hidden=false;
   document.querySelectorAll('#adm a[data-rf]').forEach(a=>a.onclick=e=>{e.preventDefault();
@@ -623,13 +654,39 @@ if has(LOGO):   # preview card when the link is pasted in Discord etc.
                    f'<meta property=og:image content="{SITE_URL.rstrip("/")}/{LOGO}">\n<meta name=twitter:card content=summary>\n')
 
 guilds = load_guilds(cfg)
+APPLY_EP = (cfg.get("apply_endpoint") or "").strip()
+APPLY_INTRO = cfg.get("apply_intro") or "Thinking of joining us? Tell us a little about yourself and an officer will reach out to you on Discord."
+apply_opts = "".join(f"<option value='{E_(g['name'])}'>{E_(g['name'])}</option>" for g in guilds)
+apply_req = {g["name"]: g["requirements"] for g in guilds if (g.get("requirements") or "").strip()}
+apply_sec = f"""<section class=sec id=apply>
+  <h2 class=title>Apply Now</h2><p class=sub>{E_(APPLY_INTRO)}</p>
+  <form id=appform class=appform novalidate>
+    <label>Which guild would you like to join? *
+      <select name=guild required><option value="">Choose a guild...</option>{apply_opts}</select></label>
+    <p class=appreq id=appreq hidden></p>
+    <label>In-game name *<input name=ign maxlength=24 required autocomplete=off></label>
+    <div class=row2>
+      <label>Class<input name=cls maxlength=40 autocomplete=off></label>
+      <label>Level<input name=level maxlength=3 inputmode=numeric autocomplete=off></label>
+      <label>Combat Power<input name=cp maxlength=24 placeholder="e.g. 12AA 300T" autocomplete=off></label>
+    </div>
+    <label>Your Discord username (so we can contact you) *<input name=discord maxlength=40 required autocomplete=off></label>
+    <label>Time zone and when you usually play<input name=tz maxlength=60 autocomplete=off></label>
+    <label>Why do you want to join us? *<textarea name=reason maxlength=1000 rows=5 required></textarea></label>
+    <label>Anything else we should know?<textarea name=extra maxlength=500 rows=3></textarea></label>
+    <div class=hp aria-hidden=true><label>Leave this empty<input name=website tabindex=-1 autocomplete=off></label></div>
+    <button type=submit id=appbtn>Send application</button>
+    <p id=appmsg role=status></p>
+    <p class=appnote>We only use what you write here to review your application. Fields marked * are required.</p>
+  </form>
+</section>"""
 parts = [build_guild(g) for g in guilds]
 first = parts[0]
 
 nav = ""
 for g, p in zip(guilds, parts):
     nav += p["nav"]
-nav += "<div class=grp>Site</div><a href='#about' data-s=about>About &amp; Credits</a>"
+nav += "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a>"
 
 def js_json(o):
     return json.dumps(o).replace("</", "<\\/")
@@ -646,7 +703,9 @@ for tok, val in {
     "__BRANDSUB__": E_(f"{guilds[0]['server_label']} · {first['count']} members"),
     "__NAV__": nav,
     "__UPDATED__": E_(first["updated"] or "-"),
-    "__SECTIONS__": "\n".join(p["sections"] for p in parts),
+    "__SECTIONS__": "\n".join(p["sections"] for p in parts) + "\n" + apply_sec,
+    "__APPLYEP__": js_json(APPLY_EP),
+    "__APPLYREQ__": js_json(apply_req),
     "__HISTORY__": (f"<p>{E_(cfg['server_history'])}</p>" if cfg.get("server_history") else ""),
     "__NAMES__": E_(" and ".join(g["name"] for g in guilds)),
     "__SOURCES__": ", ".join(f'<a href="{E_(p["source"])}">{E_(g["name"])} on MapleIdle.gg</a>' for g, p in zip(guilds, parts)),

@@ -40,14 +40,14 @@ def load_guilds(cfg):
     return out
 
 
-UNITS = {"T": 1, "AA": 1000, "AB": 10**6, "AC": 10**9}   # in trillions
+UNITS = {"B": 0.001, "T": 1, "AA": 1000, "AB": 10**6, "AC": 10**9}   # in trillions (B = billions, used by CP below 1AA, e.g. "966T 708B")
 SPRITE_RE = re.compile(r"https://cdn\.mapleidle\.gg/sprites/[0-9a-f]+\.png")
 FASHION_DELAY = float(cfg.get("delay_seconds", 3))
 FASHION_PER_RUN = 30
 
 
 def cp_to_num(s):
-    return sum(int(n) * UNITS[u] for n, u in re.findall(r"(\d+)\s*(AC|AB|AA|T)", s))
+    return int(sum(int(n) * UNITS[u] for n, u in re.findall(r"(\d+)\s*(AC|AB|AA|T|B)", s)))
 
 
 class RateLimited(Exception):
@@ -110,7 +110,7 @@ def parse_members(text):
         if lines[i] == str(expected):
             j, block = i + 1, []
             while j < len(lines):
-                m = re.fullmatch(r"(\d+)\s+((?:\d+\s*(?:AC|AB|AA|T)\s*)+)", lines[j])
+                m = re.fullmatch(r"(\d+)\s+((?:\d+\s*(?:AC|AB|AA|T|B)\s*)+)", lines[j])
                 if m: break
                 block.append(lines[j]); j += 1
                 if len(block) > 4: break
@@ -126,7 +126,7 @@ def parse_members(text):
     return members
 
 
-CP_FULL = r"(?:\d+\s*(?:AC|AB|AA|T)\s*)+"
+CP_FULL = r"(?:\d+\s*(?:AC|AB|AA|T|B)\s*)+"
 
 
 def parse_members_loose(text):

@@ -12,7 +12,7 @@
  "kirasdaad": {
   "name": "KirasDaad",
   "image": "fashion/purify/kirasdaad.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
  },
  "jovfjovf": {
   "name": "jovfjovf",
@@ -22,7 +22,7 @@
  "kremepiepro": {
   "name": "KremePiePro",
   "image": "fashion/purify/kremepiepro.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
  },
  "iquy": {
   "name": "Iquy",
@@ -47,7 +47,7 @@
  "aokun": {
   "name": "aokun",
   "image": "fashion/purify/aokun.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
  },
  "delsonpls": {
   "name": "delsonpls",
@@ -67,16 +67,21 @@
  "birkenstalk": {
   "name": "birkenstalk",
   "image": "fashion/purify/birkenstalk.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
  },
  "fathergreeb": {
   "name": "FatherGreeb",
   "image": "fashion/purify/fathergreeb.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
  },
  "dbreak": {
   "name": "DBreak",
   "image": "fashion/purify/dbreak.png",
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
+ },
+ "uchihaswavey": {
+  "name": "UchihaSwavey",
+  "image": "fashion/purify/uchihaswavey.png",
+  "updated": "2026-11-29"
  }
 }

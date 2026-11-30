@@ -159,9 +159,9 @@ def build_guild(g):
         note = (f"<p class=note>{E_(name)} has no data yet. Run the refresh once so its roster is collected "
                 f"(the browser helper does this automatically), and this page fills in.</p>")
         res["sections"] = (
-            f"<section class='sec gsec{' on' if primary else ''}' id={P('home')}><h2 class=title>{E_(name)}</h2>{note}</section>"
-            f"<section class=sec id={P('scores')}><h2 class=title>Score Analysis</h2>{note}</section>"
-            f"<section class=sec id={P('lookup')}><h2 class=title>Player Lookup</h2>{note}</section>")
+            f"<section class='sec gsec{' on' if primary else ''}' id={P('home')} data-g='{key}'><h2 class=title>{E_(name)}</h2>{note}</section>"
+            f"<section class=sec id={P('scores')} data-g='{key}'><h2 class=title>Score Analysis</h2>{note}</section>"
+            f"<section class=sec id={P('lookup')} data-g='{key}'><h2 class=title>Player Lookup</h2>{note}</section>")
         return res
 
     res["updated"], res["count"], res["source"] = d["updated"], len(ms), d.get("source", res["source"])
@@ -191,8 +191,9 @@ def build_guild(g):
         (round(sum(lv) / len(lv), 1), "average level")])
 
     # ---- CP distribution as round charts (two views: share of total CP per member, members per CP bracket)
-    PALETTE = ["#e4b46c", "#c4451c", "#ee9b8c", "#cc9c54", "#fbe9c8", "#b0261c", "#f0a15a", "#d9824a", "#a8793a"]
-    OTHERS = "#5b4630"
+    th = g.get("theme") or {}
+    PALETTE = th.get("palette") or ["#e4b46c", "#c4451c", "#ee9b8c", "#cc9c54", "#fbe9c8", "#b0261c", "#f0a15a", "#d9824a", "#a8793a"]
+    OTHERS = th.get("others") or "#5b4630"
 
     def mix(c1, c2, t):
         a_, b_ = [int(c1[i:i + 2], 16) for i in (1, 3, 5)], [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
@@ -228,7 +229,7 @@ def build_guild(g):
     bk = collections.Counter(int(math.log2(max(m["cp"], 1))) for m in ms)
     ks = [k for k in range(max(bk), min(bk) - 1, -1) if bk.get(k)]
     bslices = [{"label": f"{short(2**k)} to {short(2**(k+1))}", "v": bk[k], "text": f"{bk[k]} member{'s' if bk[k] != 1 else ''}",
-                "color": mix("#e4b46c", "#7a3a1e", i / max(len(ks) - 1, 1))} for i, k in enumerate(ks)]
+                "color": mix(th.get("gold") or "#e4b46c", th.get("ramp_end") or "#7a3a1e", i / max(len(ks) - 1, 1))} for i, k in enumerate(ks)]
 
     donut = (f"<div class=donut><div class=dtabs><button type=button class='dtab on'>Share of total CP</button>"
              f"<button type=button class=dtab>Members per CP bracket</button></div>"
@@ -274,7 +275,7 @@ def build_guild(g):
                 wp.append(f"<h2 class=wel-title>{E_(lines[0])}</h2>" + "".join(f"<p class=wel-sub>{E_(l)}</p>" for l in lines[1:]))
         welcome_html = "<div class=welcome>" + "".join(wp) + "</div>"
 
-    home = f"""<section class="sec gsec{' on' if primary else ''}" id={P('home')}>
+    home = f"""<section class="sec gsec{' on' if primary else ''}" id={P('home')} data-g='{key}'>
   {welcome_html}
   {banner}
   <h2 class=title>{E_(name)} Overview</h2><p class=sub>{E_(where(g))} · updated {E_(d['updated'])}</p>
@@ -324,7 +325,7 @@ def build_guild(g):
                      f"This tab fills in automatically once the daily update includes them.</p>")
         tab_links += f"<a href='#{P(ck)}' data-t={P(ck)} data-sec={P('scores')}>{label}</a>"
         panels += f"<div class=panel data-t={P(ck)} data-sec={P('scores')}>{table}</div>"
-    scores_sec = (f"<section class=sec id={P('scores')}><h2 class=title>{E_(name)} Score Analysis</h2>"
+    scores_sec = (f"<section class=sec id={P('scores')} data-g='{key}'><h2 class=title>{E_(name)} Score Analysis</h2>"
                   f"<p class=sub>Each member's best score in every guild content. Pick a tab.</p>"
                   f"<div class=tabs>{tab_links}</div>{panels}</section>")
 
@@ -344,7 +345,7 @@ def build_guild(g):
 
     lookup_cards = "".join(f"<div class=lr data-name='{E_(m['name'].lower())}'>{btn(m)}"
                            f"<span>{E_(m['class'])} · Lv {m['level']} · {E_(m['cp_text'])}</span></div>" for m in ms)
-    lookup = (f"<section class='sec lksec' id={P('lookup')}><h2 class=title>Player Lookup</h2>"
+    lookup = (f"<section class='sec lksec' id={P('lookup')} data-g='{key}'><h2 class=title>Player Lookup</h2>"
               f"<p class=sub>Find a member of {E_(name)}</p>"
               f"<div class=lk><input type=search class=lq placeholder='Type a character name' aria-label='Character name'></div>"
               f"<div class=lres>{lookup_cards}</div></section>")
@@ -358,14 +359,14 @@ TEMPLATE = r"""<!doctype html><meta charset=utf-8><meta name=viewport content="w
 __HEAD_EXTRA__
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
-__FONTFACES__:root{--display:"Honey Mushroom",Cinzel,Georgia,serif;--serif:"Veloire",Cinzel,Georgia,serif;--bg:#0d0b09;--wood:#1f1710;--wood2:#15100b;--line:#7a5a2c;--gold:#e4b46c;--gold2:#cc9c54;--maple:#c4451c;--ink:#fbe9c8;--muted:#c0a885;--lav:#ee9b8c}
+__FONTFACES__:root{--bg1:#0d0b09;--bg2:#130e0a;--bg3:#0a0806;--glow-rgb:204,156,84;--aside1:#17110b;--aside2:#0e0a07;--hover:#2f2018;--hover2:#33221a;--active:#3a2616;--soft:#3a2a1e;--soft2:#2a1c14;--gold-rgb:228,180,108;--display:"Honey Mushroom",Cinzel,Georgia,serif;--serif:"Veloire",Cinzel,Georgia,serif;--bg:#0d0b09;--wood:#1f1710;--wood2:#15100b;--line:#7a5a2c;--gold:#e4b46c;--gold2:#cc9c54;--maple:#c4451c;--ink:#fbe9c8;--muted:#c0a885;--lav:#ee9b8c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;display:flex;min-height:100vh;color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(900px 420px at 60% 0,#cc9c5424,transparent),linear-gradient(#0d0b09,#130e0a 45%,#0a0806);background-attachment:fixed}
+body{margin:0;display:flex;min-height:100vh;color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(900px 420px at 60% 0,rgba(var(--glow-rgb),.14),transparent),linear-gradient(var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed}
 a{color:var(--lav);text-decoration:none} a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mono{font-variant-numeric:tabular-nums}
-aside{position:sticky;top:0;align-self:flex-start;height:100vh;width:250px;flex:none;padding:24px 14px;background:linear-gradient(#17110b,#0e0a07);border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
+aside{position:sticky;top:0;align-self:flex-start;height:100vh;width:250px;flex:none;padding:24px 14px;background:linear-gradient(var(--aside1),var(--aside2));border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .brand.haslogo{text-align:center}
 .logo{display:block;width:min(100%,196px);height:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 14px #000a)}
@@ -374,15 +375,15 @@ aside{position:sticky;top:0;align-self:flex-start;height:100vh;width:250px;flex:
 nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
 .grp{margin:16px 10px 6px;font:400 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);border-left:3px solid transparent}
-nav a:hover{background:#2f2018;text-decoration:none}
+nav a:hover{background:var(--hover);text-decoration:none}
 nav a.grp{margin:14px 0 2px;padding:7px 12px;font:400 24px/1.2 var(--display);letter-spacing:.05em;color:var(--gold)}
 nav a.grp:first-child{margin-top:0}
-nav a.on{background:#3a2616;color:var(--gold);border-left-color:var(--gold);font-weight:700}
+nav a.on{background:var(--active);color:var(--gold);border-left-color:var(--gold);font-weight:700}
 .foot{margin-top:auto;padding:16px 10px 0;color:#8f7d68;font-size:12px}
 .content{flex:1;min-width:0}
 .inner{max-width:1020px;margin:0 auto;padding:22px 28px 10px}
 .sec{display:none} .sec.on{display:block}
-.banner{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3);object-fit:cover;object-position:center;margin:0 auto 6px;border:2px solid var(--gold2);border-radius:16px;box-shadow:0 12px 40px #000a,0 0 0 5px #2d1d15}
+.banner{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3);object-fit:cover;object-position:center;margin:0 auto 6px;border:2px solid var(--gold2);border-radius:16px;box-shadow:0 12px 40px #000a,0 0 0 5px var(--wood)}
 .title{margin:18px 0 2px;font:400 34px/1.2 var(--display);letter-spacing:.04em;color:var(--gold)}
 .sub{margin:0 0 6px;color:var(--muted);font-family:var(--serif);font-size:17px}
 .note{background:var(--wood2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);max-width:640px}
@@ -397,20 +398,20 @@ small{color:var(--lav);margin-left:6px}
 .hrow .lb{color:var(--ink);overflow-wrap:anywhere}
 .hrow .tr{display:flex;align-items:center;height:16px}
 .hrow .tr i{display:block;height:13px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--maple),var(--gold));min-width:2px}
-.hrow .tr i.zero{background:#3a2a1e}
+.hrow .tr i.zero{background:var(--soft)}
 .hrow .ct{text-align:right;color:var(--muted)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .tools input,.tools select,.lk input{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:0}
 .tools input{width:min(100%,260px)} .tools .cnt{color:var(--muted);font-size:13px}
 .tw{overflow-x:auto} .sub+.tw{margin-top:14px}
 table{width:100%;border-collapse:collapse;background:var(--wood2);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #3a2a1e;position:relative}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--soft);position:relative}
 th{background:var(--wood);color:var(--gold);font:400 14px var(--serif);letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--gold2);white-space:nowrap}
 table.sortable th{cursor:pointer;user-select:none}
 th.asc::after{content:" \25B2"} th.desc::after{content:" \25BC"}
-tr:hover td{background:#33221a}
-.top1 td:first-child{color:#e4b46c;font-weight:700} .top2 td:first-child{color:#d8dbe6;font-weight:700} .top3 td:first-child{color:#d38a4f;font-weight:700}
-.cpbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#e4b46c38,#e4b46c0a);z-index:0}
+tr:hover td{background:var(--hover2)}
+.top1 td:first-child{color:var(--gold);font-weight:700} .top2 td:first-child{color:#d8dbe6;font-weight:700} .top3 td:first-child{color:#d38a4f;font-weight:700}
+.cpbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.04));z-index:0}
 td:nth-child(5){white-space:nowrap}
 .panel td:nth-child(9),small{white-space:nowrap}
 .nm{background:none;border:0;color:var(--lav);font:inherit;font-weight:600;cursor:pointer;padding:0;text-align:left} .nm:hover{color:var(--gold);text-decoration:underline}
@@ -420,7 +421,7 @@ td:nth-child(5){white-space:nowrap}
 .lr span{color:var(--muted);font-size:13px}
 .about p{max-width:680px}
 nav a.cta{margin:2px 0 4px;border:1px solid var(--gold2);color:var(--gold);font-weight:700;text-align:center}
-nav a.cta:hover{background:#3a2616}
+nav a.cta:hover{background:var(--active)}
 .appform{max-width:680px;display:grid;gap:16px;margin-top:18px}
 .appform label{display:grid;gap:6px;color:var(--muted);font-size:14px}
 .appform input,.appform select,.appform textarea{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
@@ -441,7 +442,7 @@ nav a.cta:hover{background:#3a2616}
 .donut{margin-top:6px}
 .dtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
 .dtab{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
-.dtab:hover{background:#33221a} .dtab.on{border-color:var(--gold);color:var(--gold);background:#3a2616;font-weight:700}
+.dtab:hover{background:var(--hover2)} .dtab.on{border-color:var(--gold);color:var(--gold);background:var(--active);font-weight:700}
 .dview{display:flex;flex-wrap:wrap;gap:28px;align-items:center} .dview[hidden]{display:none}
 .dwrap{position:relative;width:min(100%,290px);flex:none}
 .dwrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px #0009)}
@@ -452,7 +453,7 @@ nav a.cta:hover{background:#3a2616}
 .dc span{color:var(--ink);font-size:14px;line-height:1.3} .dc i{font-style:normal;color:var(--muted);font-size:13px}
 .dleg{flex:1;min-width:250px;display:grid;gap:3px}
 .dl{display:grid;grid-template-columns:14px minmax(0,1fr) auto 54px;gap:10px;align-items:center;padding:5px 8px;border-radius:8px;font-size:14px}
-.dl.hl{background:#2a1c14}
+.dl.hl{background:var(--soft2)}
 .dot{width:12px;height:12px;border-radius:4px;display:block}
 .dn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dv{color:var(--gold);font-family:var(--serif);font-size:15px;white-space:nowrap}
@@ -466,14 +467,14 @@ table.pst{width:100%;min-width:290px;font-size:13px}
 .pstn{color:var(--muted);font-size:12px;margin:12px 0 0}
 .mrow{display:grid;grid-template-columns:clamp(100px,22vw,170px) 1fr auto;align-items:center;gap:12px;margin:7px 0}
 .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt{height:16px;background:#2a1c14;border-radius:4px;overflow:hidden}
+.mt{height:16px;background:var(--soft2);border-radius:4px;overflow:hidden}
 .mt i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--maple),var(--gold))}
 .mv{font-family:var(--serif);font-size:17px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:92px}
 h3.sh{font:400 18px var(--display);letter-spacing:.08em;color:var(--gold2);margin:26px 0 2px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
 .tabs a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--wood2);white-space:nowrap}
-.tabs a:hover{background:#33221a;text-decoration:none}
-.tabs a.on{border-color:var(--gold);color:var(--gold);background:#3a2616;font-weight:700}
+.tabs a:hover{background:var(--hover2);text-decoration:none}
+.tabs a.on{border-color:var(--gold);color:var(--gold);background:var(--active);font-weight:700}
 .panel{display:none} .panel.on{display:block}
 .tools .sl{color:var(--muted);font-size:13px;margin-left:6px}
 .tools button{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
@@ -483,7 +484,7 @@ footer{max-width:1020px;margin:0 auto;padding:6px 28px 40px;color:#8f7d68;font-s
 dialog{background:linear-gradient(var(--wood),var(--wood2));color:var(--ink);border:2px solid var(--gold2);border-radius:16px;padding:26px 36px;min-width:260px;text-align:center;box-shadow:0 20px 60px #000a}
 dialog::backdrop{background:#0a0806d9}
 dialog .fit{margin:14px auto 2px}
-dialog .fit img{max-height:min(52vh,420px);max-width:100%;height:auto;border-radius:10px;image-rendering:pixelated;background:#2a1c14}
+dialog .fit img{max-height:min(52vh,420px);max-width:100%;height:auto;border-radius:10px;image-rendering:pixelated;background:var(--soft2)}
 dialog .fitdate{color:#8f7d68;font-size:12px;margin:4px 0 0}
 dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog .big{font:400 34px var(--serif);color:var(--gold);margin:14px 0 4px} dialog .meta{color:var(--muted)}
 @media (max-width:820px){
@@ -502,7 +503,7 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .title{font-size:24px}
   .banner{aspect-ratio:var(--arm,2)}
 }
-</style>
+__THEMES__</style>
 <aside>
   <div class="brand__BRANDCLS__">__LOGO__<h1__H1ATTR__>__BRAND__</h1><p>__BRANDSUB__</p></div>
   <nav aria-label="Pages">
@@ -533,6 +534,8 @@ let cur=null;
 function route(){let h=(location.hash||'#home').slice(1);
   if(TABSEC[h]){lastTab[TABSEC[h]]=h;h=TABSEC[h]}
   const id=secs.some(s=>s.id===h)?h:'home';
+  const cs=secs.find(s=>s.id===id);document.documentElement.dataset.guild=(cs&&cs.dataset.g)||'';
+  const tc=document.querySelector('meta[name=theme-color]'),bg1=getComputedStyle(document.documentElement).getPropertyValue('--bg1').trim();if(tc&&bg1)tc.content=bg1;
   secs.forEach(s=>s.classList.toggle('on',s.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.s===id));
   TABS.forEach(a=>a.classList.toggle('on',lastTab[a.dataset.sec]===a.dataset.t));
   PANELS.forEach(p=>p.classList.toggle('on',lastTab[p.dataset.sec]===p.dataset.t));
@@ -724,6 +727,19 @@ for g, p in zip(guilds, parts):
     nav += p["nav"]
 nav += "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a>"
 
+THEME_KEYS = {"bg", "bg1", "bg2", "bg3", "glow-rgb", "aside1", "aside2", "hover", "hover2", "active", "soft", "soft2",
+              "wood", "wood2", "line", "gold", "gold2", "maple", "ink", "muted", "lav"}
+themes = ""
+for g_ in guilds:
+    th_ = g_.get("theme") or {}
+    decl = [f"--{k}:{v}" for k, v in th_.items() if k in THEME_KEYS and isinstance(v, str) and re.fullmatch(r"[#a-zA-Z0-9(),.%\s/-]+", v)]
+    gh = th_.get("gold", "")
+    if re.fullmatch(r"#[0-9a-fA-F]{6}", gh):
+        decl.append("--gold-rgb:" + ",".join(str(int(gh[i:i + 2], 16)) for i in (1, 3, 5)))
+    if decl:
+        themes += f'html[data-guild="{g_["key"]}"]{{{";".join(decl)}}}\n'
+
+
 def js_json(o):
     return json.dumps(o).replace("</", "<\\/")
 
@@ -731,6 +747,7 @@ page = TEMPLATE
 for tok, val in {
     "__TITLE__": E_(" & ".join(g["name"] for g in guilds)),
     "__FONTFACES__": fontfaces,
+    "__THEMES__": themes,
     "__BRAND__": E_(guilds[0]["name"]),
     "__LOGO__": logo_html.replace("{}", E_(guilds[0]["name"])),
     "__BRANDCLS__": " haslogo" if logo_html else "",

@@ -21,10 +21,46 @@
    "server_label": "Bera 5",
    "origin": "Formerly B28 → B10",
    "requirements": "",
-   "banner": "purify-banner.jpg"
+   "banner": "purify-banner.jpg",
+   "theme": {
+    "bg": "#140914",
+    "bg1": "#150a1a",
+    "bg2": "#1b0c17",
+    "bg3": "#0b0508",
+    "glow-rgb": "205,120,113",
+    "aside1": "#1d0f1d",
+    "aside2": "#0d0610",
+    "wood": "#251325",
+    "wood2": "#180b18",
+    "line": "#7d4256",
+    "gold": "#f2a98b",
+    "gold2": "#c8687a",
+    "maple": "#a80d1d",
+    "ink": "#f6e9ee",
+    "muted": "#bfa3b3",
+    "lav": "#c9aef0",
+    "hover": "#2a1429",
+    "hover2": "#331a31",
+    "active": "#472139",
+    "soft": "#3a2237",
+    "soft2": "#2a1828",
+    "palette": [
+     "#f2a98b",
+     "#c8687a",
+     "#e6c27a",
+     "#c9aef0",
+     "#a80d1d",
+     "#cd7871",
+     "#945c71",
+     "#e6a184",
+     "#7a3f52"
+    ],
+    "others": "#4a2a3f",
+    "ramp_end": "#5c1a2a"
+   }
   }
  ],
  "server_history": "Bera 5 was formed by merging the old B28 and B10 servers. Our guilds started on B28, then moved to B10, and now play on B5.",
- "apply_endpoint": "https://discord.com/api/webhooks/1576785115332354249/Y8nZ-qdeqtFhFPT_WfrsW9SAPyDCEDd7Iyqcd9npwm1Z-FJZEBeCgFfThT8F-cSEMJEU",
+ "apply_endpoint": "",
  "apply_intro": "Thinking of joining us? Tell us a little about yourself and an officer will reach out to you on Discord."
 }

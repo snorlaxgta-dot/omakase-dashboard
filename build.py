@@ -141,6 +141,80 @@ def role_tag(m):
     return f" <small>{E_(m['role'])}</small>" if m.get("role") else ""
 
 
+# ---- Training Ground "score vs CP" scatter (log-log), one per guild, shown above the Training Ground table.
+# Baseline curve is MapleIdle.gg's own fit for the whole server: score ~ e^7.34 * CP^0.24 (CP in raw units, 1T = 1e12).
+TG_A, TG_B = 7.34, 0.24
+TG_COLORS = {"Hero": "#34d399", "Paladin": "#e8920c", "Dark Knight": "#a78bfa", "Ice/Lightning Mage": "#22d3ee",
+             "Fire/Poison Mage": "#fb7d3c", "Bishop": "#f5d02a", "Bowmaster": "#84cc16", "Marksman": "#60a5fa",
+             "Night Lord": "#f87171", "Shadower": "#ec4899", "Buccaneer": "#e5532d", "Corsair": "#c9a227"}
+
+
+def tg_chart(items, key):
+    """items = [(member, score-entry)]. Returns the chart HTML, or "" if there are fewer than 2 usable points."""
+    pts = []
+    for m, e in items:
+        sc, cpv = e.get("score"), cp_val(e.get("cp"))
+        if isinstance(sc, (int, float)) and sc > 0 and cpv != "" and cpv > 0:
+            pts.append((m, e, cpv * 1e12, float(sc)))
+    if len(pts) < 2:
+        return ""
+    W, H, L, R, T, B = 720, 380, 58, 16, 14, 44
+    lx = [math.log10(p[2]) for p in pts]
+    ly = [math.log10(p[3]) for p in pts]
+    def span(vals):      # padded log10 range, never narrower than half a decade
+        lo, hi = min(vals) - .08, max(vals) + .08
+        if hi - lo < .5:
+            lo, hi = lo - (.5 - (hi - lo)) / 2, hi + (.5 - (hi - lo)) / 2
+        return lo, hi
+
+    def ticks(lo, hi):   # 1-2-5 gridlines, or just powers of ten when the axis spans many decades
+        mults = (1,) if hi - lo > 3.2 else (1, 2, 5)
+        return [v for k in range(math.floor(lo), math.ceil(hi) + 1) for mm in mults
+                for v in [mm * 10 ** k] if lo <= math.log10(v) <= hi]
+
+    xlo, xhi = span(lx)
+    ylo, yhi = span(ly)
+    px = lambda v: L + (v - xlo) / (xhi - xlo) * (W - L - R)
+    py = lambda v: T + (yhi - v) / (yhi - ylo) * (H - T - B)
+    ln10 = math.log(10)
+    base_log = lambda x: (TG_A + TG_B * ln10 * x) / ln10          # log10(baseline) at log10(CP) = x
+    cp_tick = lambda v: short(v / 1e12) if v >= 1e12 else f"{v / 1e12:g}T"
+
+    svg = ""
+    for v in ticks(xlo, xhi):
+        x = px(math.log10(v))
+        svg += (f"<line x1='{x:.1f}' x2='{x:.1f}' y1='{T}' y2='{H - B}' stroke='var(--soft)' stroke-width='1'/>"
+                f"<text x='{x:.1f}' y='{H - B + 17}' text-anchor='middle' font-size='11' fill='var(--muted)'>{cp_tick(v)}</text>")
+    for v in ticks(ylo, yhi):
+        y = py(math.log10(v))
+        svg += (f"<line x1='{L}' x2='{W - R}' y1='{y:.1f}' y2='{y:.1f}' stroke='var(--soft)' stroke-width='1'/>"
+                f"<text x='{L - 8}' y='{y + 4:.1f}' text-anchor='end' font-size='11' fill='var(--muted)'>{score_text(v)}</text>")
+    svg += (f"<line x1='{L}' x2='{W - R}' y1='{H - B}' y2='{H - B}' stroke='var(--line)'/>"
+            f"<line x1='{L}' x2='{L}' y1='{T}' y2='{H - B}' stroke='var(--line)'/>"
+            f"<text x='{(L + W - R) / 2:.0f}' y='{H - 6}' text-anchor='middle' font-size='12' fill='var(--muted)'>CP at score</text>"
+            f"<text transform='translate(14 {(T + H - B) / 2:.0f}) rotate(-90)' text-anchor='middle' font-size='12' fill='var(--muted)'>Training Ground score</text>"
+            f"<clipPath id='tgclip-{key}'><rect x='{L}' y='{T}' width='{W - L - R}' height='{H - T - B}'/></clipPath>"
+            f"<g clip-path='url(#tgclip-{key})'><line x1='{px(xlo):.1f}' y1='{py(base_log(xlo)):.1f}' x2='{px(xhi):.1f}' y2='{py(base_log(xhi)):.1f}' "
+            f"stroke='var(--muted)' stroke-width='1.5' stroke-dasharray='6 5' opacity='.8'/></g>")
+
+    for m, e, cpr, sc in sorted(pts, key=lambda p: p[3]):
+        vs = (sc / (math.exp(TG_A) * cpr ** TG_B) - 1) * 100
+        col = TG_COLORS.get(m["class"], "#9ca3af")
+        svg += (f"<circle class='tgd nm' cx='{px(math.log10(cpr)):.1f}' cy='{py(math.log10(sc)):.1f}' r='5.5' fill='{col}' "
+                f"data-g='{E_(key)}' data-n='{E_(m['name'])}' data-c='{E_(m['class'])}' data-l='{m['level']}' data-cp='{E_(m['cp_text'])}' "
+                f"data-r='{m['rank']}' data-k='{E_(m['class'])}' data-sc='{E_(score_text(sc))}' data-cps='{E_(str(e.get('cp')))}' data-vs='{vs:+.1f}%'></circle>")
+
+    order = list(TG_COLORS)
+    classes = sorted({p[0]["class"] for p in pts}, key=lambda c: (order.index(c) if c in order else 99, c))
+    legend = "".join(f"<button type=button class=tgl data-k='{E_(c)}'><i style='background:{TG_COLORS.get(c, '#9ca3af')}'></i>{E_(c)}</button>" for c in classes)
+    return (f"<div class=tgc><h3 class=sh>Training Ground score vs CP</h3>"
+            f"<p class=hint>Each dot is a member's best Training Ground score against their CP at that time. "
+            f"Click a class to highlight it, or click a dot to open the profile.</p>"
+            f"<svg viewBox='0 0 {W} {H}' role=img aria-label='Training Ground score against combat power'>{svg}</svg>"
+            f"<div class=tgtip hidden></div>"
+            f"<div class=tgleg>{legend}<span class=tgbase><b></b>Baseline (MapleIdle.gg, whole server) &asymp; e<sup>{TG_A}</sup>&middot;CP<sup>{TG_B}</sup></span></div></div>")
+
+
 def build_guild(g):
     key, name, primary = g["key"], g["name"], g["primary"]
     P = (lambda b: b) if primary else (lambda b: f"{key}-{b}")
@@ -323,6 +397,8 @@ def build_guild(g):
         else:
             table = (f"<p class=note>No {label} scores have been collected for this guild yet. "
                      f"This tab fills in automatically once the daily update includes them.</p>")
+        if ck == "training" and items:
+            table = tg_chart(items, key) + table
         tab_links += f"<a href='#{P(ck)}' data-t={P(ck)} data-sec={P('scores')}>{label}</a>"
         panels += f"<div class=panel data-t={P(ck)} data-sec={P('scores')}>{table}</div>"
     scores_sec = (f"<section class=sec id={P('scores')} data-g='{key}'><h2 class=title>{E_(name)} Score Analysis</h2>"
@@ -487,6 +563,20 @@ dialog .fit{margin:14px auto 2px}
 dialog .fit img{max-height:min(52vh,420px);max-width:100%;height:auto;border-radius:10px;image-rendering:pixelated;background:var(--soft2)}
 dialog .fitdate{color:#8f7d68;font-size:12px;margin:4px 0 0}
 dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog .big{font:400 34px var(--serif);color:var(--gold);margin:14px 0 4px} dialog .meta{color:var(--muted)}
+.tgc{position:relative;margin:0 0 20px;padding:14px 14px 12px;background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:12px}
+.tgc h3.sh{margin-top:0}
+.tgc svg{display:block;width:100%;height:auto}
+.tgd{cursor:pointer;stroke:var(--wood2);stroke-width:1.5;transition:opacity .15s}
+.tgd:hover{stroke:var(--ink);stroke-width:2}
+.tgc.sel .tgd{opacity:.12} .tgc.sel .tgd.on{opacity:1}
+.tgleg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tgl{font:inherit;font-size:13px;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tgl:hover{background:var(--hover2)} .tgl.on{border-color:var(--gold);color:var(--gold);background:var(--active)}
+.tgl i{width:10px;height:10px;border-radius:50%;display:block}
+.tgbase{color:var(--muted);font-size:12px;display:inline-flex;align-items:center;gap:7px}
+.tgbase b{width:22px;border-top:2px dashed var(--muted);display:block}
+.tgtip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);min-width:150px;padding:8px 12px;background:var(--wood);border:1px solid var(--gold2);border-radius:10px;box-shadow:0 8px 24px #000a;font-size:13px;line-height:1.45;text-align:left}
+.tgtip[hidden]{display:none} .tgtip b{display:block;color:var(--gold);font-size:14px} .tgtip span{display:block;color:var(--muted)}
 @media (max-width:820px){
   body{display:block}
   html{scroll-padding-top:124px}   /* linked pages (#purify-home...) land below the sticky menu */
@@ -620,6 +710,21 @@ document.querySelectorAll('.donut').forEach(box=>{
     const off=()=>{v.classList.remove('hov');v.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));c.innerHTML=def};
     v.querySelectorAll('[data-s]').forEach(el=>{el.addEventListener('mouseenter',()=>on(el));el.addEventListener('mouseleave',off);
       el.addEventListener('click',e=>{if(!e.target.closest('.nm'))on(el)})})})});
+document.querySelectorAll('.tgc').forEach(box=>{
+  const tip=box.querySelector('.tgtip'),dots=[...box.querySelectorAll('.tgd')],ls=[...box.querySelectorAll('.tgl')];
+  ls.forEach(l=>l.onclick=()=>{const on=!l.classList.contains('on');ls.forEach(x=>x.classList.remove('on'));
+    box.classList.toggle('sel',on);
+    if(on)l.classList.add('on');
+    dots.forEach(d=>d.classList.toggle('on',on&&d.dataset.k===l.dataset.k))});
+  const line=(t,c)=>{const x=document.createElement(c?'b':'span');x.textContent=t;return x};
+  dots.forEach(d=>{
+    d.addEventListener('mouseenter',()=>{const r=d.getBoundingClientRect(),b=box.getBoundingClientRect(),vs=d.dataset.vs;
+      const last=line(vs+' vs baseline');last.className=vs.startsWith('-')?'neg':'pos';
+      tip.replaceChildren(line(d.dataset.n,1),line(d.dataset.c+' · Lv '+d.dataset.l),line('Score '+d.dataset.sc+' at '+d.dataset.cps+' CP'),last);
+      tip.hidden=false;
+      tip.style.left=Math.max(90,Math.min(b.width-90,r.left-b.left+r.width/2))+'px';
+      tip.style.top=(r.top-b.top-8)+'px'});
+    d.addEventListener('mouseleave',()=>{tip.hidden=true})})});
 document.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)return;
   const gk=b.dataset.g||'',nk=(b.dataset.n||'').toLowerCase();
   const nodes=[mk('h3','',b.dataset.n),mk('div','meta',b.dataset.c+' \u00b7 Lv '+b.dataset.l),mk('div','big',b.dataset.cp),mk('div','meta','Combat Power \u00b7 Rank #'+b.dataset.r)];

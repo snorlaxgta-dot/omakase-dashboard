@@ -337,11 +337,14 @@ def run_guild(g, from_file=None):
     extra = "".join(f.read_text(encoding="utf-8") for f in sorted(pathlib.Path(g["scores_dir"]).glob("*.txt")))
     h = hashlib.sha256((txt + extra).encode()).hexdigest()
     lp = pathlib.Path(g["data"]) / "latest.json"
-    last = json.load(open(lp)).get("page_hash") if lp.exists() else None
+    prev = json.load(open(lp)) if lp.exists() else {}
+    last, last_n = prev.get("page_hash"), len(prev.get("members", []))
     members = read_members(to_text(txt))
     print(f"[{key}] {g['page']}: {len(txt)} characters, {len(members)} members read, "
           f"{'changed' if h != last else 'same as last run'} (score files included in the check)")
-    if members and h != last:
+    # also re-save when the member count differs from what is stored, so a parser fix takes effect
+    # even though the page itself has not changed (the hash alone would say "same as last run")
+    if members and (h != last or len(members) != last_n):
         save(g, members, g["page"], {"page_hash": h}); return
     if not members:
         print(f"[{key}] COULD NOT READ MEMBERS. First lines of what the script saw:", file=sys.stderr)

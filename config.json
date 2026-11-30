@@ -20,10 +20,11 @@
    "server": "bera",
    "server_label": "Bera 5",
    "origin": "Formerly B28 → B10",
-   "requirements": ""
+   "requirements": "",
+   "banner": "purify-banner.jpg"
   }
  ],
  "server_history": "Bera 5 was formed by merging the old B28 and B10 servers. Our guilds started on B28, then moved to B10, and now play on B5.",
- "apply_endpoint": "https://omakase-apply.snorlaxgta.workers.dev",
+ "apply_endpoint": "",
  "apply_intro": "Thinking of joining us? Tell us a little about yourself and an officer will reach out to you on Discord."
 }

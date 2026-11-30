@@ -30,6 +30,38 @@ def load_guilds(cfg):
     return out
 
 
+def img_size(path):
+    """(width, height) of a PNG or JPEG file, or None."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(26)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    c = f.read(1)
+                    while c and c != b"\xff":
+                        c = f.read(1)
+                    while c == b"\xff":
+                        c = f.read(1)
+                    if not c:
+                        return None
+                    m = c[0]
+                    if m == 0x01 or 0xD0 <= m <= 0xD8:
+                        continue
+                    seg = f.read(2)
+                    if len(seg) < 2:
+                        return None
+                    if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+                        d = f.read(5)
+                        return int.from_bytes(d[3:5], "big"), int.from_bytes(d[1:3], "big")
+                    f.seek(int.from_bytes(seg, "big") - 2, 1)
+    except Exception:
+        return None
+    return None
+
+
 def where(g):
     return g["server_label"] + (f" · {g['origin']}" if g.get("origin") else "")
 
@@ -225,7 +257,10 @@ def build_guild(g):
     banner = ""
     bf = g.get("banner")
     if bf and os.path.exists("docs/" + bf):
-        banner = f'<img class=banner src="{E_(bf)}?v={int(os.path.getmtime("docs/" + bf))}" alt="{E_(name)} guild banner">'
+        w, h = img_size("docs/" + bf) or (3, 1)
+        ar = w / h     # keep the picture's own shape; on phones very wide pictures are shown a little taller (2:1)
+        banner = (f'<img class=banner src="{E_(bf)}?v={int(os.path.getmtime("docs/" + bf))}" width={w} height={h} '
+                  f'style="--ar:{ar:.4f};--arm:{min(ar, 2):.4f}" alt="{E_(name)} guild banner">')
 
     welcome_html = ""
     if (g.get("welcome") or "").strip():
@@ -347,7 +382,7 @@ nav a.on{background:#3a2616;color:var(--gold);border-left-color:var(--gold);font
 .content{flex:1;min-width:0}
 .inner{max-width:1020px;margin:0 auto;padding:22px 28px 10px}
 .sec{display:none} .sec.on{display:block}
-.banner{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center;margin:0 auto 6px;border:2px solid var(--gold2);border-radius:16px;box-shadow:0 12px 40px #000a,0 0 0 5px #2d1d15}
+.banner{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3);object-fit:cover;object-position:center;margin:0 auto 6px;border:2px solid var(--gold2);border-radius:16px;box-shadow:0 12px 40px #000a,0 0 0 5px #2d1d15}
 .title{margin:18px 0 2px;font:400 34px/1.2 var(--display);letter-spacing:.04em;color:var(--gold)}
 .sub{margin:0 0 6px;color:var(--muted);font-family:var(--serif);font-size:17px}
 .note{background:var(--wood2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);max-width:640px}
@@ -453,6 +488,7 @@ dialog .fitdate{color:#8f7d68;font-size:12px;margin:4px 0 0}
 dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog .big{font:400 34px var(--serif);color:var(--gold);margin:14px 0 4px} dialog .meta{color:var(--muted)}
 @media (max-width:820px){
   body{display:block}
+  html{scroll-padding-top:124px}   /* linked pages (#purify-home...) land below the sticky menu */
   aside{position:sticky;top:0;z-index:6;width:auto;height:auto;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow:visible;display:block}
   .brand{display:flex;align-items:center;gap:10px} .brand h1{font-size:18px} .brand p{margin:0}
   .brand.haslogo{text-align:left} .logo{width:46px;margin:0}
@@ -464,7 +500,7 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   nav a.on{border-color:var(--gold)}
   .inner{padding:16px 14px 6px} footer{padding:6px 14px 40px}
   .title{font-size:24px}
-  .banner{aspect-ratio:2/1}
+  .banner{aspect-ratio:var(--arm,2)}
 }
 </style>
 <aside>

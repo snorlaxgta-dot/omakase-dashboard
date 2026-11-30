@@ -149,8 +149,9 @@ TG_COLORS = {"Hero": "#34d399", "Paladin": "#e8920c", "Dark Knight": "#a78bfa", 
              "Night Lord": "#f87171", "Shadower": "#ec4899", "Buccaneer": "#e5532d", "Corsair": "#c9a227"}
 
 
-def tg_chart(items, key):
-    """items = [(member, score-entry)]. Returns the chart HTML, or "" if there are fewer than 2 usable points."""
+def tg_chart(items, key, ck, label):
+    """items = [(member, score-entry)] for one content tab (ck = its key, label = its name).
+    Returns the chart HTML, or "" if there are fewer than 2 usable points."""
     pts = []
     for m, e in items:
         sc, cpv = e.get("score"), cp_val(e.get("cp"))
@@ -177,7 +178,20 @@ def tg_chart(items, key):
     px = lambda v: L + (v - xlo) / (xhi - xlo) * (W - L - R)
     py = lambda v: T + (yhi - v) / (yhi - ylo) * (H - T - B)
     ln10 = math.log(10)
-    base_log = lambda x: (TG_A + TG_B * ln10 * x) / ln10          # log10(baseline) at log10(CP) = x
+    # baseline is score = e^a * CP^b. Training Ground uses MapleIdle's server-wide fit; the other contents have no
+    # official baseline, so a straight line is fitted through this guild's own points on the log-log plot instead.
+    a = b = None
+    if ck == "training":
+        a, b = TG_A, TG_B
+        base_txt, vs_name = f"Baseline (MapleIdle.gg, whole server) &asymp; e<sup>{TG_A}</sup>&middot;CP<sup>{TG_B}</sup>", "baseline"
+    else:
+        base_txt, vs_name = "Guild trend (fitted to this guild's members)", "guild trend"
+        n_ = len(lx); mx_, my_ = sum(lx) / n_, sum(ly) / n_
+        var_ = sum((x - mx_) ** 2 for x in lx)
+        if n_ >= 3 and var_ > 1e-9:
+            b = sum((x - mx_) * (y - my_) for x, y in zip(lx, ly)) / var_
+            a = (my_ - b * mx_) * ln10
+    base_log = (lambda x: (a + b * ln10 * x) / ln10) if a is not None else None     # log10(baseline) at log10(CP) = x
     cp_tick = lambda v: short(v / 1e12) if v >= 1e12 else f"{v / 1e12:g}T"
 
     svg = ""
@@ -193,26 +207,28 @@ def tg_chart(items, key):
             f"<line x1='{L}' x2='{L}' y1='{T}' y2='{H - B}' stroke='var(--line)'/>"
             f"<text x='{(L + W - R) / 2:.0f}' y='{H - 6}' text-anchor='middle' font-size='12' fill='var(--muted)'>CP at score</text>"
             f"<text transform='translate(14 {(T + H - B) / 2:.0f}) rotate(-90)' text-anchor='middle' font-size='12' fill='var(--muted)'>Training Ground score</text>"
-            f"<clipPath id='tgclip-{key}'><rect x='{L}' y='{T}' width='{W - L - R}' height='{H - T - B}'/></clipPath>"
-            f"<g clip-path='url(#tgclip-{key})'><line x1='{px(xlo):.1f}' y1='{py(base_log(xlo)):.1f}' x2='{px(xhi):.1f}' y2='{py(base_log(xhi)):.1f}' "
-            f"stroke='var(--muted)' stroke-width='1.5' stroke-dasharray='6 5' opacity='.8'/></g>")
+            f"<clipPath id='tgclip-{key}-{ck}'><rect x='{L}' y='{T}' width='{W - L - R}' height='{H - T - B}'/></clipPath>")
+    if base_log:
+        svg += (f"<g clip-path='url(#tgclip-{key}-{ck})'><line x1='{px(xlo):.1f}' y1='{py(base_log(xlo)):.1f}' x2='{px(xhi):.1f}' y2='{py(base_log(xhi)):.1f}' "
+                f"stroke='var(--muted)' stroke-width='1.5' stroke-dasharray='6 5' opacity='.8'/></g>")
 
     for m, e, cpr, sc in sorted(pts, key=lambda p: p[3]):
-        vs = (sc / (math.exp(TG_A) * cpr ** TG_B) - 1) * 100
+        vs = f"{(sc / (math.exp(a) * cpr ** b) - 1) * 100:+.1f}%" if a is not None else ""
         col = TG_COLORS.get(m["class"], "#9ca3af")
         svg += (f"<circle class='tgd nm' cx='{px(math.log10(cpr)):.1f}' cy='{py(math.log10(sc)):.1f}' r='5.5' fill='{col}' "
                 f"data-g='{E_(key)}' data-n='{E_(m['name'])}' data-c='{E_(m['class'])}' data-l='{m['level']}' data-cp='{E_(m['cp_text'])}' "
-                f"data-r='{m['rank']}' data-k='{E_(m['class'])}' data-sc='{E_(score_text(sc))}' data-cps='{E_(str(e.get('cp')))}' data-vs='{vs:+.1f}%'></circle>")
+                f"data-r='{m['rank']}' data-k='{E_(m['class'])}' data-sc='{E_(score_text(sc))}' data-cps='{E_(str(e.get('cp')))}' data-vs='{vs}' data-vn='{vs_name}'></circle>")
 
     order = list(TG_COLORS)
     classes = sorted({p[0]["class"] for p in pts}, key=lambda c: (order.index(c) if c in order else 99, c))
     legend = "".join(f"<button type=button class=tgl data-k='{E_(c)}'><i style='background:{TG_COLORS.get(c, '#9ca3af')}'></i>{E_(c)}</button>" for c in classes)
-    return (f"<div class=tgc><h3 class=sh>Training Ground score vs CP</h3>"
-            f"<p class=hint>Each dot is a member's best Training Ground score against their CP at that time. "
+    y_title = E_(label) + " score"
+    return (f"<div class=tgc><h3 class=sh>{E_(label)} score vs CP</h3>"
+            f"<p class=hint>Each dot is a member's best {E_(label)} score against their CP at that time. "
             f"Click a class to highlight it, or click a dot to open the profile.</p>"
-            f"<svg viewBox='0 0 {W} {H}' role=img aria-label='Training Ground score against combat power'>{svg}</svg>"
+            f"<svg viewBox='0 0 {W} {H}' role=img aria-label='{E_(label)} score against combat power'>{svg.replace('>Training Ground score<', '>' + y_title + '<')}</svg>"
             f"<div class=tgtip hidden></div>"
-            f"<div class=tgleg>{legend}<span class=tgbase><b></b>Baseline (MapleIdle.gg, whole server) &asymp; e<sup>{TG_A}</sup>&middot;CP<sup>{TG_B}</sup></span></div></div>")
+            f"<div class=tgleg>{legend}" + (f"<span class=tgbase><b></b>{base_txt}</span>" if base_log else "") + "</div></div>")
 
 
 def build_guild(g):
@@ -397,8 +413,8 @@ def build_guild(g):
         else:
             table = (f"<p class=note>No {label} scores have been collected for this guild yet. "
                      f"This tab fills in automatically once the daily update includes them.</p>")
-        if ck == "training" and items:
-            table = tg_chart(items, key) + table
+        if items:
+            table = tg_chart(items, key, ck, label) + table
         tab_links += f"<a href='#{P(ck)}' data-t={P(ck)} data-sec={P('scores')}>{label}</a>"
         panels += f"<div class=panel data-t={P(ck)} data-sec={P('scores')}>{table}</div>"
     scores_sec = (f"<section class=sec id={P('scores')} data-g='{key}'><h2 class=title>{E_(name)} Score Analysis</h2>"
@@ -719,8 +735,9 @@ document.querySelectorAll('.tgc').forEach(box=>{
   const line=(t,c)=>{const x=document.createElement(c?'b':'span');x.textContent=t;return x};
   dots.forEach(d=>{
     d.addEventListener('mouseenter',()=>{const r=d.getBoundingClientRect(),b=box.getBoundingClientRect(),vs=d.dataset.vs;
-      const last=line(vs+' vs baseline');last.className=vs.startsWith('-')?'neg':'pos';
-      tip.replaceChildren(line(d.dataset.n,1),line(d.dataset.c+' · Lv '+d.dataset.l),line('Score '+d.dataset.sc+' at '+d.dataset.cps+' CP'),last);
+      const rows=[line(d.dataset.n,1),line(d.dataset.c+' · Lv '+d.dataset.l),line('Score '+d.dataset.sc+' at '+d.dataset.cps+' CP')];
+      if(vs){const last=line(vs+' vs '+d.dataset.vn);last.className=vs.startsWith('-')?'neg':'pos';rows.push(last)}
+      tip.replaceChildren(...rows);
       tip.hidden=false;
       tip.style.left=Math.max(90,Math.min(b.width-90,r.left-b.left+r.width/2))+'px';
       tip.style.top=(r.top-b.top-8)+'px'});

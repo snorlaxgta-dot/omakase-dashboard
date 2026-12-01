@@ -609,7 +609,8 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .title{font-size:24px}
   .banner{aspect-ratio:var(--arm,2)}
 }
-__THEMES__</style>
+__THEMES__
+__ARCADECSS__</style>
 <aside>
   <div class="brand__BRANDCLS__">__LOGO__<h1__H1ATTR__>__BRAND__</h1><p>__BRANDSUB__</p></div>
   <nav aria-label="Pages">
@@ -756,6 +757,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)retu
     w.appendChild(img);nodes.push(w,dt);}
   pop.replaceChildren(...nodes);pop.showModal()});
 pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
+</script>
+<script>
+__ARCADEJS__
 </script>"""
 
 FONT_FMT = {".ttf": "truetype", ".otf": "opentype", ".woff2": "woff2", ".woff": "woff"}
@@ -847,7 +851,7 @@ first = parts[0]
 nav = ""
 for g, p in zip(guilds, parts):
     nav += p["nav"]
-nav += "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a>"
+nav += "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a><div class=grp>Just for fun</div><a href='#games' data-s=games>Sushi Arcade</a><a href='#chef' data-s=chef>Compliment to the Chef</a>"
 
 THEME_KEYS = {"bg", "bg1", "bg2", "bg3", "glow-rgb", "aside1", "aside2", "hover", "hover2", "active", "soft", "soft2",
               "wood", "wood2", "line", "gold", "gold2", "maple", "ink", "muted", "lav"}
@@ -865,6 +869,1139 @@ for g_ in guilds:
 def js_json(o):
     return json.dumps(o).replace("</", "<\\/")
 
+ARCADE_CSS = r'''/* ===== Sushi arcade + Compliment to the Chef ===== */
+.gm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.gm-tab{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.gm-tab:hover{background:var(--hover2)}
+.gm-tab[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:var(--active);font-weight:700}
+.gm-panel[hidden]{display:none}
+.gm-bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:0 0 14px}
+.gm-field{display:grid;gap:5px}
+.gm-field[hidden]{display:none}
+.gm-lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gm-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wood2)}
+.gm-seg button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;padding:8px 14px;cursor:pointer}
+.gm-seg button+button{border-left:1px solid var(--line)}
+.gm-seg button:hover{background:var(--hover2)}
+.gm-seg button[aria-pressed=true]{background:var(--active);color:var(--gold);font-weight:700}
+.gm-btn{font:inherit;font-size:14px;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.gm-btn:hover{border-color:var(--gold);color:var(--gold)}
+.gm-btn.pri{background:linear-gradient(var(--gold),var(--gold2));color:#1a1008;border-color:transparent;font-weight:700}
+.gm-btn.pri:hover{color:#1a1008;filter:brightness(1.08)}
+.gm-btn:disabled{opacity:.45;cursor:not-allowed}
+.gm-btn[hidden]{display:none}
+
+.gm-chips{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.gm-chip{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border:1px solid var(--line);border-radius:14px;background:var(--wood2);transition:border-color .15s,background .15s,box-shadow .15s}
+.gm-chip .gm-ic{width:36px;height:36px;flex:none}
+.gm-chip b{font-weight:700;display:block;line-height:1.2}
+.gm-chip i{font-style:normal;color:var(--muted);font-size:12px;display:block;line-height:1.2}
+.gm-chip.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(var(--gold-rgb),.25);background:var(--active)}
+.gm-chip.won{border-color:var(--gold);background:linear-gradient(var(--active),var(--wood2))}
+.gm-msg{min-height:1.7em;margin:2px 0 12px;font-size:16px;color:var(--ink)}
+.gm-msg.good{color:#7fd99a} .gm-msg.bad{color:#ff8a7a}
+.gm-tally{color:var(--muted);font-size:13px;margin:12px 0 0}
+.gm-note{color:var(--muted);font-size:12px;max-width:640px;margin:8px 0 0}
+.gm-ic{display:block}
+
+/* tic-tac-toe */
+.gm-ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,380px);padding:14px;border-radius:20px;background:linear-gradient(135deg,#5a3a1f,#3a2412);border:2px solid var(--gold2);box-shadow:0 14px 40px #000a}
+.gm-cell{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:radial-gradient(circle at 50% 30%,#3d211a,#1a0d09);box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -6px 12px #0006;cursor:pointer;padding:0}
+.gm-cell:disabled{cursor:default}
+.gm-cell:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--gold2),inset 0 -6px 12px #0006}
+.gm-cell .gm-ghost,.gm-cell .gm-piece{position:absolute;inset:11%;pointer-events:none}
+.gm-cell .gm-ghost{opacity:0;transition:opacity .12s}
+.gm-cell:not(:disabled):hover .gm-ghost,.gm-cell:not(:disabled):focus-visible .gm-ghost{opacity:.3}
+.gm-cell svg{width:100%;height:100%;display:block}
+.gm-piece.pop{animation:gm-pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gm-pop{from{transform:scale(.3) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.gm-cell.win{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(var(--gold-rgb),.55),inset 0 0 0 1px #ffffff22;animation:gm-glow .9s ease-in-out infinite alternate}
+@keyframes gm-glow{from{filter:brightness(1)}to{filter:brightness(1.3)}}
+
+/* gomoku */
+.gm-gomoku{display:block;width:min(100%,640px);height:auto;border-radius:18px;box-shadow:0 14px 40px #000a,0 0 0 3px var(--gold2);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.gm-gomoku[data-off="1"]{cursor:default}
+.gm-gomoku:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.gm-winring{animation:gm-glow .9s ease-in-out infinite alternate}
+
+/* online box */
+.gm-online{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--wood2);max-width:720px}
+.gm-online[hidden],.gm-online [hidden]{display:none}
+.gm-grp{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;width:100%}
+.gm-or{color:var(--muted);font-size:14px}
+.gm-code{font:700 18px/1 ui-monospace,Consolas,monospace;letter-spacing:.25em;text-transform:uppercase;width:9.5ch;text-align:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 6px}
+.gm-room{font:700 24px/1 ui-monospace,Consolas,monospace;letter-spacing:.25em;color:var(--gold)}
+.gm-link{flex:1 1 220px;min-width:0;font:inherit;font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+
+/* mini games */
+.gm-stats{display:flex;gap:6px 22px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:14px}
+.gm-stats b{color:var(--gold);font:400 22px var(--serif);margin-left:4px}
+.gm-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,400px)}
+.gm-card{aspect-ratio:1;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
+.gm-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s}
+.gm-card.up .gm-in{transform:rotateY(180deg)}
+.gm-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gm-face.f{background:radial-gradient(circle at 50% 30%,#4a2c1c,#24140d);box-shadow:inset 0 0 0 1px #ffffff1a;color:var(--gold2);font:400 clamp(20px,5vw,30px) var(--display)}
+.gm-face.b{transform:rotateY(180deg);background:radial-gradient(circle at 50% 30%,#fff8ea,#e8dbbd);font-size:clamp(28px,8vw,46px);line-height:1}
+.gm-card.done .gm-face.b{box-shadow:0 0 0 3px var(--gold)}
+.gm-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:14px}
+.gm-snake{display:block;width:min(100%,360px);height:auto;aspect-ratio:1;border-radius:14px;border:2px solid var(--gold2);background:#0f1510;touch-action:none}
+.gm-pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px;margin:14px 0 0;justify-content:start}
+.gm-pad button{font:inherit;font-size:20px;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.gm-pad button:active{background:var(--active)}
+.gm-pad .u{grid-column:2;grid-row:1} .gm-pad .l{grid-column:1;grid-row:2} .gm-pad .d{grid-column:2;grid-row:2} .gm-pad .r{grid-column:3;grid-row:2}
+.gm-holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(100%,360px)}
+.gm-hole{position:relative;aspect-ratio:1;border-radius:50%;border:3px solid #4a2c1a;background:radial-gradient(circle at 50% 62%,#050302 35%,#2b1a12);cursor:pointer;padding:0;overflow:hidden;font-size:clamp(30px,9vw,50px);line-height:1;touch-action:manipulation}
+.gm-hole span{position:absolute;inset:0;display:grid;place-items:center;animation:gm-up .16s ease-out}
+@keyframes gm-up{from{transform:translateY(60%) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.gm-hole.hit span{animation:gm-hit .25s ease-out forwards}
+@keyframes gm-hit{to{transform:scale(1.5);opacity:0}}
+.gm-hole.bad{border-color:#ff8a7a}
+
+/* Compliment to the Chef */
+.rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin:16px 0 26px;align-items:start}
+.rv-card{background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:inset 0 1px 0 #ffffff14}
+.rv-card h3{margin:0 0 12px;font:400 20px var(--display);letter-spacing:.06em;color:var(--gold)}
+.rv-sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center}
+.rv-big{font:400 64px/1 var(--serif);color:var(--gold);text-align:center}
+.rv-count{color:var(--muted);font-size:13px;text-align:center;margin-top:4px}
+.rv-stars{display:inline-flex;gap:2px;vertical-align:middle}
+.rv-stars svg{width:20px;height:20px;display:block}
+.rv-sumL{display:grid;justify-items:center}
+.rv-bars{display:grid;gap:5px}
+.rv-bar{display:grid;grid-template-columns:12px minmax(0,1fr) 26px;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.rv-bar i{display:block;height:8px;border-radius:4px;background:var(--soft2);overflow:hidden}
+.rv-bar i u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold));text-decoration:none}
+.rv-bar span:last-child{text-align:right}
+.rv-form{display:grid;gap:12px}
+.rv-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.rv-form input[type=text],.rv-form textarea{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+.rv-form textarea{resize:vertical;min-height:96px}
+.rv-form input:focus,.rv-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.rv-pick{display:flex;gap:4px;align-items:center}
+.rv-pick button{background:none;border:0;padding:2px;cursor:pointer;line-height:0;border-radius:6px}
+.rv-pick button:focus-visible{outline:2px solid var(--gold)}
+.rv-pick svg{width:34px;height:34px;display:block;transition:transform .1s}
+.rv-pick button:hover svg{transform:scale(1.12)}
+.rv-pick-l{color:var(--muted);font-size:14px;margin-left:8px;min-width:6.5em}
+.rv-foot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.rv-foot .gm-btn{margin-left:auto}
+.rv-cnt{color:var(--muted);font-size:12px}
+.rv-msg{margin:0;min-height:1.3em;font-size:14px} .rv-msg.good{color:#7fd99a} .rv-msg.bad{color:#ff8a7a}
+.rv-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 Nunito,system-ui,sans-serif;color:#fff;flex:none;text-transform:uppercase}
+.rv-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px}
+.rv-head h3{margin:0;font:400 22px var(--display);letter-spacing:.06em;color:var(--gold)}
+.rv-head select{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-left:auto}
+.rv-list{display:grid;gap:12px;max-width:820px}
+.rv-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 18px;background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:14px}
+.rv-by{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.rv-by b{font-weight:700}
+.rv-by span{color:var(--muted);font-size:13px}
+.rv-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:2px 0 6px}
+.rv-line .rv-stars svg{width:16px;height:16px}
+.rv-line time{color:var(--muted);font-size:13px}
+.rv-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-you{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold2);border-radius:999px;padding:1px 8px}
+.rv-del{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;margin-top:6px}
+.rv-del:hover{color:#ff8a7a}
+.rv-empty{color:var(--muted);padding:18px 4px}
+.rv-more{margin-top:14px}
+@media (max-width:820px){
+  .rv-top{grid-template-columns:1fr}
+  .rv-big{font-size:52px}
+  .gm-seg button{padding:8px 11px}
+  .rv-pick svg{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gm-piece.pop,.gm-cell.win,.gm-winring,.gm-hole span,.gm-in{animation:none;transition:none}
+}
+'''
+ARCADE_JS_RAW = r'''/* Sushi arcade core: game rules and bots. Pure logic, no DOM. */
+(function (root) {
+'use strict';
+const rnd = n => Math.floor(Math.random() * n);
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+/* ============================ Tic-tac-toe ============================ */
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+const TTT = {
+  id: 'ttt',
+  newState() { return { b: new Array(9).fill(0), turn: 1, moves: 0, winner: 0, line: null, last: -1 }; },
+  legal(s, mv) { return s.winner === 0 && Number.isInteger(mv) && mv >= 0 && mv < 9 && s.b[mv] === 0; },
+  apply(s, mv) {
+    const n = { b: s.b.slice(), turn: s.turn, moves: s.moves + 1, winner: 0, line: null, last: mv };
+    n.b[mv] = s.turn;
+    for (const L of LINES) {
+      if (n.b[L[0]] && n.b[L[0]] === n.b[L[1]] && n.b[L[1]] === n.b[L[2]]) { n.winner = n.b[L[0]]; n.line = L; break; }
+    }
+    if (!n.winner && n.moves === 9) n.winner = 3;          // 3 = draw
+    if (!n.winner) n.turn = 3 - s.turn;
+    return n;
+  },
+};
+
+function tttWinner(b) {
+  for (const L of LINES) if (b[L[0]] && b[L[0]] === b[L[1]] && b[L[1]] === b[L[2]]) return b[L[0]];
+  return 0;
+}
+function tttFinishing(b, p) {                                // a cell where p completes a line, or -1
+  for (let m = 0; m < 9; m++) if (!b[m]) { b[m] = p; const w = tttWinner(b) === p; b[m] = 0; if (w) return m; }
+  return -1;
+}
+function tttMinimax(b, p, me, depth) {                       // value of the position for `me`
+  const w = tttWinner(b);
+  if (w) return w === me ? 10 - depth : depth - 10;
+  let any = false, best = p === me ? -99 : 99;
+  for (let m = 0; m < 9; m++) if (!b[m]) {
+    any = true; b[m] = p;
+    const v = tttMinimax(b, 3 - p, me, depth + 1);
+    b[m] = 0;
+    if (p === me ? v > best : v < best) best = v;
+  }
+  return any ? best : 0;
+}
+function tttBot(s, level) {
+  const me = s.turn, op = 3 - me, b = s.b.slice();
+  const empty = []; for (let m = 0; m < 9; m++) if (!b[m]) empty.push(m);
+  const win = tttFinishing(b, me), block = tttFinishing(b, op);
+  if (level === 'easy') {                                    // mostly random, grabs a win now and then
+    if (win >= 0 && Math.random() < 0.6) return win;
+    return empty[rnd(empty.length)];
+  }
+  if (level === 'medium') {                                  // wins, blocks, likes the middle, slips up sometimes
+    if (win >= 0) return win;
+    if (block >= 0) return block;
+    if (Math.random() < 0.25) return empty[rnd(empty.length)];
+    const pref = [[4], [0, 2, 6, 8], [1, 3, 5, 7]];
+    for (const grp of pref) { const f = grp.filter(m => !b[m]); if (f.length) return f[rnd(f.length)]; }
+  }
+  // hard: perfect play (never loses)
+  if (s.moves === 0) return [0, 2, 4, 6, 8][rnd(5)];
+  let best = -99, picks = [];
+  for (const m of empty) {
+    b[m] = me;
+    const v = tttMinimax(b, op, me, 1);
+    b[m] = 0;
+    if (v > best) { best = v; picks = [m]; } else if (v === best) picks.push(m);
+  }
+  return picks[rnd(picks.length)];
+}
+
+/* ====================== Gomoku (15x15, five or more) ====================== */
+const N = 15, NN = N * N, CENTER = 112;
+const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+const WINS = [];                                             // every 5-cell window on the board
+const CELLWINS = Array.from({ length: NN }, () => []);       // windows through each cell
+for (const [dr, dc] of DIRS) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+  const er = r + 4 * dr, ec = c + 4 * dc;
+  if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+  const w = []; for (let k = 0; k < 5; k++) w.push((r + k * dr) * N + c + k * dc);
+  const id = WINS.length; WINS.push(w); for (const x of w) CELLWINS[x].push(id);
+}
+
+function runAt(b, mv, p) {                                   // the run of p stones through mv (>=5 long), or null
+  const r0 = (mv / N) | 0, c0 = mv % N;
+  for (const [dr, dc] of DIRS) {
+    const cells = [mv];
+    for (let s = -1; s <= 1; s += 2) {
+      let r = r0 + s * dr, c = c0 + s * dc;
+      while (r >= 0 && r < N && c >= 0 && c < N && b[r * N + c] === p) { cells.push(r * N + c); r += s * dr; c += s * dc; }
+    }
+    if (cells.length >= 5) return cells;
+  }
+  return null;
+}
+
+const GOMOKU = {
+  id: 'gomoku', N,
+  newState() { return { b: new Uint8Array(NN), turn: 1, moves: 0, winner: 0, line: null, last: -1 }; },
+  legal(s, mv) { return s.winner === 0 && Number.isInteger(mv) && mv >= 0 && mv < NN && s.b[mv] === 0; },
+  apply(s, mv) {
+    const n = { b: s.b.slice(), turn: s.turn, moves: s.moves + 1, winner: 0, line: null, last: mv };
+    n.b[mv] = s.turn;
+    const run = runAt(n.b, mv, s.turn);
+    if (run) { n.winner = s.turn; n.line = run; }
+    else if (n.moves === NN) n.winner = 3;
+    else n.turn = 3 - s.turn;
+    return n;
+  },
+};
+
+const WS = [0, 1, 10, 130, 2200, 1e7];                       // score of a 5-window holding k stones and no enemy stone
+const WINV = 1e9;
+
+function cellScore(b, cell, p) {                             // how good is `cell` for p: own gain + enemy gain denied
+  let atk = 0, def = 0; const q = 3 - p;
+  for (const wi of CELLWINS[cell]) {
+    const w = WINS[wi]; let cp = 0, cq = 0;
+    for (let k = 0; k < 5; k++) { const v = b[w[k]]; if (v === p) cp++; else if (v === q) cq++; }
+    if (cq === 0) atk += WS[cp + 1] - WS[cp];
+    if (cp === 0) def += WS[cq + 1] - WS[cq];
+  }
+  return { atk, def };
+}
+function nearCells(b, d) {                                   // empty cells within d of any stone (centre if board empty)
+  const mark = new Uint8Array(NN), out = []; let any = false;
+  for (let i = 0; i < NN; i++) if (b[i]) {
+    any = true; const r = (i / N) | 0, c = i % N;
+    for (let dr = -d; dr <= d; dr++) for (let dc = -d; dc <= d; dc++) {
+      const rr = r + dr, cc = c + dc;
+      if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+      const j = rr * N + cc;
+      if (!b[j] && !mark[j]) { mark[j] = 1; out.push(j); }
+    }
+  }
+  return any ? out : [CENTER];
+}
+function fours(b, p) {                                       // cells where p would complete five right now
+  const out = [];
+  for (const w of WINS) {
+    let cp = 0, e = -1, other = false;
+    for (let k = 0; k < 5; k++) { const v = b[w[k]]; if (v === p) cp++; else if (v === 0) e = w[k]; else { other = true; break; } }
+    if (!other && cp === 4 && e >= 0 && out.indexOf(e) < 0) out.push(e);
+  }
+  return out;
+}
+function ranked(b, p, list, defW) {
+  const sc = list.map(c => { const s = cellScore(b, c, p); return [s.atk + s.def * defW, c]; });
+  sc.sort((x, y) => y[0] - x[0]);
+  return sc;
+}
+
+function gomokuEasy(s) {
+  const b = s.b, me = s.turn, op = 3 - me;
+  if (s.moves === 0) return CENTER;
+  const win = fours(b, me), block = fours(b, op);
+  if (win.length && Math.random() < 0.65) return win[0];
+  if (block.length && Math.random() < 0.45) return block[0];
+  const list = nearCells(b, 1);
+  if (Math.random() < 0.3) return ranked(b, me, list, 0)[0][1];   // now and then it extends its own line
+  return list[rnd(list.length)];
+}
+function gomokuMedium(s) {
+  const b = s.b, me = s.turn, op = 3 - me;
+  if (s.moves === 0) return CENTER;
+  const win = fours(b, me); if (win.length) return win[0];
+  const block = fours(b, op); if (block.length) return block[0];
+  const sc = ranked(b, me, nearCells(b, 2), 0.9);
+  if (sc.length > 3 && Math.random() < 0.15) return sc[1 + rnd(3)][1];   // occasionally not the best
+  return sc[0][1];
+}
+function gomokuHard(s, budget) {
+  const b = s.b.slice(), me = s.turn, op = 3 - me;
+  if (s.moves === 0) return CENTER;
+  if (s.moves === 1) { const l = nearCells(b, 1); return l[rnd(l.length)]; }
+  const S = { s1: 0, s2: 0, t1: [], t2: [] };
+  const deadline = now() + (budget || 800); let nodes = 0;
+  const TIMEOUT = { timeout: true };
+
+  function scan() {
+    let s1 = 0, s2 = 0; S.t1.length = 0; S.t2.length = 0;
+    for (let i = 0; i < WINS.length; i++) {
+      const w = WINS[i]; let c1 = 0, c2 = 0, e = -1;
+      for (let k = 0; k < 5; k++) { const v = b[w[k]]; if (v === 1) c1++; else if (v === 2) c2++; else e = w[k]; }
+      if (c1 && c2) continue;
+      if (c1) { s1 += WS[c1]; if (c1 === 4) S.t1.push(e); }
+      else if (c2) { s2 += WS[c2]; if (c2 === 4) S.t2.push(e); }
+    }
+    S.s1 = s1; S.s2 = s2;
+  }
+  const evalFor = p => (p === 1 ? S.s1 - 0.9 * S.s2 : S.s2 - 0.9 * S.s1);
+  const width = d => (d >= 5 ? 6 : d === 4 ? 8 : d === 3 ? 8 : d === 2 ? 7 : 6);
+
+  function nm(p, depth, alpha, beta, ply) {                  // negamax with alpha-beta; value for p to move
+    if ((++nodes & 63) === 0 && now() > deadline) throw TIMEOUT;
+    scan();
+    const mineT = p === 1 ? S.t1 : S.t2, theirT = p === 1 ? S.t2 : S.t1;
+    if (mineT.length) return WINV - ply;                     // p can make five right now
+    let list;
+    if (theirT.length) {                                     // forced: must stop their five
+      const u = Array.from(new Set(theirT));
+      if (u.length > 1) return -(WINV - ply - 1);
+      if (ply > 14) return evalFor(p);
+      list = u;
+    } else {
+      if (depth <= 0) return evalFor(p);
+      list = ranked(b, p, nearCells(b, 2), 0.95).slice(0, width(depth)).map(x => x[1]);
+    }
+    if (!list.length) return 0;
+    let best = -Infinity;
+    for (const m of list) {
+      b[m] = p;
+      const v = runAt(b, m, p) ? WINV - ply - 1 : -nm(3 - p, depth - 1, -beta, -alpha, ply + 1);
+      b[m] = 0;
+      if (v > best) best = v;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  scan();
+  const myWin = me === 1 ? S.t1 : S.t2; if (myWin.length) return myWin[0];
+  const opWin = me === 1 ? S.t2 : S.t1; if (opWin.length) return opWin[0];
+  let rootList = ranked(b, me, nearCells(b, 2), 0.95).slice(0, 14).map(x => x[1]);
+  let best = rootList[0];
+  for (let depth = 2; depth <= 8; depth += 2) {
+    const scored = []; let curBest = null, curVal = -Infinity, alpha = -Infinity;
+    try {
+      for (const m of rootList) {
+        b[m] = me;
+        const v = runAt(b, m, me) ? WINV : -nm(op, depth - 1, -Infinity, -alpha, 1);
+        b[m] = 0;
+        scored.push([v, m]);
+        if (v > curVal) { curVal = v; curBest = m; if (v > alpha) alpha = v; }
+      }
+    } catch (e) { if (e !== TIMEOUT) throw e; break; }
+    best = curBest;
+    if (curVal >= WINV - 100) break;                         // found a forced win
+    if (curVal <= -(WINV - 100)) { best = rootList[0]; break; }   // everything loses: fall back on instinct
+    scored.sort((x, y) => y[0] - x[0]);
+    rootList = scored.map(x => x[1]);
+    if (now() > deadline) break;
+  }
+  return best;
+}
+function gomokuBot(s, level, opts) {
+  if (level === 'easy') return gomokuEasy(s);
+  if (level === 'medium') return gomokuMedium(s);
+  return gomokuHard(s, opts && opts.budget);
+}
+
+const api = { TTT, GOMOKU, tttBot, gomokuBot, runAt, fours, N, CENTER };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+else root.SushiCore = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== Sushi arcade UI: shared helpers, sprites, net, board games ===== */
+(function () {
+'use strict';
+const C = window.SushiCore, root = document.getElementById('gm-root');
+if (!C || !root) return;
+const NS = 'http://www.w3.org/2000/svg';
+const h = (tag, props, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(2).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); });
+  return e;
+};
+const sv = (tag, attrs, ...kids) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  kids.flat().forEach(c => c && e.append(c));
+  return e;
+};
+const ic = id => { const s = sv('svg', { class: 'gm-ic', viewBox: '0 0 64 64', 'aria-hidden': 'true' }); s.append(sv('use', { href: '#' + id })); return s; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sushi.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sushi.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+};
+const seg = (opts, val, on) => {
+  const el = h('div', { class: 'gm-seg', role: 'group' });
+  const bs = opts.map(([v, label]) => h('button', { type: 'button', 'data-v': v, onclick: () => { set(v); on(v); } }, label));
+  const set = v => bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
+  el.append(...bs); set(val);
+  return { el, set };
+};
+const field = (label, ...kids) => h('div', { class: 'gm-field' }, h('span', { class: 'gm-lab' }, label), ...kids);
+
+document.body.append(h('div', { style: 'position:absolute;width:0;height:0;overflow:hidden' }));
+document.body.lastChild.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="gm-gs" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#6a6f66"/><stop offset=".45" stop-color="#2a2f2a"/><stop offset="1" stop-color="#0b0e0b"/></radialGradient>
+<radialGradient id="gm-gr" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f6ecd6"/><stop offset="1" stop-color="#cdbd98"/></radialGradient>
+<linearGradient id="gm-gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#f0603f"/></linearGradient></defs>
+<symbol id="gm-nigiri" viewBox="0 0 64 64"><rect x="7" y="31" width="50" height="21" rx="10.5" fill="#fff6e4" stroke="#d6c4a0" stroke-width="1.5"/><path d="M4 34C10 16 54 16 60 34 58 43 46 45 32 45 18 45 6 43 4 34Z" fill="url(#gm-gn)" stroke="#c9472a" stroke-width="1.2"/><path d="M16 27C21 32 20 38 16 42M29 22C34 29 33 38 28 44M43 24C48 30 47 37 43 43" fill="none" stroke="#ffd6c2" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><rect x="28.5" y="21" width="7" height="31" rx="2" fill="#17241c"/></symbol>
+<symbol id="gm-maki" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#15231b"/><circle cx="32" cy="32" r="22.5" fill="#fff6e4"/><circle cx="32" cy="32" r="12" fill="#86b95f"/><circle cx="32" cy="32" r="7" fill="#ff7556"/><circle cx="29.5" cy="29.5" r="2.2" fill="#ffc2b0"/><g fill="#e6d6b4"><circle cx="17" cy="26" r="1.4"/><circle cx="46" cy="38" r="1.4"/><circle cx="24" cy="47" r="1.4"/><circle cx="43" cy="19" r="1.4"/></g></symbol>
+<symbol id="gm-nori" viewBox="0 0 64 64"><circle cx="32" cy="35" r="28" fill="#000" opacity=".3"/><circle cx="32" cy="32" r="28" fill="url(#gm-gs)"/><path d="M12 42L52 22M14 28L48 46" stroke="#5d7d67" stroke-width="1" opacity=".3"/><ellipse cx="23" cy="20" rx="9" ry="5.5" fill="#fff" opacity=".22" transform="rotate(-30 23 20)"/></symbol>
+<symbol id="gm-rice" viewBox="0 0 64 64"><circle cx="32" cy="35" r="28" fill="#000" opacity=".3"/><circle cx="32" cy="32" r="28" fill="url(#gm-gr)" stroke="#b9a77f"/><g fill="#fff" stroke="#e1d3b0" stroke-width=".8"><ellipse cx="22" cy="36" rx="4" ry="2" transform="rotate(30 22 36)"/><ellipse cx="38" cy="42" rx="4" ry="2" transform="rotate(-20 38 42)"/><ellipse cx="42" cy="26" rx="4" ry="2" transform="rotate(60 42 26)"/><ellipse cx="30" cy="48" rx="3.5" ry="1.8"/></g><ellipse cx="23" cy="19" rx="9" ry="5" fill="#fff" opacity=".6" transform="rotate(-30 23 19)"/></symbol></svg>`;
+
+/* ---------- online play (PeerJS / WebRTC) ---------- */
+const PEER_URLS = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
+function loadPeer() {
+  return new Promise((res, rej) => {
+    if (window.Peer) return res(window.Peer);
+    let i = 0;
+    (function next() {
+      if (i >= PEER_URLS.length) return rej(new Error('load'));
+      const sc = document.createElement('script');
+      sc.src = PEER_URLS[i++];
+      sc.onload = () => (window.Peer ? res(window.Peer) : next());
+      sc.onerror = () => { sc.remove(); next(); };
+      document.head.append(sc);
+    })();
+  });
+}
+const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode = () => Array.from({ length: 5 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
+const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+
+function Net(kind, ev) {              // ev: {code, open, data, close, fail(msg)}
+  let peer = null, conn = null, dead = false, timer = null;
+  const wire = c => {
+    conn = c;
+    c.on('open', () => { clearTimeout(timer); ev.open(); });
+    c.on('data', d => { if (d && typeof d === 'object') ev.data(d); });
+    c.on('close', () => { if (!dead) ev.close(); });
+    c.on('error', () => { if (!dead) ev.close(); });
+  };
+  const api = {
+    send(m) { try { if (conn && conn.open) conn.send(m); } catch (e) { /* ignore */ } },
+    destroy() { dead = true; clearTimeout(timer); try { conn && conn.close(); } catch (e) {} try { peer && peer.destroy(); } catch (e) {} },
+    async host() {
+      let P; try { P = await loadPeer(); } catch (e) { return ev.fail('Could not load the online-play library. Check your connection and try again.'); }
+      let tries = 0;
+      const make = () => {
+        const code = newCode(); peer = new P('sushi-' + code);
+        peer.on('open', () => ev.code(code));
+        peer.on('connection', c => { if (conn && conn.open) { c.on('open', () => c.close()); return; } wire(c); });
+        peer.on('error', err => {
+          if (dead) return;
+          if (err && err.type === 'unavailable-id' && ++tries < 4) { try { peer.destroy(); } catch (e) {} return make(); }
+          ev.fail('Online play hit a network problem (' + ((err && err.type) || 'error') + '). Try again.');
+        });
+      };
+      make();
+    },
+    async join(code) {
+      let P; try { P = await loadPeer(); } catch (e) { return ev.fail('Could not load the online-play library. Check your connection and try again.'); }
+      peer = new P();
+      peer.on('open', () => {
+        wire(peer.connect('sushi-' + code, { reliable: true }));
+        timer = setTimeout(() => { if (!dead) ev.fail('Could not connect. Check the code, or your network may block direct connections (try another network).'); }, 15000);
+      });
+      peer.on('error', err => {
+        if (dead) return;
+        ev.fail(err && err.type === 'peer-unavailable' ? 'Room not found. Check the code and make sure your friend is still waiting.' : 'Online play hit a network problem (' + ((err && err.type) || 'error') + ').');
+      });
+    }
+  };
+  return api;
+}
+
+/* ---------- board views ---------- */
+function tttView(P, onPick) {
+  const el = h('div', { class: 'gm-ttt', role: 'group', 'aria-label': 'Tic-tac-toe board' });
+  const cells = Array.from({ length: 9 }, (_, i) => {
+    const b = h('button', { type: 'button', class: 'gm-cell', onclick: () => onPick(i) }, h('span', { class: 'gm-ghost' }));
+    el.append(b); return b;
+  });
+  return {
+    el,
+    render(s, on) {
+      cells.forEach((b, i) => {
+        const v = s.b[i];
+        b.disabled = !!v || !on;
+        b.classList.toggle('win', !!(s.line && s.line.includes(i)));
+        b.setAttribute('aria-label', 'Row ' + (Math.floor(i / 3) + 1) + ' column ' + (i % 3 + 1) + ': ' + (v ? P[v - 1].n : 'empty'));
+        if (b.dataset.v !== String(v)) {
+          b.dataset.v = String(v);
+          const old = b.querySelector('.gm-piece'); if (old) old.remove();
+          if (v) b.append(h('span', { class: 'gm-piece pop' }, ic(P[v - 1].i)));
+        }
+        const g = b.querySelector('.gm-ghost');
+        if (g.dataset.t !== String(s.turn)) { g.dataset.t = String(s.turn); g.replaceChildren(ic(P[s.turn - 1].i)); }
+      });
+    }
+  };
+}
+
+function gomokuView(P, onPick) {
+  const N = C.N, W = 604, M = 36, ST = 38, SZ = 35;
+  const px = i => M + i * ST;
+  const svg = sv('svg', { class: 'gm-gomoku', viewBox: `0 0 ${W} ${W}`, role: 'application', tabindex: '0', 'aria-label': 'Gomoku board, 15 by 15. Use arrow keys to move and Enter to place a stone.' });
+  svg.append(sv('defs', {}, (() => { const g = sv('linearGradient', { id: 'gm-wood', x1: '0', y1: '0', x2: '1', y2: '1' }); [['0', '#e9bf78'], ['.5', '#d9a65a'], ['1', '#c58f45']].forEach(([o, c]) => g.append(sv('stop', { offset: o, 'stop-color': c }))); return g; })()));
+  svg.append(sv('rect', { width: W, height: W, rx: 18, fill: 'url(#gm-wood)' }));
+  let grid = '';
+  for (let i = 0; i < N; i++) grid += `M${px(i)} ${M}V${px(N - 1)}M${M} ${px(i)}H${px(N - 1)}`;
+  svg.append(sv('path', { d: grid, stroke: '#5a3a18', 'stroke-width': 1.2, fill: 'none', opacity: '.8' }));
+  svg.append(sv('rect', { x: M - 6, y: M - 6, width: ST * 14 + 12, height: ST * 14 + 12, fill: 'none', stroke: '#5a3a18', 'stroke-width': 2.2, opacity: '.8' }));
+  [3, 7, 11].forEach(r => [3, 7, 11].forEach(c => svg.append(sv('circle', { cx: px(c), cy: px(r), r: 4, fill: '#5a3a18' }))));
+  const stones = sv('g'), marks = sv('g', { 'pointer-events': 'none' }), ghost = sv('use', { width: SZ, height: SZ, opacity: '.45', 'pointer-events': 'none', visibility: 'hidden' });
+  svg.append(stones, marks, ghost);
+  let cur = null, enabled = false, turn = 1, kc = C.CENTER, kbd = false, board = null;
+  const at = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * W;
+    const c = Math.round((x - M) / ST), rr = Math.round((y - M) / ST);
+    if (c < 0 || rr < 0 || c >= N || rr >= N) return -1;
+    if (Math.abs(x - px(c)) > ST / 2 || Math.abs(y - px(rr)) > ST / 2) return -1;
+    return rr * N + c;
+  };
+  const showGhost = i => {
+    if (i < 0 || !enabled || !board || board[i]) { ghost.setAttribute('visibility', 'hidden'); return; }
+    ghost.setAttribute('href', '#' + P[turn - 1].i);
+    ghost.setAttribute('x', px(i % N) - SZ / 2); ghost.setAttribute('y', px(Math.floor(i / N)) - SZ / 2);
+    ghost.setAttribute('visibility', 'visible');
+  };
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') showGhost(at(e)); });
+  svg.addEventListener('pointerleave', () => showGhost(-1));
+  svg.addEventListener('click', e => { const i = at(e); if (i >= 0 && enabled) { kbd = false; onPick(i); } });
+  svg.addEventListener('keydown', e => {
+    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key];
+    if (d) {
+      e.preventDefault(); kbd = true;
+      const r = Math.floor(kc / N) + (d === -N ? -1 : d === N ? 1 : 0), c = kc % N + (d === -1 ? -1 : d === 1 ? 1 : 0);
+      if (r >= 0 && r < N && c >= 0 && c < N) kc = r * N + c;
+      draw();
+    } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (enabled) onPick(kc); }
+  });
+  svg.addEventListener('focus', () => { kbd = true; draw(); });
+  svg.addEventListener('blur', () => { kbd = false; draw(); });
+  let S = null;
+  function draw() {
+    if (!S) return;
+    stones.replaceChildren(); marks.replaceChildren();
+    for (let i = 0; i < N * N; i++) {
+      const v = S.b[i]; if (!v) continue;
+      stones.append(sv('use', { href: '#' + P[v - 1].i, x: px(i % N) - SZ / 2, y: px(Math.floor(i / N)) - SZ / 2, width: SZ, height: SZ }));
+    }
+    if (S.last != null && S.last >= 0) marks.append(sv('circle', { cx: px(S.last % N), cy: px(Math.floor(S.last / N)), r: 5, fill: '#e0452c', stroke: '#fff', 'stroke-width': 1.2 }));
+    if (S.line && S.line.length) {
+      S.line.forEach(i => marks.append(sv('circle', { class: 'gm-winring', cx: px(i % N), cy: px(Math.floor(i / N)), r: 20, fill: 'none', stroke: '#ffd45a', 'stroke-width': 3.5 })));
+    }
+    if (kbd && enabled) marks.append(sv('rect', { x: px(kc % N) - 19, y: px(Math.floor(kc / N)) - 19, width: 38, height: 38, rx: 6, fill: 'none', stroke: '#2b78e4', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
+  }
+  return {
+    el: svg,
+    render(s, on) {
+      S = s; enabled = on; turn = s.turn; board = s.b;
+      svg.dataset.off = on ? '0' : '1';
+      if (!on) ghost.setAttribute('visibility', 'hidden');
+      draw();
+    }
+  };
+}
+
+/* ---------- board game panel (tic-tac-toe + gomoku) ---------- */
+function boardPanel(kind) {
+  const ttt = kind === 'ttt', def = ttt ? C.TTT : C.GOMOKU;
+  const P = ttt ? [{ n: 'Nigiri', i: 'gm-nigiri' }, { n: 'Maki', i: 'gm-maki' }] : [{ n: 'Nori', i: 'gm-nori' }, { n: 'Rice', i: 'gm-rice' }];
+  let mode = store.get(kind + '.mode', 'bot'), level = store.get(kind + '.level', 'medium'), goes = store.get(kind + '.goes', 1);
+  if (!['bot', 'local', 'online'].includes(mode)) mode = 'bot';
+  if (!['easy', 'medium', 'hard'].includes(level)) level = 'medium';
+  let s = def.newState(), gid = 0, thinking = false, counted = false, mySide = 1;
+  let on = null;                                   // online session {net, phase, code, ready}
+  const human = () => (goes === 2 ? 2 : 1);
+
+  const view = (ttt ? tttView : gomokuView)(P, i => play(i, false));
+  const chips = [0, 1].map(k => ({ nm: h('b', {}, P[k].n), sub: h('i') }));
+  const chipEls = chips.map((c, k) => h('div', { class: 'gm-chip' }, ic(P[k].i), h('span', {}, c.nm, c.sub)));
+  const msg = h('p', { class: 'gm-msg', role: 'status', 'aria-live': 'polite' });
+  const tally = h('p', { class: 'gm-tally' });
+  const newBtn = h('button', { type: 'button', class: 'gm-btn pri', onclick: onNew }, 'New game');
+
+  /* controls */
+  const modeSeg = seg([['bot', 'vs Bot'], ['local', '2 Players'], ['online', 'Online']], mode, setMode);
+  const lvlSeg = seg([['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], level, v => { level = v; store.set(kind + '.level', v); reset(); });
+  const goSeg = seg([['1', 'First'], ['2', 'Second']], String(goes), v => { goes = +v; store.set(kind + '.goes', goes); reset(); });
+  const lvlF = field('Difficulty', lvlSeg.el), goF = field('You go', goSeg.el);
+  const bar = h('div', { class: 'gm-bar' }, field('Play', modeSeg.el), lvlF, goF);
+
+  /* online box */
+  const status = h('span', { class: 'gm-or', role: 'status', 'aria-live': 'polite' });
+  const codeIn = h('input', { class: 'gm-code', type: 'text', maxlength: '5', placeholder: 'CODE', 'aria-label': 'Room code', autocomplete: 'off', spellcheck: 'false', oninput: () => { codeIn.value = cleanCode(codeIn.value); } });
+  const linkIn = h('input', { class: 'gm-link', type: 'text', readonly: true, 'aria-label': 'Invite link', onfocus: e => e.target.select() });
+  const roomEl = h('span', { class: 'gm-room', 'data-act': 'room' });
+  const startG = h('div', { class: 'gm-grp', 'data-g': 'start' },
+    h('button', { type: 'button', class: 'gm-btn pri', 'data-act': 'create', onclick: () => host() }, 'Create room'),
+    h('span', { class: 'gm-or' }, 'or join a friend:'), codeIn,
+    h('button', { type: 'button', class: 'gm-btn', 'data-act': 'join', onclick: () => join(codeIn.value) }, 'Join'));
+  const roomG = h('div', { class: 'gm-grp', 'data-g': 'room' }, h('span', { class: 'gm-lab' }, 'Room code'), roomEl, linkIn,
+    h('button', { type: 'button', class: 'gm-btn', 'data-act': 'copy', onclick: copyLink }, 'Copy link'));
+  const leaveBtn = h('button', { type: 'button', class: 'gm-btn', 'data-act': 'leave', onclick: () => { leave(); renderOnline(); render(); } }, 'Leave');
+  const onlineBox = h('div', { class: 'gm-online' }, startG, roomG, h('div', { class: 'gm-grp' }, status, leaveBtn));
+  const note = h('p', { class: 'gm-note' }, 'Online games connect you directly to your friend’s browser (peer-to-peer), so both of you will see each other’s network address. Only play with people you trust. Some strict networks block this.');
+
+  const el = h('div', {}, bar, onlineBox, h('div', { class: 'gm-chips' }, chipEls), msg, view.el, h('div', { class: 'gm-bar', style: 'margin-top:14px' }, newBtn), tally, note);
+
+  /* ----- game flow ----- */
+  function canMove() {
+    if (s.winner || thinking) return false;
+    if (mode === 'local') return true;
+    if (mode === 'bot') return s.turn === human();
+    return !!(on && on.ready && s.turn === mySide);
+  }
+  function play(mv, trusted) {
+    if (!def.legal(s, mv)) return;
+    if (!trusted && !canMove()) return;
+    const n = s.moves;
+    s = def.apply(s, mv);
+    if (mode === 'online' && !trusted && on) on.net.send({ t: 'move', mv, n });
+    if (s.winner) finish();
+    render();
+    if (!s.winner) maybeBot();
+  }
+  function maybeBot() {
+    if (mode !== 'bot' || s.winner || s.turn === human()) return;
+    thinking = true; render();
+    const my = gid;
+    setTimeout(() => {
+      if (my !== gid) return;
+      let mv; try { mv = ttt ? C.tttBot(s, level) : C.gomokuBot(s, level, {}); } catch (e) { mv = null; }
+      thinking = false;
+      if (mv == null || !def.legal(s, mv)) { render(); return; }
+      play(mv, true);
+    }, ttt ? 450 : 350);
+  }
+  function tkey() { return kind + '.tally.' + mode + (mode === 'bot' ? '.' + level : ''); }
+  function finish() {
+    if (counted) return; counted = true;
+    const t = store.get(tkey(), { w: 0, l: 0, d: 0 });
+    if (s.winner === 3) t.d++;
+    else if (mode === 'local') (s.winner === 1 ? t.w++ : t.l++);
+    else ((s.winner === (mode === 'bot' ? human() : mySide)) ? t.w++ : t.l++);
+    store.set(tkey(), t);
+  }
+  function reset() { gid++; thinking = false; counted = false; s = def.newState(); render(); maybeBot(); }
+  function onNew() {
+    if (mode === 'online') { if (!on || !on.ready || !s.winner) return; mySide = 3 - mySide; on.net.send({ t: 'new' }); reset(); return; }
+    reset();
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    leave(); mode = m; store.set(kind + '.mode', m); mySide = 1; reset(); renderOnline();
+  }
+
+  /* ----- online ----- */
+  function leave() { if (on) { on.net.destroy(); on = null; } status.textContent = ''; }
+  function mkNet() {
+    const sess = { phase: 'connecting', ready: false, code: '' };
+    sess.net = Net(kind, {
+      code: c => { sess.code = c; sess.phase = 'hosting'; renderOnline(); },
+      open: () => { if (sess.guest) sess.net.send({ t: 'hi', g: kind }); },
+      data: d => onData(sess, d),
+      close: () => { if (on !== sess) return; sess.ready = false; sess.phase = 'closed'; status.textContent = 'Your friend left the game.'; renderOnline(); render(); },
+      fail: m => { if (on !== sess) return; sess.ready = false; sess.phase = 'error'; status.textContent = m; renderOnline(); render(); }
+    });
+    return sess;
+  }
+  function host() {
+    leave(); mySide = 1; on = mkNet(); on.phase = 'connecting'; status.textContent = 'Creating room…'; reset(); renderOnline(); on.net.host();
+  }
+  function join(code) {
+    code = cleanCode(code);
+    if (code.length !== 5) { status.textContent = 'Enter the 5-character room code.'; return; }
+    leave(); mySide = 2; on = mkNet(); on.guest = true; on.code = code; on.phase = 'joining'; status.textContent = 'Joining ' + code + '…'; reset(); renderOnline(); on.net.join(code);
+  }
+  function onData(sess, d) {
+    if (on !== sess) return;
+    if (d.t === 'hi' && !sess.guest) {
+      if (d.g !== kind) { sess.net.send({ t: 'bad' }); return; }
+      sess.ready = true; sess.phase = 'playing'; mySide = 1; reset(); sess.net.send({ t: 'start', g: kind }); status.textContent = 'Friend connected. You are ' + P[0].n + '.'; renderOnline();
+    } else if (d.t === 'start' && sess.guest) {
+      sess.ready = true; sess.phase = 'playing'; mySide = 2; reset(); status.textContent = 'Connected. You are ' + P[1].n + '.'; renderOnline();
+    } else if (d.t === 'bad') {
+      status.textContent = 'That room is playing a different game.'; sess.phase = 'error'; renderOnline();
+    } else if (d.t === 'move' && sess.ready) {
+      if (Number.isInteger(d.mv) && d.n === s.moves && s.turn !== mySide && !s.winner && def.legal(s, d.mv)) play(d.mv, true);
+    } else if (d.t === 'new' && sess.ready && s.winner) { mySide = 3 - mySide; reset(); }
+  }
+  function inviteLink() { return location.origin + location.pathname + '?room=' + (on ? on.code : '') + '&g=' + kind + '#games'; }
+  function copyLink() {
+    const t = inviteLink();
+    const ok = () => { status.textContent = 'Invite link copied.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => { linkIn.select(); });
+    else linkIn.select();
+  }
+  function renderOnline() {
+    onlineBox.hidden = mode !== 'online';
+    const ph = on ? on.phase : 'idle';
+    startG.hidden = !(ph === 'idle' || ph === 'error' || ph === 'closed');
+    roomG.hidden = !(on && !on.guest && ph === 'hosting');
+    leaveBtn.hidden = ph === 'idle';
+    if (on && on.code) { roomEl.textContent = on.code; linkIn.value = inviteLink(); }
+    if (ph === 'hosting') status.textContent = 'Waiting for your friend to join…';
+  }
+
+  /* ----- drawing ----- */
+  function render() {
+    lvlF.hidden = goF.hidden = mode !== 'bot';
+    const enabled = canMove();
+    view.render(s, enabled);
+    const me = mode === 'bot' ? human() : mode === 'online' ? mySide : 0;
+    chips.forEach((c, k) => {
+      const side = k + 1;
+      c.sub.textContent = mode === 'local' ? 'Player ' + side : side === me ? 'You' : mode === 'bot' ? 'Bot (' + level + ')' : (on && on.ready ? 'Friend' : 'Friend (waiting)');
+      chipEls[k].classList.toggle('on', !s.winner && s.turn === side);
+      chipEls[k].classList.toggle('won', s.winner === side);
+    });
+    let t = '', cls = '';
+    if (s.winner === 3) t = 'It’s a draw — everyone eats!';
+    else if (s.winner) {
+      if (mode === 'local') t = P[s.winner - 1].n + ' wins! 🍣';
+      else if (s.winner === me) { t = 'You win! 🍣'; cls = 'good'; }
+      else { t = (mode === 'bot' ? 'The bot wins.' : 'Your friend wins.') + ' Rematch?'; cls = 'bad'; }
+    } else if (mode === 'online' && !(on && on.ready)) t = 'Create a room, or join a friend’s room, to start.';
+    else if (thinking) t = 'Bot is thinking…';
+    else if (mode === 'local') t = P[s.turn - 1].n + '’s turn';
+    else t = s.turn === me ? 'Your turn' : mode === 'bot' ? 'Bot’s turn' : 'Waiting for your friend…';
+    msg.textContent = t; msg.className = 'gm-msg ' + cls;
+    const tl = store.get(tkey(), { w: 0, l: 0, d: 0 });
+    tally.textContent = mode === 'local' ? 'Record: ' + P[0].n + ' ' + tl.w + ' · ' + P[1].n + ' ' + tl.l + ' · draws ' + tl.d
+      : 'Your record' + (mode === 'bot' ? ' vs ' + level + ' bot' : ' online') + ': ' + tl.w + ' W · ' + tl.l + ' L · ' + tl.d + ' D';
+    newBtn.disabled = mode === 'online' && !(on && on.ready && s.winner);
+    newBtn.textContent = mode === 'online' ? 'Rematch' : 'New game';
+  }
+  renderOnline(); render(); maybeBot();
+  return { el, stop() {}, join(code) { modeSeg.set('online'); setMode('online'); codeIn.value = cleanCode(code); join(code); } };
+}
+
+/* ---------- mini games ---------- */
+function memoryPanel() {
+  const FACES = ['🍣', '🍙', '🍱', '🍤', '🍥', '🍘', '🥢', '🍵'];
+  let first = null, lock = false, moves = 0, found = 0, t0 = 0, tm = null;
+  const grid = h('div', { class: 'gm-mem' });
+  const mv = h('b', {}, '0'), tt = h('b', {}, '0s'), bestEl = h('b', {});
+  const msg = h('p', { class: 'gm-msg', role: 'status', 'aria-live': 'polite' });
+  const showBest = () => { const b = store.get('memory.best', 0); bestEl.textContent = b ? b + ' moves' : '–'; };
+  function deal() {
+    clearInterval(tm); tm = null; first = null; lock = false; moves = 0; found = 0; t0 = 0;
+    mv.textContent = '0'; tt.textContent = '0s'; msg.textContent = 'Find all 8 pairs.'; msg.className = 'gm-msg';
+    const deck = [...FACES, ...FACES].map(f => ({ f, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.f);
+    grid.replaceChildren(...deck.map((f, i) => {
+      const c = h('button', { type: 'button', class: 'gm-card', 'aria-label': 'Card ' + (i + 1) + ', face down' },
+        h('span', { class: 'gm-in' }, h('span', { class: 'gm-face f' }, '?'), h('span', { class: 'gm-face b' }, f)));
+      c.dataset.f = f; c.onclick = () => flip(c); return c;
+    }));
+    showBest();
+  }
+  function flip(c) {
+    if (lock || c.classList.contains('up')) return;
+    if (!t0) { t0 = Date.now(); tm = setInterval(() => { tt.textContent = Math.floor((Date.now() - t0) / 1000) + 's'; }, 500); }
+    c.classList.add('up'); c.setAttribute('aria-label', 'Card ' + c.dataset.f);
+    if (!first) { first = c; return; }
+    moves++; mv.textContent = moves;
+    if (first.dataset.f === c.dataset.f) {
+      first.classList.add('done'); c.classList.add('done'); first.disabled = c.disabled = true; first = null;
+      if (++found === FACES.length) {
+        clearInterval(tm);
+        const b = store.get('memory.best', 0); if (!b || moves < b) store.set('memory.best', moves);
+        msg.textContent = 'All pairs found in ' + moves + ' moves, ' + Math.floor((Date.now() - t0) / 1000) + 's! 🍣'; msg.className = 'gm-msg good'; showBest();
+      }
+    } else {
+      lock = true; const a = first; first = null;
+      setTimeout(() => { a.classList.remove('up'); c.classList.remove('up'); a.setAttribute('aria-label', 'Card, face down'); c.setAttribute('aria-label', 'Card, face down'); lock = false; }, 750);
+    }
+  }
+  const el = h('div', {}, h('div', { class: 'gm-stats' }, h('span', {}, 'Moves', mv), h('span', {}, 'Time', tt), h('span', {}, 'Best', bestEl)), msg, grid,
+    h('div', { class: 'gm-bar', style: 'margin-top:14px' }, h('button', { type: 'button', class: 'gm-btn pri', onclick: deal }, 'Shuffle')));
+  deal();
+  return { el, stop() { clearInterval(tm); tm = null; if (t0 && found < FACES.length) t0 = Date.now() - 0; } };
+}
+
+function snakePanel() {
+  const G = 18, S = 20;
+  const cv = h('canvas', { class: 'gm-snake', width: G * S, height: G * S, tabindex: '0', 'aria-label': 'Snake game' });
+  const ctx = cv.getContext('2d');
+  const scoreEl = h('b', {}, '0'), bestEl = h('b', {}, String(store.get('snake.best', 0)));
+  const msg = h('p', { class: 'gm-msg', role: 'status', 'aria-live': 'polite' }, 'Press Start, then use the arrow keys, WASD, swipe or the pad.');
+  let sn, dir, q, food, score, state = 'ready', timer = null;      // ready | run | pause | over
+  const rnd = n => Math.floor(Math.random() * n);
+  function reset() {
+    sn = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }]; dir = { x: 1, y: 0 }; q = []; score = 0; scoreEl.textContent = '0'; placeFood(); draw();
+  }
+  function placeFood() { do { food = { x: rnd(G), y: rnd(G) }; } while (sn.some(p => p.x === food.x && p.y === food.y)); }
+  function start() { reset(); state = 'run'; msg.textContent = 'Eat the sushi!'; msg.className = 'gm-msg'; cv.focus({ preventScroll: true }); clearTimeout(timer); timer = setTimeout(tick, 150); }
+  function pause() { if (state === 'run') { state = 'pause'; clearTimeout(timer); msg.textContent = 'Paused — press a direction to continue.'; draw(); } }
+  function resume() { if (state === 'pause') { state = 'run'; msg.textContent = 'Eat the sushi!'; clearTimeout(timer); timer = setTimeout(tick, 150); } }
+  function turn(dx, dy) {
+    if (state === 'pause') resume();
+    if (state !== 'run') return;
+    const last = q.length ? q[q.length - 1] : dir;
+    if ((last.x === -dx && last.y === -dy) || (last.x === dx && last.y === dy)) return;
+    if (q.length < 2) q.push({ x: dx, y: dy });
+  }
+  function tick() {
+    if (state !== 'run') return;
+    if (!cv.offsetParent) { pause(); return; }                         // scrolled/tabbed away
+    if (q.length) dir = q.shift();
+    const hd = { x: sn[0].x + dir.x, y: sn[0].y + dir.y };
+    const eat = hd.x === food.x && hd.y === food.y;
+    const body = eat ? sn : sn.slice(0, -1);
+    if (hd.x < 0 || hd.y < 0 || hd.x >= G || hd.y >= G || body.some(p => p.x === hd.x && p.y === hd.y)) return over();
+    sn.unshift(hd);
+    if (eat) { score++; scoreEl.textContent = score; placeFood(); } else sn.pop();
+    draw();
+    timer = setTimeout(tick, Math.max(70, 150 - score * 4));
+  }
+  function over() {
+    state = 'over'; draw();
+    const b = store.get('snake.best', 0);
+    if (score > b) { store.set('snake.best', score); bestEl.textContent = score; }
+    msg.textContent = 'Game over — ' + score + ' sushi' + (score > b && score ? ' (new best!)' : '') + '.'; msg.className = 'gm-msg bad';
+    startBtn.textContent = 'Play again';
+  }
+  function draw() {
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { ctx.fillStyle = (x + y) % 2 ? '#14201a' : '#182a21'; ctx.fillRect(x * S, y * S, S, S); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = (S - 3) + 'px serif';
+    ctx.fillText('🍣', food.x * S + S / 2, food.y * S + S / 2 + 1);
+    sn.forEach((p, i) => {
+      ctx.fillStyle = i ? '#efe3c6' : '#ff8566'; ctx.strokeStyle = '#16231b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x * S + 1, p.y * S + 1, S - 2, S - 2, 6) : ctx.rect(p.x * S + 1, p.y * S + 1, S - 2, S - 2); ctx.fill(); ctx.stroke();
+      if (!i) { ctx.fillStyle = '#16231b'; [[-4, -3], [4, -3]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(p.x * S + S / 2 + dx + dir.x * 2, p.y * S + S / 2 + dy + dir.y * 2, 1.8, 0, 7); ctx.fill(); }); }
+    });
+    if (state !== 'run') { ctx.fillStyle = 'rgba(8,12,9,.55)'; ctx.fillRect(0, 0, G * S, G * S); ctx.fillStyle = '#fbe9c8'; ctx.font = '700 22px sans-serif'; ctx.fillText(state === 'over' ? 'Game over' : state === 'pause' ? 'Paused' : 'Ready?', G * S / 2, G * S / 2); }
+  }
+  const keys = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0] };
+  document.addEventListener('keydown', e => {
+    if (!cv.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tg = e.target && e.target.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    const k = keys[e.key];
+    if (k && (state === 'run' || state === 'pause')) { e.preventDefault(); turn(k[0], k[1]); }
+    else if (k && e.key.startsWith('Arrow') && document.activeElement === cv) e.preventDefault();
+  });
+  let tx = 0, ty = 0;
+  cv.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  cv.addEventListener('touchmove', e => { if (state === 'run') e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+    Math.abs(dx) > Math.abs(dy) ? turn(dx > 0 ? 1 : -1, 0) : turn(0, dy > 0 ? 1 : -1);
+  });
+  const startBtn = h('button', { type: 'button', class: 'gm-btn pri', onclick: start }, 'Start');
+  const pad = h('div', { class: 'gm-pad' }, ...[['u', '▲', 0, -1], ['l', '◀', -1, 0], ['d', '▼', 0, 1], ['r', '▶', 1, 0]].map(([c, t, dx, dy]) =>
+    h('button', { type: 'button', class: c, 'aria-label': { u: 'Up', l: 'Left', d: 'Down', r: 'Right' }[c], onclick: () => turn(dx, dy) }, t)));
+  reset();
+  const el = h('div', {}, h('div', { class: 'gm-stats' }, h('span', {}, 'Sushi eaten', scoreEl), h('span', {}, 'Best', bestEl)), msg, cv, pad,
+    h('div', { class: 'gm-bar', style: 'margin-top:14px' }, startBtn, h('button', { type: 'button', class: 'gm-btn', onclick: () => (state === 'run' ? pause() : resume()) }, 'Pause')));
+  return { el, stop: pause };
+}
+
+function whackPanel() {
+  const grid = h('div', { class: 'gm-holes' });
+  const scoreEl = h('b', {}, '0'), timeEl = h('b', {}, '30'), bestEl = h('b', {}, String(store.get('whack.best', 0)));
+  const msg = h('p', { class: 'gm-msg', role: 'status', 'aria-live': 'polite' }, 'Tap the sushi! Avoid the pufferfish (−3).');
+  const cur = Array(9).fill(null);
+  let score = 0, left = 0, run = false, spawnT = null, clockT = null, elapsed = 0;
+  const holes = Array.from({ length: 9 }, (_, i) => {
+    const b = h('button', { type: 'button', class: 'gm-hole', 'aria-label': 'Hole ' + (i + 1), onclick: () => hit(i) });
+    grid.append(b); return b;
+  });
+  const clear = i => { const c = cur[i]; if (!c) return; clearTimeout(c.t); cur[i] = null; holes[i].replaceChildren(); holes[i].classList.remove('hit', 'bad'); };
+  function hit(i) {
+    const c = cur[i]; if (!run || !c || c.hit) return;
+    c.hit = true; clearTimeout(c.t);
+    score = c.bad ? Math.max(0, score - 3) : score + 1; scoreEl.textContent = score;
+    holes[i].classList.add(c.bad ? 'bad' : 'hit');
+    setTimeout(() => { if (cur[i] === c) clear(i); }, 220);
+  }
+  function spawn() {
+    if (!run) return;
+    if (!el.offsetParent) return end(true);
+    const free = holes.map((_, i) => i).filter(i => !cur[i]);
+    if (free.length) {
+      const i = free[Math.floor(Math.random() * free.length)], bad = Math.random() < 0.2;
+      const c = { bad, hit: false, t: setTimeout(() => clear(i), Math.max(480, 1000 - elapsed * 14)) };
+      cur[i] = c; holes[i].replaceChildren(h('span', {}, bad ? '🐡' : Math.random() < 0.5 ? '🍣' : '🍙'));
+    }
+    spawnT = setTimeout(spawn, Math.max(330, 700 - elapsed * 12));
+  }
+  function start() {
+    end(true); score = 0; left = 30; elapsed = 0; run = true; scoreEl.textContent = '0'; timeEl.textContent = '30'; msg.textContent = 'Go!'; msg.className = 'gm-msg';
+    clockT = setInterval(() => { left--; elapsed++; timeEl.textContent = left; if (left <= 0) end(false); }, 1000);
+    spawn();
+  }
+  function end(quiet) {
+    const was = run; run = false; clearTimeout(spawnT); clearInterval(clockT); holes.forEach((_, i) => clear(i));
+    if (quiet || !was) return;
+    const b = store.get('whack.best', 0);
+    if (score > b) { store.set('whack.best', score); bestEl.textContent = score; }
+    msg.textContent = 'Time! You caught ' + score + (score > b && score ? ' — new best!' : '') + ' 🍣'; msg.className = 'gm-msg good';
+  }
+  const el = h('div', {}, h('div', { class: 'gm-stats' }, h('span', {}, 'Score', scoreEl), h('span', {}, 'Time', timeEl), h('span', {}, 'Best', bestEl)), msg, grid,
+    h('div', { class: 'gm-bar', style: 'margin-top:14px' }, h('button', { type: 'button', class: 'gm-btn pri', onclick: start }, 'Start')));
+  return { el, stop() { end(true); } };
+}
+
+/* ---------- tab manager ---------- */
+const GAMES = [
+  ['ttt', 'Tic-Tac-Toe', () => boardPanel('ttt')],
+  ['gomoku', 'Gomoku', () => boardPanel('gomoku')],
+  ['memory', 'Sushi Memory', memoryPanel],
+  ['snake', 'Snake', snakePanel],
+  ['whack', 'Whack-a-Sushi', whackPanel]
+];
+const panels = {}, tabBtns = {}, wraps = {};
+let curG = null;
+const tabs = h('div', { class: 'gm-tabs', role: 'tablist', 'aria-label': 'Games' });
+const body = h('div');
+function pick(id, focus) {
+  if (!GAMES.some(g => g[0] === id)) id = 'ttt';
+  if (curG && panels[curG] && panels[curG].stop) panels[curG].stop();
+  curG = id;
+  GAMES.forEach(([gid, , mk]) => {
+    const on = gid === id;
+    tabBtns[gid].setAttribute('aria-selected', String(on)); tabBtns[gid].tabIndex = on ? 0 : -1;
+    if (on && !panels[gid]) { panels[gid] = mk(); wraps[gid].append(panels[gid].el); }
+    wraps[gid].hidden = !on;
+  });
+  store.set('tab', id);
+  if (focus) tabBtns[id].focus();
+}
+GAMES.forEach(([id, label]) => {
+  tabBtns[id] = h('button', { type: 'button', role: 'tab', class: 'gm-tab', id: 'gm-t-' + id, 'aria-controls': 'gm-p-' + id, onclick: () => pick(id) }, label);
+  wraps[id] = h('div', { class: 'gm-panel', role: 'tabpanel', id: 'gm-p-' + id, 'aria-labelledby': 'gm-t-' + id, hidden: true });
+  tabs.append(tabBtns[id]); body.append(wraps[id]);
+});
+tabs.addEventListener('keydown', e => {
+  const i = GAMES.findIndex(g => g[0] === curG), d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { e.preventDefault(); pick(GAMES[(i + d + GAMES.length) % GAMES.length][0], true); }
+});
+root.append(tabs, body);
+const q = new URLSearchParams(location.search), room = cleanCode(q.get('room'));
+const g0 = q.get('g') === 'gomoku' ? 'gomoku' : q.get('g') === 'ttt' ? 'ttt' : null;
+pick(room && g0 ? g0 : store.get('tab', 'ttt'));
+if (room && g0) {
+  if (location.hash !== '#games') location.hash = 'games';
+  panels[g0].join(room);
+  try { history.replaceState(null, '', location.pathname + '#games'); } catch (e) { /* ignore */ }
+}
+window.addEventListener('hashchange', () => { if (curG && panels[curG] && panels[curG].stop && location.hash !== '#games') panels[curG].stop(); });
+})();
+
+/* ===== Compliment to the Chef: Google-style star reviews ===== */
+(function () {
+'use strict';
+const root = document.getElementById('rv-root');
+if (!root) return;
+const EP = String(window.REVIEWS_EP || '').replace(/\/+$/, ''), REMOTE = !!EP;
+const h = (tag, props, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in props || {}) { const v = props[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  kids.flat(2).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); });
+  return e;
+};
+const NS = 'http://www.w3.org/2000/svg', STAR = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z';
+const star = on => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', STAR); p.setAttribute('fill', on ? 'var(--gold)' : 'var(--soft)'); s.append(p); return s; };
+const stars = n => h('span', { class: 'rv-stars', role: 'img', 'aria-label': n + ' out of 5 stars' }, [1, 2, 3, 4, 5].map(i => star(i <= n)));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sushi.rv.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sushi.rv.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const LABELS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+const MAXT = 500, PAGE = 8;
+
+/* data layer: shared (Cloudflare Worker) or this-browser-only fallback */
+const api = REMOTE ? {
+  async list() { const r = await fetch(EP, { cache: 'no-store' }); if (!r.ok) throw new Error('load'); return (await r.json()).reviews || []; },
+  async add(rec) {
+    const r = await fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(j.error || 'Could not post your review. Please try again.');
+    return j;
+  },
+  async del(id, token) {
+    const r = await fetch(EP + '?id=' + encodeURIComponent(id), { method: 'DELETE', headers: { 'X-Token': token || '' } });
+    if (!r.ok) throw new Error('Could not delete that review.');
+  }
+} : {
+  async list() { return store.get('local', []); },
+  async add(rec) {
+    const r = { id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: rec.name || 'Anonymous', rating: rec.rating, text: rec.text, ts: Date.now() };
+    const all = store.get('local', []); all.unshift(r); store.set('local', all.slice(0, 200)); return { review: r, token: 'local' };
+  },
+  async del(id) { store.set('local', store.get('local', []).filter(r => r.id !== id)); }
+};
+
+let reviews = [], sort = 'new', shown = PAGE, picked = 0, loadErr = false, loading = true;
+const tokens = store.get('tokens', {});
+const summary = h('div', { class: 'rv-card' }), list = h('div', { class: 'rv-list' }), more = h('button', { type: 'button', class: 'gm-btn rv-more', onclick: () => { shown += PAGE; renderList(); } }, 'Show more reviews');
+
+/* form */
+const nameIn = h('input', { type: 'text', maxlength: '30', placeholder: 'Your name (optional)', 'aria-label': 'Your name', autocomplete: 'nickname' });
+nameIn.value = store.get('name', '');
+const textIn = h('textarea', { maxlength: String(MAXT), placeholder: 'Tell us about your experience… (optional)', 'aria-label': 'Your review', rows: '4' });
+const hp = h('input', { type: 'text', class: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', name: 'website' });
+const cnt = h('span', { class: 'rv-cnt' }, '0 / ' + MAXT);
+const fmsg = h('p', { class: 'rv-msg', role: 'status', 'aria-live': 'polite' });
+const pickL = h('span', { class: 'rv-pick-l' }, 'Tap a star');
+const pickBtns = [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', role: 'radio', 'aria-checked': 'false', 'aria-label': n + ' star' + (n > 1 ? 's' : '') + ', ' + LABELS[n], 'data-n': n, onclick: () => setPick(n), onmouseenter: () => paint(n), onfocus: () => paint(n) }));
+const pickEl = h('div', { class: 'rv-pick', role: 'radiogroup', 'aria-label': 'Rating', onmouseleave: () => paint(picked), onfocusout: () => paint(picked),
+  onkeydown: e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0; if (d) { e.preventDefault(); const n = Math.min(5, Math.max(1, (picked || 0) + d)); setPick(n); pickBtns[n - 1].focus(); } } }, pickBtns, pickL);
+pickBtns.forEach(b => b.append(star(false)));
+function paint(n) { pickBtns.forEach((b, i) => { b.firstChild.firstChild.setAttribute('fill', i < n ? 'var(--gold)' : 'var(--soft)'); }); pickL.textContent = n ? LABELS[n] : 'Tap a star'; }
+function setPick(n) { picked = n; pickBtns.forEach((b, i) => { b.setAttribute('aria-checked', String(i + 1 === n)); b.tabIndex = (n ? i + 1 === n : i === 0) ? 0 : -1; }); paint(n); }
+setPick(0);
+textIn.addEventListener('input', () => { cnt.textContent = textIn.value.length + ' / ' + MAXT; });
+const submit = h('button', { type: 'submit', class: 'gm-btn pri' }, 'Post review');
+const form = h('form', { class: 'rv-form', novalidate: true, onsubmit: async e => {
+  e.preventDefault();
+  fmsg.className = 'rv-msg';
+  if (!picked) { fmsg.textContent = 'Please choose a star rating first.'; fmsg.className = 'rv-msg bad'; return; }
+  submit.disabled = true; fmsg.textContent = 'Posting…';
+  try {
+    const name = nameIn.value.trim().slice(0, 30);
+    const res = await api.add({ name, rating: picked, text: textIn.value.trim(), hp: hp.value });
+    store.set('name', name);
+    if (res.review) { reviews.unshift(res.review); if (res.token) { tokens[res.review.id] = res.token; store.set('tokens', tokens); } }
+    textIn.value = ''; cnt.textContent = '0 / ' + MAXT; setPick(0);
+    fmsg.textContent = 'Thank you! The chef is blushing. 🍣'; fmsg.className = 'rv-msg good';
+    sort = 'new'; sel.value = 'new'; render();
+  } catch (err) { fmsg.textContent = err.message || 'Something went wrong.'; fmsg.className = 'rv-msg bad'; }
+  submit.disabled = false;
+} },
+  h('div', { class: 'rv-row' }, h('span', { class: 'rv-av', style: 'background:#7a5a2c' }, '🍣'), nameIn),
+  pickEl, textIn, hp,
+  h('div', { class: 'rv-foot' }, cnt, fmsg, submit));
+const sel = h('select', { 'aria-label': 'Sort reviews', onchange: () => { sort = sel.value; shown = PAGE; renderList(); } },
+  h('option', { value: 'new' }, 'Newest'), h('option', { value: 'high' }, 'Highest rating'), h('option', { value: 'low' }, 'Lowest rating'));
+
+const hue = s => { let x = 7; for (const c of s) x = (x * 31 + c.codePointAt(0)) % 360; return x; };
+const rel = ts => {
+  const d = (ts - Date.now()) / 1000, f = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  for (const [u, s] of [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (Math.abs(d) >= s) return f.format(Math.round(d / s), u);
+  return 'just now';
+};
+function renderSummary() {
+  const n = reviews.length, avg = n ? reviews.reduce((a, r) => a + r.rating, 0) / n : 0;
+  const bars = [5, 4, 3, 2, 1].map(k => { const c = reviews.filter(r => r.rating === k).length; return h('div', { class: 'rv-bar' }, h('span', {}, k), h('i', {}, h('u', { style: 'width:' + (n ? c / n * 100 : 0) + '%' })), h('span', {}, c)); });
+  summary.replaceChildren(h('h3', {}, 'Rating'),
+    h('div', { class: 'rv-sum' }, h('div', { class: 'rv-sumL' }, h('div', { class: 'rv-big' }, n ? avg.toFixed(1) : '–'), stars(Math.round(avg)), h('div', { class: 'rv-count' }, n + (n === 1 ? ' review' : ' reviews'))), h('div', { class: 'rv-bars' }, bars)));
+}
+function renderList() {
+  const arr = reviews.slice().sort((a, b) => sort === 'high' ? b.rating - a.rating || b.ts - a.ts : sort === 'low' ? a.rating - b.rating || b.ts - a.ts : b.ts - a.ts);
+  if (loading) { list.replaceChildren(h('p', { class: 'rv-empty' }, 'Loading reviews…')); more.hidden = true; return; }
+  if (loadErr) { list.replaceChildren(h('p', { class: 'rv-empty' }, 'Couldn’t load reviews right now. Please try again later.')); more.hidden = true; return; }
+  if (!arr.length) { list.replaceChildren(h('p', { class: 'rv-empty' }, 'No reviews yet — be the first to compliment the chef!')); more.hidden = true; return; }
+  list.replaceChildren(...arr.slice(0, shown).map(r => {
+    const mine = !!tokens[r.id], nm = r.name || 'Anonymous';
+    const del = mine ? h('button', { type: 'button', class: 'rv-del', onclick: async () => {
+      if (!confirm('Delete your review?')) return;
+      try { await api.del(r.id, tokens[r.id]); reviews = reviews.filter(x => x.id !== r.id); delete tokens[r.id]; store.set('tokens', tokens); render(); } catch (e) { alert(e.message); }
+    } }, 'Delete') : null;
+    return h('article', { class: 'rv-item' },
+      h('span', { class: 'rv-av', style: 'background:hsl(' + hue(nm) + ' 45% 38%)' }, [...nm][0] || '?'),
+      h('div', {}, h('div', { class: 'rv-by' }, h('b', {}, nm), mine ? h('span', { class: 'rv-you' }, 'You') : null),
+        h('div', { class: 'rv-line' }, stars(r.rating), h('time', { datetime: new Date(r.ts).toISOString() }, rel(r.ts))),
+        r.text ? h('p', { class: 'rv-text' }, r.text) : null, del));
+  }));
+  more.hidden = arr.length <= shown;
+}
+function render() { renderSummary(); renderList(); }
+
+root.append(...[
+  REMOTE ? null : h('p', { class: 'gm-note', style: 'margin:0 0 12px' }, 'Heads up: reviews are only saved in this browser for now.'),
+  h('div', { class: 'rv-top' }, summary, h('div', { class: 'rv-card' }, h('h3', {}, 'Leave a compliment'), form)),
+  h('div', { class: 'rv-head' }, h('h3', {}, 'Reviews'), sel), list, more].filter(Boolean));
+render();
+api.list().then(a => { reviews = Array.isArray(a) ? a : []; }).catch(() => { loadErr = true; }).then(() => { loading = false; render(); });
+})();
+'''
+REVIEWS_EP = (cfg.get("reviews_endpoint") or "").strip()
+ARCADE_JS = "window.REVIEWS_EP=" + js_json(REVIEWS_EP) + ";\n" + ARCADE_JS_RAW
+ARCADE_SECS = (
+    "<section class=sec id=games><h2 class=title>Sushi Arcade</h2>"
+    "<p class=sub>Just for fun, nothing to do with the guilds. Play the bot, a friend on this screen, or a friend online.</p><div id=gm-root></div></section>\n"
+    "<section class=sec id=chef><h2 class=title>Compliment to the Chef</h2>"
+    "<p class=sub>Enjoyed the site? Leave a star rating and a few kind words.</p><div id=rv-root></div></section>")
+
 page = TEMPLATE
 for tok, val in {
     "__TITLE__": E_(" & ".join(g["name"] for g in guilds)),
@@ -878,7 +2015,7 @@ for tok, val in {
     "__BRANDSUB__": E_(f"{guilds[0]['server_label']} · {first['count']} members"),
     "__NAV__": nav,
     "__UPDATED__": E_(first["updated"] or "-"),
-    "__SECTIONS__": "\n".join(p["sections"] for p in parts) + "\n" + apply_sec,
+    "__SECTIONS__": "\n".join(p["sections"] for p in parts) + "\n" + apply_sec + "\n" + ARCADE_SECS,
     "__APPLYEP__": js_json(APPLY_EP),
     "__APPLYREQ__": js_json(apply_req),
     "__HISTORY__": (f"<p>{E_(cfg['server_history'])}</p>" if cfg.get("server_history") else ""),
@@ -889,6 +2026,8 @@ for tok, val in {
     "__REFRESHURL__": json.dumps(first["source"] + "#omakase-refresh"),
     "__FASHION__": js_json({g["key"]: p["fashion"] for g, p in zip(guilds, parts)}),
     "__SCORES__": js_json({g["key"]: p["scores"] for g, p in zip(guilds, parts)}),
+    "__ARCADECSS__": ARCADE_CSS,
+    "__ARCADEJS__": ARCADE_JS,
 }.items():
     page = page.replace(tok, val)
 os.makedirs("docs", exist_ok=True)

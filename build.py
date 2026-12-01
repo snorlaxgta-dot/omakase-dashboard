@@ -851,7 +851,9 @@ first = parts[0]
 nav = ""
 for g, p in zip(guilds, parts):
     nav += p["nav"]
-nav += "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a><div class=grp>Just for fun</div><a href='#games' data-s=games>Sushi Arcade</a><a href='#chef' data-s=chef>Compliment to the Chef</a>"
+nav += ("<div class=grp>Just for fun</div><a href='#games' data-s=games>Sushi Arcade</a><a href='#chef' data-s=chef>Compliment to the Chef</a>"
+            "<a href='#wheel' data-s=wheel>Giveaway Wheel</a>"
+            "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a>")
 
 THEME_KEYS = {"bg", "bg1", "bg2", "bg3", "glow-rgb", "aside1", "aside2", "hover", "hover2", "active", "soft", "soft2",
               "wood", "wood2", "line", "gold", "gold2", "maple", "ink", "muted", "lav"}
@@ -1015,6 +1017,38 @@ ARCADE_CSS = r'''/* ===== Sushi arcade + Compliment to the Chef ===== */
 @media (prefers-reduced-motion:reduce){
   .gm-piece.pop,.gm-cell.win,.gm-winring,.gm-hole span,.gm-in{animation:none;transition:none}
 }
+
+/* Giveaway wheel */
+.wh-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
+.wh-stage{display:grid;gap:14px;justify-items:center}
+.wh-wrap{position:relative;width:100%;max-width:560px}
+.wh-canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:pointer;filter:drop-shadow(0 14px 30px #000a)}
+.wh-ptr{position:absolute;left:50%;top:-6px;width:0;height:0;transform:translateX(-50%);border-left:17px solid transparent;border-right:17px solid transparent;border-top:36px solid #e8603f;filter:drop-shadow(0 3px 3px #000a);z-index:2}
+.wh-spin{font-size:22px;letter-spacing:.2em;padding:12px 44px;border-radius:999px}
+.wh-result{min-height:76px;width:100%;max-width:560px;text-align:center;color:var(--muted);display:grid;align-content:center;gap:2px;padding:10px;border:1px dashed var(--line);border-radius:14px}
+.wh-result b{font:400 34px/1.15 var(--display);color:var(--gold);overflow-wrap:anywhere}
+.wh-result small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wh-result.won{border:1px solid var(--gold);background:linear-gradient(var(--active),var(--wood2));animation:gm-pop .4s cubic-bezier(.2,1.4,.4,1)}
+.wh-side{display:grid;gap:12px;min-width:0}
+.wh-add{display:flex;gap:8px}
+.wh-in{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.wh-in:focus{outline:2px solid var(--gold);outline-offset:1px}
+.wh-opt{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer}
+.wh-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto;padding:2px}
+.wh-chip{font:inherit;font-size:13px;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer}
+.wh-chip:hover{border-color:var(--gold)}
+.wh-chip.off{opacity:.4;text-decoration:line-through}
+.wh-chip.guest{border-style:dashed;border-color:var(--gold2)}
+.wh-chip:disabled{cursor:default}
+.wh-g{display:inline-flex;align-items:center;gap:2px}
+.wh-x{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px;font-size:16px}
+.wh-x:hover{color:#ff8a7a}
+.wh-hbox[hidden]{display:none}
+.wh-hbox{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--wood2);display:grid;gap:6px;justify-items:start}
+.wh-hist{margin:0;padding-left:22px}
+.wh-hist li:first-child{color:var(--gold);font-weight:700}
+@media (max-width:900px){.wh-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.wh-result.won{animation:none}}
 '''
 ARCADE_JS_RAW = r'''/* Sushi arcade core: game rules and bots. Pure logic, no DOM. */
 (function (root) {
@@ -1993,14 +2027,170 @@ root.append(...[
 render();
 api.list().then(a => { reviews = Array.isArray(a) ? a : []; }).catch(() => { loadErr = true; }).then(() => { loading = false; render(); });
 })();
+
+/* ===== Giveaway wheel ===== */
+(function () {
+'use strict';
+const root = document.getElementById('wh-root');
+if (!root) return;
+const R = window.ROSTERS || {};                       // {key: {name, members:[...]}}
+const keys = Object.keys(R);
+const h = (tag, props, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in props || {}) { const v = props[k]; if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  kids.flat(2).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); });
+  return e;
+};
+const store = {
+  get(d) { try { const v = localStorage.getItem('sushi.wheel'); return v ? Object.assign(d, JSON.parse(v)) : d; } catch (e) { return d; } },
+  set(v) { try { localStorage.setItem('sushi.wheel', JSON.stringify(v)); } catch (e) {} }
+};
+const st = store.get({ guilds: keys.slice(0, 1), extras: [], off: [], remove: true });
+st.guilds = (st.guilds || []).filter(k => keys.includes(k));
+if (!Array.isArray(st.extras)) st.extras = []; if (!Array.isArray(st.off)) st.off = [];
+const save = () => store.set(st);
+const rand = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296 * n; };
+
+const PAL = [['#e8603f', '#fff'], ['#f6ecd6', '#3a2412'], ['#2f4a38', '#fff'], ['#c4451c', '#fff'], ['#e4b46c', '#2a1a0c'], ['#86b95f', '#142014'], ['#ff9a7a', '#2a1208'], ['#3a2a1e', '#fbe9c8']];
+let order = [], rot = 0, spinning = false, winners = [];
+
+/* ----- entries ----- */
+function pool() {                                   // [{name, src}] deduped, case-insensitive
+  const seen = new Set(), out = [];
+  const add = (name, src) => { const k = name.trim().toLowerCase(); if (!k || seen.has(k)) return; seen.add(k); out.push({ name: name.trim(), src }); };
+  st.guilds.forEach(k => (R[k].members || []).forEach(n => add(n, R[k].name)));
+  st.extras.forEach(n => add(n, 'Guest'));
+  return out;
+}
+const active = () => order.filter(e => !st.off.includes(e.name));
+function syncOrder() {                              // keep previous shuffle where possible
+  const p = pool(), have = new Map(order.map(e => [e.name.toLowerCase(), e]));
+  const keep = order.filter(e => p.some(x => x.name.toLowerCase() === e.name.toLowerCase()));
+  p.forEach(x => { if (!have.has(x.name.toLowerCase())) keep.push(x); });
+  order = keep;
+}
+
+/* ----- wheel drawing ----- */
+const SIZE = 560;
+const cv = h('canvas', { class: 'wh-canvas', width: SIZE * 2, height: SIZE * 2, role: 'img', 'aria-label': 'Prize wheel' });
+const ctx = cv.getContext('2d');
+function draw() {
+  const list = active(), n = list.length, c = SIZE, r = c - 18;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c * 2, c * 2); ctx.translate(c, c);
+  ctx.beginPath(); ctx.arc(0, 0, r + 14, 0, 7); ctx.fillStyle = '#5a3a1f'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#cc9c54'; ctx.stroke();
+  if (!n) { ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = '#1f1710'; ctx.fill(); ctx.fillStyle = '#c0a885'; ctx.font = '600 34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Add some names', 0, 10); return; }
+  const seg = Math.PI * 2 / n;
+  ctx.save(); ctx.rotate(rot - Math.PI / 2);
+  list.forEach((e, i) => {
+    const a0 = i * seg, p = PAL[(i % PAL.length) + (n % PAL.length === 1 && i === n - 1 ? 1 : 0)] || PAL[0];
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, a0, a0 + seg); ctx.closePath(); ctx.fillStyle = p[0]; ctx.fill();
+    ctx.lineWidth = n > 80 ? 0 : 1.5; ctx.strokeStyle = 'rgba(0,0,0,.35)'; if (n <= 80) ctx.stroke();
+    if (n <= 120) {
+      ctx.save(); ctx.rotate(a0 + seg / 2); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = p[1];
+      const fs = Math.max(11, Math.min(34, seg * r * 0.5)); ctx.font = '600 ' + fs + 'px "Nunito",system-ui,sans-serif';
+      let t = e.name; const maxW = r - 80;
+      while (ctx.measureText(t).width > maxW && t.length > 3) t = t.slice(0, -2);
+      if (t !== e.name) t = t.trimEnd() + '…';
+      ctx.fillText(t, r - 22, 0); ctx.restore();
+    }
+  });
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.fillStyle = '#1f1710'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#cc9c54'; ctx.stroke();
+  ctx.font = '40px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🍣', 0, 3);
+}
+const indexAt = (rotation, n) => { const seg = Math.PI * 2 / n, p = ((-rotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); return Math.min(n - 1, Math.floor(p / seg)); };
+
+/* ----- spin ----- */
+const spinBtn = h('button', { type: 'button', class: 'gm-btn pri wh-spin', onclick: spin }, 'SPIN');
+const resultEl = h('div', { class: 'wh-result', role: 'status', 'aria-live': 'polite' }, 'Ready when you are.');
+function spin() {
+  const list = active(); if (spinning || list.length < 2) return;
+  spinning = true; refresh();
+  const n = list.length, seg = Math.PI * 2 / n, w = Math.floor(rand(n)), j = (rand(0.76) - 0.38);
+  const target = -((w + 0.5 + j) * seg), TWO = Math.PI * 2;
+  const delta = (((target - rot) % TWO) + TWO) % TWO + TWO * (5 + Math.floor(rand(3)));
+  const start = rot, dur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 900 : 5200 + rand(1200), t0 = performance.now();
+  resultEl.textContent = 'Spinning…'; resultEl.className = 'wh-result';
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+    rot = start + delta * e; draw();
+    if (t < 1) return requestAnimationFrame(step);
+    rot = start + delta; draw(); spinning = false;
+    const win = list[indexAt(rot, n)];
+    winners.unshift(win.name); resultEl.replaceChildren(h('small', {}, 'And the winner is'), h('b', {}, win.name), h('small', {}, win.src === 'Guest' ? 'Guest' : win.src + ' member'));
+    resultEl.className = 'wh-result won';
+    if (st.remove) { st.off.push(win.name); save(); }
+    refresh();
+  };
+  requestAnimationFrame(step);
+}
+
+/* ----- controls ----- */
+const guildBtns = keys.map(k => h('button', { type: 'button', 'data-k': k, onclick: () => { if (spinning) return; const i = st.guilds.indexOf(k); i < 0 ? st.guilds.push(k) : st.guilds.splice(i, 1); st.off = []; save(); refresh(true); } }, R[k].name + ' (' + (R[k].members || []).length + ')'));
+const guildSeg = h('div', { class: 'gm-seg', role: 'group', 'aria-label': 'Guilds on the wheel' }, guildBtns);
+const nameIn = h('input', { type: 'text', class: 'wh-in', maxlength: '40', placeholder: 'Add a friend or guest (separate several with commas)', 'aria-label': 'Add a name',
+  onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); addExtras(); } } });
+function addExtras() {
+  const names = nameIn.value.split(/[,\n]/).map(s => s.replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean);
+  if (!names.length) return;
+  const have = new Set(pool().map(e => e.name.toLowerCase()));
+  names.forEach(n => { if (!have.has(n.toLowerCase())) { st.extras.push(n); have.add(n.toLowerCase()); } });
+  nameIn.value = ''; save(); refresh(true);
+}
+const addBtn = h('button', { type: 'button', class: 'gm-btn', onclick: addExtras }, 'Add');
+const rmChk = h('input', { type: 'checkbox', onchange: () => { st.remove = rmChk.checked; save(); } });
+rmChk.checked = !!st.remove;
+const listEl = h('div', { class: 'wh-chips', role: 'group', 'aria-label': 'People on the wheel' });
+const countEl = h('span', { class: 'gm-lab' });
+const histEl = h('ol', { class: 'wh-hist' });
+const btn = (t, f, cls) => h('button', { type: 'button', class: 'gm-btn' + (cls ? ' ' + cls : ''), onclick: f }, t);
+
+function refresh(reorder) {
+  if (reorder) syncOrder();
+  guildBtns.forEach(b => b.setAttribute('aria-pressed', String(st.guilds.includes(b.dataset.k))));
+  listEl.replaceChildren(...order.map(e => {
+    const on = !st.off.includes(e.name), guest = e.src === 'Guest';
+    const chip = h('button', { type: 'button', class: 'wh-chip' + (on ? '' : ' off') + (guest ? ' guest' : ''), 'aria-pressed': String(on), title: on ? 'Click to take off the wheel' : 'Click to put back', disabled: spinning,
+      onclick: () => { const i = st.off.indexOf(e.name); i < 0 ? st.off.push(e.name) : st.off.splice(i, 1); save(); refresh(); } }, e.name);
+    if (!guest) return chip;
+    return h('span', { class: 'wh-g' }, chip, h('button', { type: 'button', class: 'wh-x', 'aria-label': 'Remove ' + e.name, disabled: spinning, onclick: () => { st.extras = st.extras.filter(x => x !== e.name); st.off = st.off.filter(x => x !== e.name); save(); refresh(true); } }, '×'));
+  }));
+  const n = active().length;
+  countEl.textContent = n + ' on the wheel' + (order.length - n ? ' · ' + (order.length - n) + ' off' : '');
+  spinBtn.disabled = spinning || n < 2; spinBtn.textContent = spinning ? '…' : 'SPIN';
+  histEl.replaceChildren(...winners.map(w => h('li', {}, w)));
+  histEl.parentElement && (histEl.parentElement.hidden = !winners.length);
+  draw();
+}
+
+const histBox = h('div', { class: 'wh-hbox', hidden: true }, h('div', { class: 'gm-lab' }, 'Winners so far'), histEl, btn('Clear', () => { winners = []; refresh(); }));
+const side = h('div', { class: 'wh-side' },
+  h('div', { class: 'gm-field' }, h('span', { class: 'gm-lab' }, 'Who is on the wheel'), guildSeg),
+  h('div', { class: 'wh-add' }, nameIn, addBtn),
+  h('label', { class: 'wh-opt' }, rmChk, ' Take the winner off the wheel after each spin'),
+  h('div', { class: 'gm-bar', style: 'margin:4px 0' }, countEl,
+    btn('All on', () => { st.off = []; save(); refresh(); }), btn('Shuffle', () => { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand(i + 1)); [order[i], order[j]] = [order[j], order[i]]; } refresh(); }),
+    btn('Reset guests', () => { if (!st.extras.length || confirm('Remove all added guests?')) { st.extras = []; st.off = []; save(); refresh(true); } })),
+  listEl, histBox);
+const wheelBox = h('div', { class: 'wh-stage' }, h('div', { class: 'wh-wrap' }, h('div', { class: 'wh-ptr', 'aria-hidden': 'true' }), cv), spinBtn, resultEl);
+root.append(h('div', { class: 'wh-grid' }, wheelBox, side));
+cv.addEventListener('click', spin);
+refresh(true);
+})();
 '''
 REVIEWS_EP = (cfg.get("reviews_endpoint") or "").strip()
-ARCADE_JS = "window.REVIEWS_EP=" + js_json(REVIEWS_EP) + ";\n" + ARCADE_JS_RAW
+ROSTERS = {}
+for _g in guilds:
+    _f = f"{_g['data']}/latest.json"
+    ROSTERS[_g["key"]] = {"name": _g["name"], "members": [m["name"] for m in (json.load(open(_f))["members"] if os.path.exists(_f) else [])]}
+ARCADE_JS = "window.ROSTERS=" + js_json(ROSTERS) + ";\nwindow.REVIEWS_EP=" + js_json(REVIEWS_EP) + ";\n" + ARCADE_JS_RAW
 ARCADE_SECS = (
     "<section class=sec id=games><h2 class=title>Sushi Arcade</h2>"
     "<p class=sub>Just for fun, nothing to do with the guilds. Play the bot, a friend on this screen, or a friend online.</p><div id=gm-root></div></section>\n"
     "<section class=sec id=chef><h2 class=title>Compliment to the Chef</h2>"
-    "<p class=sub>Enjoyed the site? Leave a star rating and a few kind words.</p><div id=rv-root></div></section>")
+    "<p class=sub>Enjoyed the site? Leave a star rating and a few kind words.</p><div id=rv-root></div></section>\n"
+    "<section class=sec id=wheel><h2 class=title>Giveaway Wheel</h2>"
+    "<p class=sub>Pick a winner fairly: choose which guilds are on the wheel, add friends and guests, then spin.</p><div id=wh-root></div></section>")
 
 page = TEMPLATE
 for tok, val in {

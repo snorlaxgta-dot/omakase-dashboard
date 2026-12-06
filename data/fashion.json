@@ -72,7 +72,7 @@
  "cafeplaza": {
   "name": "Cafeplaza",
   "image": "fashion/cafeplaza.png",
-  "updated": "2026-12-01"
+  "updated": "2026-12-06"
  },
  "lilikoi206": {
   "name": "Lilikoi206",
@@ -82,7 +82,7 @@
  "sere": {
   "name": "Sere",
   "image": "fashion/sere.png",
-  "updated": "2026-11-30"
+  "updated": "2026-12-06"
  },
  "healbeach": {
   "name": "HealBeach",
@@ -148,5 +148,25 @@
   "name": "BurnVictim",
   "image": "fashion/burnvictim.png",
   "updated": "2026-12-01"
+ },
+ "3rdleg": {
+  "name": "3rdLeg",
+  "image": "fashion/3rdleg.png",
+  "updated": "2026-12-06"
+ },
+ "bagelprint": {
+  "name": "Bagelprint",
+  "image": "fashion/bagelprint.png",
+  "updated": "2026-12-06"
+ },
+ "kirasdaad": {
+  "name": "KirasDaad",
+  "image": "fashion/kirasdaad.png",
+  "updated": "2026-12-06"
+ },
+ "sohnofgod": {
+  "name": "Sohnofgod",
+  "image": "fashion/sohnofgod.png",
+  "updated": "2026-12-06"
  }
 }

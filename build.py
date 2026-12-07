@@ -503,6 +503,7 @@ table.sortable th{cursor:pointer;user-select:none}
 th.asc::after{content:" \25B2"} th.desc::after{content:" \25BC"}
 tr:hover td{background:var(--hover2)}
 .top1 td:first-child{color:var(--gold);font-weight:700} .top2 td:first-child{color:#d8dbe6;font-weight:700} .top3 td:first-child{color:#d38a4f;font-weight:700}
+html[data-guild="purify"] .top2 td:first-child{color:#7f8795} html[data-guild="purify"] .top3 td:first-child{color:#a8571c}
 .cpbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.04));z-index:0}
 td:nth-child(5){white-space:nowrap}
 .panel td:nth-child(9),small{white-space:nowrap}
@@ -610,6 +611,7 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
   .banner{aspect-ratio:var(--arm,2)}
 }
 __THEMES__
+__BRANDCSS__
 __ARCADECSS__</style>
 <aside>
   <div class="brand__BRANDCLS__">__LOGO__<h1__H1ATTR__>__BRAND__</h1><p>__BRANDSUB__</p></div>
@@ -810,6 +812,9 @@ SITE_URL = cfg.get("site_url", "https://snorlaxgta-dot.github.io/omakase-dashboa
 def has(f): return os.path.exists("docs/" + f)
 def ver(f): return f"{f}?v={int(os.path.getmtime('docs/' + f))}"
 logo_html = f'<img class=logo src="{ver(LOGO)}" alt="{{}} logo">' if has(LOGO) else ""
+def guild_logo(g, i):   # docs/<key>-logo.png ; the first guild also falls back to omakase-logo.png
+    f = f"{g['key']}-logo.png"
+    return f if has(f) else (LOGO if i == 0 and has(LOGO) else "")
 head_extra = ""
 if has("favicon.png"): head_extra += f'<link rel=icon type=image/png href="{ver("favicon.png")}">\n'
 if has("apple-touch-icon.png"): head_extra += '<link rel=apple-touch-icon href="apple-touch-icon.png">\n'
@@ -851,7 +856,7 @@ first = parts[0]
 nav = ""
 for g, p in zip(guilds, parts):
     nav += p["nav"]
-nav += ("<div class=grp>Just for fun</div><a href='#games' data-s=games>Sushi Arcade</a><a href='#chef' data-s=chef>Compliment to the Chef</a>"
+nav += ("<div class=grp>Just for fun</div><a href='#games' data-s=games>Sushi Arcade</a><a href='#chef' data-s=chef>Compliments to the Chef</a>"
             "<a href='#wheel' data-s=wheel>Giveaway Wheel</a>"
             "<div class=grp>Site</div><a class=cta href='#apply' data-s=apply>Apply Now</a><a href='#about' data-s=about>About &amp; Credits</a>")
 
@@ -871,7 +876,7 @@ for g_ in guilds:
 def js_json(o):
     return json.dumps(o).replace("</", "<\\/")
 
-ARCADE_CSS = r'''/* ===== Sushi arcade + Compliment to the Chef ===== */
+ARCADE_CSS = r'''/* ===== Sushi arcade + Compliments to the Chef ===== */
 .gm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .gm-tab{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
 .gm-tab:hover{background:var(--hover2)}
@@ -960,7 +965,7 @@ ARCADE_CSS = r'''/* ===== Sushi arcade + Compliment to the Chef ===== */
 @keyframes gm-hit{to{transform:scale(1.5);opacity:0}}
 .gm-hole.bad{border-color:#ff8a7a}
 
-/* Compliment to the Chef */
+/* Compliments to the Chef */
 .rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin:16px 0 26px;align-items:start}
 .rv-card{background:linear-gradient(var(--wood),var(--wood2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:inset 0 1px 0 #ffffff14}
 .rv-card h3{margin:0 0 12px;font:400 20px var(--display);letter-spacing:.06em;color:var(--gold)}
@@ -1900,7 +1905,7 @@ if (room && g0) {
 window.addEventListener('hashchange', () => { if (curG && panels[curG] && panels[curG].stop && location.hash !== '#games') panels[curG].stop(); });
 })();
 
-/* ===== Compliment to the Chef: Google-style star reviews ===== */
+/* ===== Compliments to the Chef: Google-style star reviews ===== */
 (function () {
 'use strict';
 const root = document.getElementById('rv-root');
@@ -2187,22 +2192,33 @@ ARCADE_JS = "window.ROSTERS=" + js_json(ROSTERS) + ";\nwindow.REVIEWS_EP=" + js_
 ARCADE_SECS = (
     "<section class=sec id=games><h2 class=title>Sushi Arcade</h2>"
     "<p class=sub>Just for fun, nothing to do with the guilds. Play the bot, a friend on this screen, or a friend online.</p><div id=gm-root></div></section>\n"
-    "<section class=sec id=chef><h2 class=title>Compliment to the Chef</h2>"
+    "<section class=sec id=chef><h2 class=title>Compliments to the Chef</h2>"
     "<p class=sub>Enjoyed the site? Leave a star rating and a few kind words.</p><div id=rv-root></div></section>\n"
     "<section class=sec id=wheel><h2 class=title>Giveaway Wheel</h2>"
     "<p class=sub>Pick a winner fairly: choose which guilds are on the wheel, add friends and guests, then spin.</p><div id=wh-root></div></section>")
 
+# sidebar logo + subtitle follow the guild being viewed (html[data-guild] is set by the page script); no guild = first
+_k0 = guilds[0]["key"]
+brand_css = f'.brand [data-g]{{display:none}}\n.brand .logo[data-g="{_k0}"]{{display:block}}\n.brand span[data-g="{_k0}"]{{display:inline}}\n'
+for _g in guilds:
+    _k = _g["key"]
+    brand_css += (f'html[data-guild="{_k}"] .brand [data-g]{{display:none}}\n'
+                  f'html[data-guild="{_k}"] .brand .logo[data-g="{_k}"]{{display:block}}\n'
+                  f'html[data-guild="{_k}"] .brand span[data-g="{_k}"]{{display:inline}}\n')
 page = TEMPLATE
 for tok, val in {
     "__TITLE__": E_(" & ".join(g["name"] for g in guilds)),
     "__FONTFACES__": fontfaces,
     "__THEMES__": themes,
     "__BRAND__": E_(guilds[0]["name"]),
-    "__LOGO__": logo_html.replace("{}", E_(guilds[0]["name"])),
+    "__LOGO__": "".join(f'<img class=logo data-g="{E_(g["key"])}" src="{ver(f)}" alt="{E_(g["name"])} logo">'
+                        for i, g in enumerate(guilds) for f in [guild_logo(g, i)] if f),
+    "__BRANDCSS__": brand_css,
     "__BRANDCLS__": " haslogo" if logo_html else "",
     "__H1ATTR__": " class=sr" if logo_html else "",
     "__HEAD_EXTRA__": head_extra.replace("{}", E_(" & ".join(g["name"] for g in guilds))),
-    "__BRANDSUB__": E_(f"{guilds[0]['server_label']} · {first['count']} members"),
+    "__BRANDSUB__": "".join(f'<span data-g="{E_(g["key"])}">{E_(g["server_label"])} · {p["count"]} members</span>'
+                            for g, p in zip(guilds, parts)),
     "__NAV__": nav,
     "__UPDATED__": E_(first["updated"] or "-"),
     "__SECTIONS__": "\n".join(p["sections"] for p in parts) + "\n" + apply_sec + "\n" + ARCADE_SECS,

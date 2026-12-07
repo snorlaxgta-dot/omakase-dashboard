@@ -613,6 +613,12 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
 }
 __THEMES__
 __BRANDCSS__
+#mush{position:fixed;left:0;top:0;z-index:45;width:72px;height:82px;cursor:default;touch-action:manipulation;will-change:transform;user-select:none;-webkit-user-select:none}
+#mush img{display:block;width:100%;height:100%;pointer-events:none}
+#mushsay{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.6);white-space:nowrap;background:#fff;color:#2b1a05;border:2px solid #2b1a05;border-radius:10px;padding:2px 8px;font:700 12px/1.3 system-ui,sans-serif;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
+#mushsay.on{opacity:1;transform:translateX(-50%) scale(1)}
+@media (max-width:700px){#mush{width:56px;height:64px}}
+@media print{#mush{display:none}}
 __ARCADECSS__</style>
 <aside>
   <div class="brand__BRANDCLS__">__LOGO__<h1__H1ATTR__>__BRAND__</h1><p>__BRANDSUB__</p></div>
@@ -633,6 +639,44 @@ __HISTORY__
 </div>
 <footer>Data from <a href="https://mapleidle.gg">MapleIdle.gg</a>. Unofficial fan site.<span id=adm hidden>__ADMLINKS__</span></footer></div>
 <dialog id=pop></dialog>
+<div id=mush aria-hidden="true"><span id=mushsay></span><img src="__MUSHGIF__" alt="" width=72 height=82 draggable=false></div>
+<script>
+(function(){
+  const el=document.getElementById('mush'),say=document.getElementById('mushsay');
+  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches){if(el)el.remove();return}
+  const W=()=>el.offsetWidth||72,H=()=>el.offsetHeight||82;
+  let x=innerWidth-W()-24,y=innerHeight-H()-16,dodges=0,sayT=0,lastDodge=0;
+  const lines=['Nope!','Too slow!','Missed me!','Hehe','Not today','Over here!','Boop? No.','Catch me!'];
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  function put(nx,ny,ms,flip){
+    x=clamp(nx,6,innerWidth-W()-6);y=clamp(ny,6,innerHeight-H()-6);
+    el.style.transition='transform '+ms+'ms cubic-bezier(.3,1.6,.5,1)';
+    el.style.transform='translate('+x+'px,'+y+'px)';
+    if(flip!==undefined)el.firstElementChild.style.transform=flip?'scaleX(-1)':'';
+  }
+  function talk(t){say.textContent=t;say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),900)}
+  function dodge(cx,cy){
+    const now=Date.now();if(now-lastDodge<120)return;lastDodge=now;dodges++;
+    let nx,ny,tries=0;
+    do{nx=Math.random()*(innerWidth-W()-12)+6;ny=Math.random()*(innerHeight-H()-12)+6;tries++}
+    while(tries<12&&Math.hypot(nx+W()/2-cx,ny+H()/2-cy)<Math.min(320,innerWidth/2));
+    // every few dodges it sneaks right back next to the cursor, just to be irritating
+    if(dodges%6===0){nx=cx+(Math.random()<.5?-1:1)*(90+Math.random()*40);ny=cy-30}
+    put(nx,ny,dodges%3===0?140:220,nx<x);
+    if(dodges%2===1||dodges%6===0)talk(lines[Math.floor(Math.random()*lines.length)]);
+  }
+  addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect();
+    if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<Math.max(90,r.width*1.2))dodge(e.clientX,e.clientY);
+  },{passive:true});
+  el.addEventListener('pointerdown',e=>{e.preventDefault();dodge(e.clientX,e.clientY)});
+  // when left alone it wanders around with small hops
+  setInterval(()=>{if(document.hidden||Date.now()-lastDodge<2500)return;
+    put(x+(Math.random()-.5)*340,y+(Math.random()-.5)*220,700,Math.random()<.5)},4500);
+  addEventListener('resize',()=>put(x,y,0));
+  put(x,y,0);
+})();
+</script>
 <script>
 const FASHION = __FASHION__;
 const SCORES = __SCORES__;
@@ -2215,6 +2259,7 @@ for tok, val in {
     "__LOGO__": "".join(f'<img class=logo data-g="{E_(g["key"])}" src="{ver(f)}" alt="{E_(g["name"])} logo">'
                         for i, g in enumerate(guilds) for f in [guild_logo(g, i)] if f),
     "__BRANDCSS__": brand_css,
+    "__MUSHGIF__": ver("mushroom.gif") if has("mushroom.gif") else "",
     "__BRANDCLS__": " haslogo" if logo_html else "",
     "__H1ATTR__": " class=sr" if logo_html else "",
     "__HEAD_EXTRA__": head_extra.replace("{}", E_(" & ".join(g["name"] for g in guilds))),

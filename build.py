@@ -573,6 +573,7 @@ h3.sh{font:400 18px var(--display);letter-spacing:.08em;color:var(--gold2);margi
 .tools button{font:inherit;color:var(--ink);background:var(--wood2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
 .tools button:hover{border-color:var(--gold);color:var(--gold)}
 .pos{color:#7fd99a} .neg{color:#ff8a7a}
+html[data-guild="purify"] .pos{color:#16703a;font-weight:600} html[data-guild="purify"] .neg{color:#b3261e;font-weight:600}
 footer{max-width:1020px;margin:0 auto;padding:6px 28px 40px;color:#8f7d68;font-size:13px}
 dialog{background:linear-gradient(var(--wood),var(--wood2));color:var(--ink);border:2px solid var(--gold2);border-radius:16px;padding:26px 36px;min-width:260px;text-align:center;box-shadow:0 20px 60px #000a}
 dialog::backdrop{background:#0a0806d9}

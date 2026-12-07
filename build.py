@@ -613,6 +613,40 @@ dialog h3{margin:0 0 4px;color:var(--gold);font:400 32px var(--display)} dialog 
 }
 __THEMES__
 __BRANDCSS__
+#intro{position:fixed;inset:0;z-index:100;background:#0b0e2b;overflow:hidden;cursor:pointer;animation:in-out .9s ease 5.6s forwards}
+#intro svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes in-out{to{opacity:0;visibility:hidden}}
+@keyframes in-fade{to{opacity:1}}
+.in-cam{transform-box:view-box;transform-origin:800px 610px;animation:in-zoom 2.5s cubic-bezier(.55,0,.9,.4) 3.1s forwards}
+@keyframes in-zoom{to{transform:scale(7.5)}}
+.in-pl>g{animation:in-pl 1.5s cubic-bezier(.6,0,.3,1) 1.9s forwards}
+.in-pr>g{animation:in-pr 1.5s cubic-bezier(.6,0,.3,1) 1.9s forwards}
+@keyframes in-pl{to{transform:translateX(-165px)}}
+@keyframes in-pr{to{transform:translateX(165px)}}
+.in-nl,.in-nr{transform-box:fill-box;transform-origin:50% 0}
+.in-nl{animation:in-nl 1.1s cubic-bezier(.5,0,.3,1) 1.5s forwards}
+.in-nr{animation:in-nr 1.1s cubic-bezier(.5,0,.3,1) 1.5s forwards}
+@keyframes in-nl{to{transform:translateX(-96px) rotate(-16deg)}}
+@keyframes in-nr{to{transform:translateX(96px) rotate(16deg)}}
+.in-sw{transform-box:fill-box;transform-origin:50% 0;animation:in-sway 2.8s ease-in-out infinite alternate}
+@keyframes in-sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+.in-spill,.in-bloom{opacity:0}
+.in-spill{animation:in-fade 1.2s ease 2.1s forwards}
+.in-bloom{animation:in-fade 1.6s ease 2.3s forwards}
+.in-glow{animation:in-pulse 2.4s ease-in-out infinite alternate}
+@keyframes in-pulse{from{opacity:.6}to{opacity:1}}
+.in-tw{animation:in-pulse 2.2s ease-in-out infinite alternate}
+.in-sp{opacity:0;animation:in-rise 6s linear infinite}
+@keyframes in-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-240px);opacity:0}}
+.in-bob{animation:in-bob 1s ease-in-out infinite alternate}
+@keyframes in-bob{to{transform:translateY(-6px)}}
+.in-steam{animation:in-steam 3s ease-in-out infinite}
+@keyframes in-steam{0%,100%{opacity:.2;transform:translateY(6px)}50%{opacity:.7;transform:translateY(-4px)}}
+.in-wash{opacity:0;fill:var(--bg,#1b0f08);animation:in-fade 1s ease 4.5s forwards}
+.in-cap{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:400 clamp(30px,6vw,66px)/1.1 "Honey Mushroom",system-ui,sans-serif;color:#ffe9b0;text-shadow:0 2px 0 #5a2c0a,0 0 26px #ff9d3d;opacity:0;pointer-events:none;animation:in-cap 2.6s ease 2.2s forwards}
+@keyframes in-cap{0%{opacity:0;transform:translateY(12px)}22%,72%{opacity:1;transform:none}100%{opacity:0}}
+.in-skip{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:2;background:#0008;color:#fff;border:1px solid #fff6;border-radius:999px;padding:6px 16px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.in-skip:hover{background:#000b}
 #mush{position:fixed;left:0;top:0;z-index:45;width:72px;height:82px;cursor:default;touch-action:manipulation;will-change:transform;user-select:none;-webkit-user-select:none}
 #mush img{display:block;width:100%;height:100%;pointer-events:none}
 #mushsay{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) scale(.6);white-space:nowrap;background:#fff;color:#2b1a05;border:2px solid #2b1a05;border-radius:10px;padding:2px 8px;font:700 12px/1.3 system-ui,sans-serif;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
@@ -620,6 +654,94 @@ __BRANDCSS__
 @media (max-width:700px){#mush{width:56px;height:64px}}
 @media print{#mush{display:none}}
 __ARCADECSS__</style>
+<div id=intro aria-hidden="true">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="in-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e2b"/><stop offset=".5" stop-color="#2b2159"/><stop offset=".82" stop-color="#8a4a62"/><stop offset="1" stop-color="#e08a5a"/></linearGradient>
+<linearGradient id="in-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffc063"/><stop offset="1" stop-color="#e8873a"/></linearGradient>
+<linearGradient id="in-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43271a"/><stop offset="1" stop-color="#25150c"/></linearGradient>
+<linearGradient id="in-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b57"/><stop offset="1" stop-color="#18233a"/></linearGradient>
+<linearGradient id="in-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="1" stop-color="#ff9d3d" stop-opacity="0"/></linearGradient>
+<radialGradient id="in-glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9d3d" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d3d" stop-opacity="0"/></radialGradient>
+<radialGradient id="in-moon"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset=".3" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<clipPath id="in-door"><rect x="640" y="440" width="320" height="350"/></clipPath>
+</defs>
+<g class="in-cam">
+<rect width="1600" height="900" fill="url(#in-sky)"/>
+<circle cx="1260" cy="150" r="170" fill="url(#in-moon)"/><circle cx="1260" cy="150" r="42" fill="#fff3d0"/>
+<g fill="#fff">
+<circle class="in-tw" cx="140" cy="90" r="2.4"/><circle class="in-tw" style="animation-delay:.6s" cx="330" cy="170" r="1.8"/><circle class="in-tw" style="animation-delay:1.1s" cx="520" cy="70" r="2.2"/><circle class="in-tw" style="animation-delay:.3s" cx="760" cy="130" r="1.8"/><circle class="in-tw" style="animation-delay:1.7s" cx="980" cy="60" r="2.4"/><circle class="in-tw" style="animation-delay:.9s" cx="1120" cy="190" r="1.8"/><circle class="in-tw" style="animation-delay:1.4s" cx="1450" cy="80" r="2.2"/><circle class="in-tw" style="animation-delay:.2s" cx="60" cy="230" r="1.8"/><circle class="in-tw" style="animation-delay:1.9s" cx="1540" cy="240" r="2"/>
+</g>
+<path d="M0 780 V560 H90 V500 H200 V590 H300 V520 H340 V780Z" fill="#141436"/>
+<path d="M1260 780 V540 H1340 V470 H1450 V560 H1520 V510 H1600 V780Z" fill="#141436"/>
+<g fill="#ffcf7a" opacity=".85"><rect x="110" y="520" width="14" height="18"/><rect x="150" y="520" width="14" height="18"/><rect x="220" y="610" width="14" height="18"/><rect x="1360" y="490" width="14" height="18"/><rect x="1400" y="490" width="14" height="18"/><rect x="1540" y="530" width="14" height="18"/></g>
+<rect y="770" width="1600" height="130" fill="#171329"/>
+<ellipse cx="800" cy="830" rx="520" ry="46" fill="url(#in-glow)" opacity=".55"/>
+<!-- shop front -->
+<rect x="330" y="250" width="940" height="530" fill="url(#in-wood)"/>
+<g stroke="#1b0f09" stroke-width="3" opacity=".55"><path d="M410 330V780M490 330V780M570 330V780M1030 330V780M1110 330V780M1190 330V780"/></g>
+<path d="M250 280 Q800 140 1350 280 L1310 342 L290 342Z" fill="url(#in-roof)"/>
+<g stroke="#0f1829" stroke-width="3" opacity=".7" fill="none"><path d="M300 300 Q800 175 1300 300M330 322 Q800 205 1270 322"/><path d="M520 258V340M680 232V340M800 224V340M920 232V340M1080 258V340"/></g>
+<rect x="610" y="352" width="380" height="64" rx="8" fill="#2a170d" stroke="#d9a441" stroke-width="3"/>
+<text x="800" y="397" text-anchor="middle" font-family="'Honey Mushroom',Georgia,serif" font-size="40" letter-spacing="8" fill="#f5c96a">OMAKASE</text>
+<!-- street lanterns -->
+<g>
+<line x1="500" y1="342" x2="500" y2="448" stroke="#2a170d" stroke-width="4"/><circle class="in-glow" cx="500" cy="490" r="130" fill="url(#in-glow)"/>
+<ellipse cx="500" cy="490" rx="36" ry="46" fill="#d6372b"/><rect x="480" y="440" width="40" height="8" fill="#2a170d"/><rect x="480" y="532" width="40" height="8" fill="#2a170d"/><path d="M470 490H530M476 468H524M476 512H524" stroke="#8f1d17" stroke-width="2"/>
+<line x1="1100" y1="342" x2="1100" y2="448" stroke="#2a170d" stroke-width="4"/><circle class="in-glow" style="animation-delay:.8s" cx="1100" cy="490" r="130" fill="url(#in-glow)"/>
+<ellipse cx="1100" cy="490" rx="36" ry="46" fill="#d6372b"/><rect x="1080" y="440" width="40" height="8" fill="#2a170d"/><rect x="1080" y="532" width="40" height="8" fill="#2a170d"/><path d="M1070 490H1130M1076 468H1124M1076 512H1124" stroke="#8f1d17" stroke-width="2"/>
+</g>
+<!-- doorway -->
+<rect x="626" y="428" width="348" height="366" fill="#1a0f08" stroke="#c18a3a" stroke-width="4"/>
+<rect x="640" y="440" width="320" height="350" fill="url(#in-warm)"/>
+<g clip-path="url(#in-door)">
+<g stroke="#a8652a" stroke-width="5" opacity=".7"><path d="M640 520H960M640 585H960"/></g>
+<g fill="#7a3f1d" opacity=".8"><rect x="660" y="490" width="14" height="30" rx="4"/><rect x="684" y="496" width="12" height="24" rx="4"/><rect x="706" y="486" width="14" height="34" rx="4"/><rect x="880" y="494" width="14" height="26" rx="4"/><rect x="904" y="486" width="14" height="34" rx="4"/><rect x="928" y="496" width="12" height="24" rx="4"/></g>
+<circle cx="700" cy="470" r="18" fill="#e5412f"/><circle cx="900" cy="470" r="18" fill="#e5412f"/>
+<rect x="640" y="700" width="320" height="90" fill="#7a4a26"/><rect x="640" y="694" width="320" height="14" fill="#d39a55"/>
+<g class="in-steam" fill="none" stroke="#fff6dc" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M740 668q-10-18 0-34t0-30"/><path d="M860 668q10-18 0-34t0-30"/></g>
+<g transform="translate(800 672)"><g class="in-bob">
+<ellipse cx="0" cy="6" rx="30" ry="25" fill="#fff4d6"/>
+<path d="M-44 -4Q-44 -46 0 -50Q44 -46 44 -4Z" fill="#f08a2e"/>
+<circle cx="-20" cy="-28" r="7" fill="#ffd24a"/><circle cx="10" cy="-35" r="8" fill="#ffd24a"/><circle cx="29" cy="-18" r="5" fill="#ffd24a"/>
+<circle cx="-10" cy="8" r="3.4" fill="#3a1408"/><circle cx="10" cy="8" r="3.4" fill="#3a1408"/><path d="M-6 16q6 8 12 0z" fill="#c9372b"/>
+<rect x="-17" y="-70" width="34" height="22" rx="6" fill="#fff"/><ellipse cx="0" cy="-70" rx="22" ry="11" fill="#fff"/>
+</g></g>
+<ellipse cx="716" cy="700" rx="26" ry="7" fill="#fff6dc"/><ellipse cx="884" cy="700" rx="26" ry="7" fill="#fff6dc"/>
+<g class="in-pl"><g>
+<rect x="640" y="440" width="161" height="350" fill="#f6e8c3"/>
+<path d="M640 440H801V790H640ZM720 440V790M640 557H801M640 673H801" fill="none" stroke="#5a351c" stroke-width="6"/>
+</g></g>
+<g class="in-pr"><g>
+<rect x="799" y="440" width="161" height="350" fill="#f6e8c3"/>
+<path d="M799 440H960V790H799ZM880 440V790M799 557H960M799 673H960" fill="none" stroke="#5a351c" stroke-width="6"/>
+</g></g>
+</g>
+<rect x="628" y="430" width="344" height="12" fill="#4b2c16"/>
+<!-- noren curtain -->
+<g class="in-nl"><g class="in-sw"><rect x="644" y="440" width="74" height="168" rx="4" fill="#1d3a63"/><circle cx="681" cy="520" r="17" fill="none" stroke="#f2e6c4" stroke-width="4"/></g><g class="in-sw" style="animation-delay:.4s"><rect x="722" y="440" width="74" height="168" rx="4" fill="#244a7c"/><path d="M742 500l17 36 17-36" fill="none" stroke="#f2e6c4" stroke-width="4"/></g></g>
+<g class="in-nr"><g class="in-sw" style="animation-delay:.2s"><rect x="804" y="440" width="74" height="168" rx="4" fill="#244a7c"/><path d="M824 500l17 36 17-36" fill="none" stroke="#f2e6c4" stroke-width="4"/></g><g class="in-sw" style="animation-delay:.7s"><rect x="882" y="440" width="74" height="168" rx="4" fill="#1d3a63"/><circle cx="919" cy="520" r="17" fill="none" stroke="#f2e6c4" stroke-width="4"/></g></g>
+<polygon class="in-spill" points="640,790 960,790 1230,900 370,900" fill="url(#in-spill)"/>
+<circle class="in-bloom" cx="800" cy="610" r="300" fill="url(#in-glow)"/>
+<g fill="#ffd98a"><circle class="in-sp" cx="380" cy="820" r="3"/><circle class="in-sp" style="animation-delay:1.6s" cx="560" cy="850" r="2.4"/><circle class="in-sp" style="animation-delay:3.1s" cx="1010" cy="840" r="3"/><circle class="in-sp" style="animation-delay:.9s" cx="1190" cy="830" r="2.4"/><circle class="in-sp" style="animation-delay:2.3s" cx="800" cy="860" r="2.6"/></g>
+</g>
+<rect class="in-wash" width="1600" height="900"/>
+</svg>
+<div class="in-cap">Irasshaimase!</div>
+<button type="button" class="in-skip">Skip</button>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('intro');if(!el)return;
+  var seen='';try{seen=sessionStorage.getItem('introSeen')}catch(e){}
+  var h=location.hash;
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(h&&!/^#(home)?$/.test(h))){el.remove();return}
+  var done=function(){try{sessionStorage.setItem('introSeen','1')}catch(e){}if(el.parentNode)el.remove()};
+  el.addEventListener('animationend',function(e){if(e.target===el&&e.animationName==='in-out')done()});
+  el.addEventListener('click',done);
+  setTimeout(done,8000);
+})();
+</script>
 <aside>
   <div class="brand__BRANDCLS__">__LOGO__<h1__H1ATTR__>__BRAND__</h1><p>__BRANDSUB__</p></div>
   <nav aria-label="Pages">

@@ -2,7 +2,7 @@
  "guild": "Purify",
  "server": "bera",
  "source": "https://mapleidle.gg/guild/bera/Purify",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "members": [
   {
    "rank": 1,
@@ -193,9 +193,9 @@
    "name": "KremePiePro",
    "class": "Dark Knight",
    "role": "",
-   "level": 112,
-   "cp_text": "6AA 286T",
-   "cp": 6286,
+   "level": 113,
+   "cp_text": "6AA 338T",
+   "cp": 6338,
    "scores": {
     "boss-battle": {
      "score": 59000000000,
@@ -240,8 +240,8 @@
    "class": "Bowmaster",
    "role": "",
    "level": 114,
-   "cp_text": "5AA 840T",
-   "cp": 5840,
+   "cp_text": "5AA 872T",
+   "cp": 5872,
    "scores": {
     "boss-battle": {
      "score": 96000000000,
@@ -286,8 +286,8 @@
    "class": "Paladin",
    "role": "",
    "level": 114,
-   "cp_text": "4AA 883T",
-   "cp": 4883,
+   "cp_text": "4AA 897T",
+   "cp": 4897,
    "scores": {
     "boss-battle": {
      "score": 117000000000,
@@ -328,104 +328,12 @@
   },
   {
    "rank": 8,
-   "name": "Iquy",
-   "class": "Night Lord",
-   "role": "",
-   "level": 112,
-   "cp_text": "4AA 379T",
-   "cp": 4379,
-   "scores": {
-    "boss-battle": {
-     "score": 54000000000,
-     "cp": "2.5AA",
-     "vs_all": "-7.9%",
-     "vs_class": "-5.8%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 199000000000,
-     "cp": "4.4AA",
-     "vs_all": "-18.0%",
-     "vs_class": "-15.0%",
-     "date": "Dec 6, 2026"
-    },
-    "guild-war": {
-     "score": 113000000000,
-     "cp": "4.4AA",
-     "vs_all": "-12.1%",
-     "vs_class": "-11.5%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 5400000,
-     "cp": "4.2AA",
-     "vs_all": "-28.9%",
-     "vs_class": "-25.8%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 20000000000000000,
-     "cp": "4AA",
-     "vs_all": "-15.8%",
-     "vs_class": "-6.7%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 9,
-   "name": "Baucer",
-   "class": "Night Lord",
-   "role": "",
-   "level": 113,
-   "cp_text": "4AA 97T",
-   "cp": 4097,
-   "scores": {
-    "boss-battle": {
-     "score": 57000000000,
-     "cp": "2.4AA",
-     "vs_all": "+1.0%",
-     "vs_class": "+3.2%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 179000000000,
-     "cp": "3.6AA",
-     "vs_all": "-18.4%",
-     "vs_class": "-15.3%",
-     "date": "Dec 6, 2026"
-    },
-    "guild-war": {
-     "score": 122000000000,
-     "cp": "4.1AA",
-     "vs_all": "-1.6%",
-     "vs_class": "-1.0%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 7300000,
-     "cp": "3.3AA",
-     "vs_all": "-0.0%",
-     "vs_class": "+4.5%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 11000000000000000,
-     "cp": "3.1AA",
-     "vs_all": "-42.7%",
-     "vs_class": "-36.5%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 10,
    "name": "JustHarry",
    "class": "Dark Knight",
    "role": "",
    "level": 114,
-   "cp_text": "3AA 911T",
-   "cp": 3911,
+   "cp_text": "4AA 760T",
+   "cp": 4760,
    "scores": {
     "boss-battle": {
      "score": 104000000000,
@@ -465,13 +373,105 @@
    }
   },
   {
+   "rank": 9,
+   "name": "Iquy",
+   "class": "Night Lord",
+   "role": "",
+   "level": 112,
+   "cp_text": "4AA 410T",
+   "cp": 4410,
+   "scores": {
+    "boss-battle": {
+     "score": 54000000000,
+     "cp": "2.5AA",
+     "vs_all": "-7.9%",
+     "vs_class": "-5.8%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 199000000000,
+     "cp": "4.4AA",
+     "vs_all": "-18.0%",
+     "vs_class": "-15.0%",
+     "date": "Dec 6, 2026"
+    },
+    "guild-war": {
+     "score": 113000000000,
+     "cp": "4.4AA",
+     "vs_all": "-12.1%",
+     "vs_class": "-11.5%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 5400000,
+     "cp": "4.2AA",
+     "vs_all": "-28.9%",
+     "vs_class": "-25.8%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 20000000000000000,
+     "cp": "4AA",
+     "vs_all": "-15.8%",
+     "vs_class": "-6.7%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 10,
+   "name": "Baucer",
+   "class": "Night Lord",
+   "role": "",
+   "level": 113,
+   "cp_text": "4AA 118T",
+   "cp": 4118,
+   "scores": {
+    "boss-battle": {
+     "score": 57000000000,
+     "cp": "2.4AA",
+     "vs_all": "+1.0%",
+     "vs_class": "+3.2%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 179000000000,
+     "cp": "3.6AA",
+     "vs_all": "-18.4%",
+     "vs_class": "-15.3%",
+     "date": "Dec 6, 2026"
+    },
+    "guild-war": {
+     "score": 122000000000,
+     "cp": "4.1AA",
+     "vs_all": "-1.6%",
+     "vs_class": "-1.0%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 7300000,
+     "cp": "3.3AA",
+     "vs_all": "-0.0%",
+     "vs_class": "+4.5%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 11000000000000000,
+     "cp": "3.1AA",
+     "vs_all": "-42.7%",
+     "vs_class": "-36.5%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
    "rank": 11,
    "name": "aokun",
    "class": "Bishop",
    "role": "",
-   "level": 111,
-   "cp_text": "3AA 781T",
-   "cp": 3781,
+   "level": 112,
+   "cp_text": "3AA 894T",
+   "cp": 3894,
    "scores": {
     "boss-battle": {
      "score": 49000000000,
@@ -562,8 +562,8 @@
    "class": "Ice/Lightning Mage",
    "role": "",
    "level": 113,
-   "cp_text": "2AA 919T",
-   "cp": 2919,
+   "cp_text": "3AA 60T",
+   "cp": 3060,
    "scores": {
     "boss-battle": {
      "score": 49000000000,
@@ -604,58 +604,12 @@
   },
   {
    "rank": 14,
-   "name": "XSIV",
-   "class": "Shadower",
-   "role": "",
-   "level": 113,
-   "cp_text": "2AA 169T",
-   "cp": 2169,
-   "scores": {
-    "boss-battle": {
-     "score": 55000000000,
-     "cp": "1.4AA",
-     "vs_all": "+28.6%",
-     "vs_class": "+31.0%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 242000000000,
-     "cp": "2AA",
-     "vs_all": "+57.2%",
-     "vs_class": "+62.8%",
-     "date": "Dec 6, 2026"
-    },
-    "guild-war": {
-     "score": 136000000000,
-     "cp": "2.1AA",
-     "vs_all": "+57.0%",
-     "vs_class": "+57.3%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 8400000,
-     "cp": "1.9AA",
-     "vs_all": "+30.7%",
-     "vs_class": "+56.7%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 13000000000000000,
-     "cp": "1.9AA",
-     "vs_all": "+24.0%",
-     "vs_class": "+37.8%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 15,
    "name": "delsonpls",
    "class": "Bishop",
    "role": "",
    "level": 114,
-   "cp_text": "2AA 132T",
-   "cp": 2132,
+   "cp_text": "2AA 393T",
+   "cp": 2393,
    "scores": {
     "boss-battle": {
      "score": 38000000000,
@@ -695,13 +649,59 @@
    }
   },
   {
+   "rank": 15,
+   "name": "XSIV",
+   "class": "Shadower",
+   "role": "",
+   "level": 113,
+   "cp_text": "2AA 276T",
+   "cp": 2276,
+   "scores": {
+    "boss-battle": {
+     "score": 55000000000,
+     "cp": "1.4AA",
+     "vs_all": "+28.6%",
+     "vs_class": "+31.0%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 242000000000,
+     "cp": "2AA",
+     "vs_all": "+57.2%",
+     "vs_class": "+62.8%",
+     "date": "Dec 6, 2026"
+    },
+    "guild-war": {
+     "score": 136000000000,
+     "cp": "2.1AA",
+     "vs_all": "+57.0%",
+     "vs_class": "+57.3%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 8400000,
+     "cp": "1.9AA",
+     "vs_all": "+30.7%",
+     "vs_class": "+56.7%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 13000000000000000,
+     "cp": "1.9AA",
+     "vs_all": "+24.0%",
+     "vs_class": "+37.8%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
    "rank": 16,
    "name": "Fgts",
    "class": "Marksman",
    "role": "",
-   "level": 112,
-   "cp_text": "2AA 92T",
-   "cp": 2092,
+   "level": 113,
+   "cp_text": "2AA 122T",
+   "cp": 2122,
    "scores": {
     "boss-battle": {
      "score": 52000000000,
@@ -746,8 +746,8 @@
    "class": "Ice/Lightning Mage",
    "role": "",
    "level": 112,
-   "cp_text": "1AA 587T",
-   "cp": 1587,
+   "cp_text": "1AA 603T",
+   "cp": 1603,
    "scores": {
     "conquest": {
      "score": 110000000000,
@@ -830,7 +830,7 @@
    "name": "DBreak",
    "class": "Dark Knight",
    "role": "",
-   "level": 112,
+   "level": 113,
    "cp_text": "1AA 211T",
    "cp": 1211,
    "scores": {
@@ -877,8 +877,8 @@
    "class": "Shadower",
    "role": "",
    "level": 112,
-   "cp_text": "1AA 131T",
-   "cp": 1131,
+   "cp_text": "1AA 165T",
+   "cp": 1165,
    "scores": {
     "boss-battle": {
      "score": 50000000000,
@@ -923,8 +923,8 @@
    "class": "Shadower",
    "role": "",
    "level": 113,
-   "cp_text": "1AA 33T",
-   "cp": 1033,
+   "cp_text": "1AA 64T",
+   "cp": 1064,
    "scores": {
     "boss-battle": {
      "score": 29000000000,
@@ -969,8 +969,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 111,
-   "cp_text": "802T 152B",
-   "cp": 802,
+   "cp_text": "813T 27B",
+   "cp": 813,
    "scores": {
     "boss-battle": {
      "score": 18000000000,
@@ -1061,8 +1061,8 @@
    "class": "Hero",
    "role": "",
    "level": 110,
-   "cp_text": "697T 284B",
-   "cp": 697,
+   "cp_text": "701T 290B",
+   "cp": 701,
    "scores": {
     "boss-battle": {
      "score": 27000000000,
@@ -1245,8 +1245,8 @@
    "class": "Dark Knight",
    "role": "",
    "level": 110,
-   "cp_text": "375T 352B",
-   "cp": 375,
+   "cp_text": "426T 759B",
+   "cp": 426,
    "scores": {
     "boss-battle": {
      "score": 19000000000,
@@ -1291,8 +1291,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 107,
-   "cp_text": "242T 23B",
-   "cp": 242,
+   "cp_text": "259T 864B",
+   "cp": 259,
    "scores": {
     "boss-battle": {
      "score": 22000000000,
@@ -1337,8 +1337,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 110,
-   "cp_text": "234T 952B",
-   "cp": 234,
+   "cp_text": "251T 254B",
+   "cp": 251,
    "scores": {
     "boss-battle": {
      "score": 22000000000,
@@ -1378,5 +1378,5 @@
    }
   }
  ],
- "page_hash": "0e0c43c2f8afcc2e5b693865148a45184f017a74da71d4bd05875bdc5374d310"
+ "page_hash": "d4208b9e283895af160d9f6b5bfbe75c5528897cc0fee1ae60a45108948d23cc"
 }

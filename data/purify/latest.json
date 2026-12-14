@@ -21,11 +21,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 355000000000,
-     "cp": "21AA",
-     "vs_all": "-39.9%",
-     "vs_class": "-37.7%",
-     "date": "Nov 29, 2026"
+     "score": 475000000000,
+     "cp": "24AA",
+     "vs_all": "-26.7%",
+     "vs_class": "-24.3%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 261000000000,
@@ -67,11 +67,11 @@
      "date": "Sep 3, 2026"
     },
     "conquest": {
-     "score": 391000000000,
+     "score": 488000000000,
      "cp": "11AA",
-     "vs_all": "-7.2%",
-     "vs_class": "+3.8%",
-     "date": "Dec 6, 2026"
+     "vs_all": "+15.2%",
+     "vs_class": "+31.2%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 147000000000,
@@ -113,11 +113,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 187000000000,
-     "cp": "7.5AA",
-     "vs_all": "-43.5%",
-     "vs_class": "-41.4%",
-     "date": "Dec 6, 2026"
+     "score": 199000000000,
+     "cp": "11AA",
+     "vs_all": "-52.3%",
+     "vs_class": "-50.7%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 167000000000,
@@ -159,11 +159,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 224000000000,
-     "cp": "6.4AA",
-     "vs_all": "-25.8%",
-     "vs_class": "-30.8%",
-     "date": "Dec 6, 2026"
+     "score": 238000000000,
+     "cp": "7.6AA",
+     "vs_all": "-28.7%",
+     "vs_class": "-32.8%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 161000000000,
@@ -205,11 +205,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 400000000000,
-     "cp": "5.5AA",
-     "vs_all": "+44.4%",
-     "vs_class": "+45.4%",
-     "date": "Dec 6, 2026"
+     "score": 514000000000,
+     "cp": "7.4AA",
+     "vs_all": "+56.2%",
+     "vs_class": "+58.2%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 236000000000,
@@ -251,11 +251,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 254000000000,
-     "cp": "5.4AA",
-     "vs_all": "-7.7%",
-     "vs_class": "-1.7%",
-     "date": "Dec 6, 2026"
+     "score": 269000000000,
+     "cp": "6.3AA",
+     "vs_all": "-11.0%",
+     "vs_class": "-4.7%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 147000000000,
@@ -297,11 +297,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 271000000000,
-     "cp": "3.2AA",
-     "vs_all": "+33.9%",
-     "vs_class": "+42.6%",
-     "date": "Nov 29, 2026"
+     "score": 353000000000,
+     "cp": "5AA",
+     "vs_all": "+34.3%",
+     "vs_class": "+43.8%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 165000000000,
@@ -345,8 +345,8 @@
     "conquest": {
      "score": 199000000000,
      "cp": "4.4AA",
-     "vs_all": "-18.0%",
-     "vs_class": "-15.0%",
+     "vs_all": "-18.4%",
+     "vs_class": "-15.7%",
      "date": "Dec 6, 2026"
     },
     "guild-war": {
@@ -389,11 +389,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 373000000000,
+     "score": 391000000000,
      "cp": "4.9AA",
-     "vs_all": "+44.3%",
-     "vs_class": "+31.3%",
-     "date": "Dec 6, 2026"
+     "vs_all": "+49.9%",
+     "vs_class": "+36.3%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 216000000000,
@@ -435,11 +435,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 179000000000,
-     "cp": "3.6AA",
-     "vs_all": "-18.4%",
-     "vs_class": "-15.3%",
-     "date": "Dec 6, 2026"
+     "score": 211000000000,
+     "cp": "4.2AA",
+     "vs_all": "-11.3%",
+     "vs_class": "-8.4%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 122000000000,
@@ -483,8 +483,8 @@
     "conquest": {
      "score": 149000000000,
      "cp": "3.1AA",
-     "vs_all": "-24.4%",
-     "vs_class": "-25.1%",
+     "vs_all": "-24.7%",
+     "vs_class": "-25.2%",
      "date": "Dec 6, 2026"
     },
     "guild-war": {
@@ -527,11 +527,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 171000000000,
-     "cp": "3.2AA",
-     "vs_all": "-15.3%",
-     "vs_class": "-12.2%",
-     "date": "Dec 6, 2026"
+     "score": 181000000000,
+     "cp": "3.6AA",
+     "vs_all": "-17.0%",
+     "vs_class": "-14.2%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 119000000000,
@@ -573,11 +573,11 @@
      "date": "Nov 19, 2026"
     },
     "conquest": {
-     "score": 211000000000,
-     "cp": "2.7AA",
-     "vs_all": "+14.1%",
-     "vs_class": "+28.6%",
-     "date": "Dec 6, 2026"
+     "score": 216000000000,
+     "cp": "3.1AA",
+     "vs_all": "+7.4%",
+     "vs_class": "+21.4%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 137000000000,
@@ -619,11 +619,11 @@
      "date": "Nov 19, 2026"
     },
     "conquest": {
-     "score": 149000000000,
-     "cp": "2AA",
-     "vs_all": "-2.6%",
-     "vs_class": "-3.5%",
-     "date": "Dec 6, 2026"
+     "score": 161000000000,
+     "cp": "2.5AA",
+     "vs_all": "-9.9%",
+     "vs_class": "-10.5%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 127000000000,
@@ -665,11 +665,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 242000000000,
-     "cp": "2AA",
-     "vs_all": "+57.2%",
-     "vs_class": "+62.8%",
-     "date": "Dec 6, 2026"
+     "score": 268000000000,
+     "cp": "2.3AA",
+     "vs_all": "+58.9%",
+     "vs_class": "+65.4%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 136000000000,
@@ -711,11 +711,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 150000000000,
-     "cp": "2.1AA",
-     "vs_all": "-5.9%",
-     "vs_class": "-12.3%",
-     "date": "Dec 6, 2026"
+     "score": 153000000000,
+     "cp": "2.2AA",
+     "vs_all": "-8.2%",
+     "vs_class": "-13.5%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 90000000000,
@@ -757,11 +757,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 110000000000,
-     "cp": "1.6AA",
-     "vs_all": "-18.4%",
-     "vs_class": "-15.4%",
-     "date": "Dec 6, 2026"
+     "score": 129000000000,
+     "cp": "1.7AA",
+     "vs_all": "-9.5%",
+     "vs_class": "-5.8%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 56000000000,
@@ -796,11 +796,11 @@
    "cp": 1697,
    "scores": {
     "conquest": {
-     "score": 110000000000,
-     "cp": "1.3AA",
-     "vs_all": "-10.2%",
-     "vs_class": "+1.2%",
-     "date": "Nov 29, 2026"
+     "score": 111000000000,
+     "cp": "1.7AA",
+     "vs_all": "-20.9%",
+     "vs_class": "-10.5%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 61000000000,
@@ -844,8 +844,8 @@
     "conquest": {
      "score": 114000000000,
      "cp": "1.1AA",
-     "vs_all": "+4.6%",
-     "vs_class": "+11.4%",
+     "vs_all": "+4.1%",
+     "vs_class": "+11.5%",
      "date": "Nov 29, 2026"
     },
     "guild-war": {
@@ -888,11 +888,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 127000000000,
-     "cp": "1.1AA",
-     "vs_all": "+14.8%",
-     "vs_class": "+18.9%",
-     "date": "Dec 6, 2026"
+     "score": 133000000000,
+     "cp": "1.2AA",
+     "vs_all": "+16.3%",
+     "vs_class": "+21.0%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 86000000000,
@@ -936,8 +936,8 @@
     "conquest": {
      "score": 61000000000,
      "cp": "765T",
-     "vs_all": "-32.4%",
-     "vs_class": "-34.5%",
+     "vs_all": "-32.7%",
+     "vs_class": "-35.1%",
      "date": "Dec 6, 2026"
     },
     "guild-war": {
@@ -980,11 +980,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 78000000000,
-     "cp": "992T",
-     "vs_all": "-25.3%",
-     "vs_class": "-22.6%",
-     "date": "Dec 6, 2026"
+     "score": 87000000000,
+     "cp": "1.1AA",
+     "vs_all": "-20.0%",
+     "vs_class": "-16.7%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 40000000000,
@@ -1026,11 +1026,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 94000000000,
-     "cp": "531T",
-     "vs_all": "+30.0%",
-     "vs_class": "+32.8%",
-     "date": "Nov 29, 2026"
+     "score": 99000000000,
+     "cp": "846T",
+     "vs_all": "+4.3%",
+     "vs_class": "+5.9%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 39000000000,
@@ -1074,8 +1074,8 @@
     "conquest": {
      "score": 138000000000,
      "cp": "599T",
-     "vs_all": "+76.7%",
-     "vs_class": "+65.2%",
+     "vs_all": "+75.9%",
+     "vs_class": "+61.7%",
      "date": "Dec 6, 2026"
     },
     "guild-war": {
@@ -1118,11 +1118,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 170000000000,
-     "cp": "693T",
-     "vs_all": "+101.3%",
-     "vs_class": "+102.7%",
-     "date": "Dec 6, 2026"
+     "score": 171000000000,
+     "cp": "710T",
+     "vs_all": "+98.6%",
+     "vs_class": "+101.1%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 90000000000,
@@ -1164,11 +1164,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 172000000000,
-     "cp": "409T",
-     "vs_all": "+174.3%",
-     "vs_class": "+165.7%",
-     "date": "Dec 6, 2026"
+     "score": 174000000000,
+     "cp": "469T",
+     "vs_all": "+155.9%",
+     "vs_class": "+146.6%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 67000000000,
@@ -1210,11 +1210,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 58000000000,
-     "cp": "331T",
-     "vs_all": "+4.7%",
-     "vs_class": "+11.5%",
-     "date": "Dec 6, 2026"
+     "score": 75000000000,
+     "cp": "427T",
+     "vs_all": "+15.9%",
+     "vs_class": "+24.1%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 38000000000,
@@ -1256,11 +1256,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 129000000000,
-     "cp": "452T",
-     "vs_all": "+94.3%",
-     "vs_class": "+88.2%",
-     "date": "Dec 6, 2026"
+     "score": 136000000000,
+     "cp": "478T",
+     "vs_all": "+97.4%",
+     "vs_class": "+90.2%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 69000000000,
@@ -1302,11 +1302,11 @@
      "date": "Nov 26, 2026"
     },
     "conquest": {
-     "score": 106000000000,
-     "cp": "231T",
-     "vs_all": "+135.0%",
-     "vs_class": "+127.6%",
-     "date": "Dec 6, 2026"
+     "score": 113000000000,
+     "cp": "278T",
+     "vs_all": "+124.6%",
+     "vs_class": "+116.5%",
+     "date": "Dec 13, 2026"
     },
     "guild-war": {
      "score": 48000000000,
@@ -1350,8 +1350,8 @@
     "conquest": {
      "score": 120000000000,
      "cp": "232T",
-     "vs_all": "+164.8%",
-     "vs_class": "+156.5%",
+     "vs_all": "+163.4%",
+     "vs_class": "+153.8%",
      "date": "Dec 6, 2026"
     },
     "guild-war": {
@@ -1378,5 +1378,5 @@
    }
   }
  ],
- "page_hash": "22060c0e1ade24c0ec51c9066052ed794b4d67393c1631145ba56a1cfc6c069d"
+ "page_hash": "268f277b57b857caa87acc724bfe0ec48878a433398d1c41d6385168590b4f26"
 }

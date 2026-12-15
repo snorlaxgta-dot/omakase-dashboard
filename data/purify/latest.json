@@ -2,7 +2,7 @@
  "guild": "Purify",
  "server": "bera",
  "source": "https://mapleidle.gg/guild/bera/Purify",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "members": [
   {
    "rank": 1,
@@ -10,8 +10,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "24AA 130T",
-   "cp": 24130,
+   "cp_text": "24AA 341T",
+   "cp": 24341,
    "scores": {
     "boss-battle": {
      "score": 115000000000,
@@ -148,8 +148,8 @@
    "class": "Marksman",
    "role": "",
    "level": 114,
-   "cp_text": "7AA 583T",
-   "cp": 7583,
+   "cp_text": "8AA 177T",
+   "cp": 8177,
    "scores": {
     "boss-battle": {
      "score": 80000000000,
@@ -194,8 +194,8 @@
    "class": "Bowmaster",
    "role": "",
    "level": 115,
-   "cp_text": "7AA 366T",
-   "cp": 7366,
+   "cp_text": "7AA 462T",
+   "cp": 7462,
    "scores": {
     "boss-battle": {
      "score": 96000000000,
@@ -240,8 +240,8 @@
    "class": "Dark Knight",
    "role": "",
    "level": 113,
-   "cp_text": "6AA 531T",
-   "cp": 6531,
+   "cp_text": "7AA 104T",
+   "cp": 7104,
    "scores": {
     "boss-battle": {
      "score": 59000000000,
@@ -332,8 +332,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 112,
-   "cp_text": "5AA 51T",
-   "cp": 5051,
+   "cp_text": "5AA 55T",
+   "cp": 5055,
    "scores": {
     "boss-battle": {
      "score": 54000000000,
@@ -424,8 +424,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 114,
-   "cp_text": "4AA 407T",
-   "cp": 4407,
+   "cp_text": "4AA 555T",
+   "cp": 4555,
    "scores": {
     "boss-battle": {
      "score": 57000000000,
@@ -516,8 +516,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 112,
-   "cp_text": "3AA 588T",
-   "cp": 3588,
+   "cp_text": "3AA 896T",
+   "cp": 3896,
    "scores": {
     "boss-battle": {
      "score": 57000000000,
@@ -562,8 +562,8 @@
    "class": "Ice/Lightning Mage",
    "role": "",
    "level": 113,
-   "cp_text": "3AA 130T",
-   "cp": 3130,
+   "cp_text": "3AA 269T",
+   "cp": 3269,
    "scores": {
     "boss-battle": {
      "score": 49000000000,
@@ -608,8 +608,8 @@
    "class": "Bishop",
    "role": "",
    "level": 114,
-   "cp_text": "2AA 632T",
-   "cp": 2632,
+   "cp_text": "2AA 722T",
+   "cp": 2722,
    "scores": {
     "boss-battle": {
      "score": 38000000000,
@@ -654,8 +654,8 @@
    "class": "Shadower",
    "role": "",
    "level": 113,
-   "cp_text": "2AA 329T",
-   "cp": 2329,
+   "cp_text": "2AA 343T",
+   "cp": 2343,
    "scores": {
     "boss-battle": {
      "score": 55000000000,
@@ -700,8 +700,8 @@
    "class": "Marksman",
    "role": "",
    "level": 113,
-   "cp_text": "2AA 261T",
-   "cp": 2261,
+   "cp_text": "2AA 262T",
+   "cp": 2262,
    "scores": {
     "boss-battle": {
      "score": 52000000000,
@@ -746,8 +746,8 @@
    "class": "Shadower",
    "role": "",
    "level": 111,
-   "cp_text": "1AA 720T",
-   "cp": 1720,
+   "cp_text": "1AA 756T",
+   "cp": 1756,
    "scores": {
     "boss-battle": {
      "score": 29000000000,
@@ -827,58 +827,12 @@
   },
   {
    "rank": 19,
-   "name": "DBreak",
-   "class": "Dark Knight",
-   "role": "",
-   "level": 113,
-   "cp_text": "1AA 218T",
-   "cp": 1218,
-   "scores": {
-    "boss-battle": {
-     "score": 31000000000,
-     "cp": "949T",
-     "vs_all": "-11.0%",
-     "vs_class": "-6.5%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 114000000000,
-     "cp": "1.1AA",
-     "vs_all": "+4.1%",
-     "vs_class": "+11.5%",
-     "date": "Nov 29, 2026"
-    },
-    "guild-war": {
-     "score": 64000000000,
-     "cp": "1.1AA",
-     "vs_all": "+2.8%",
-     "vs_class": "+5.5%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 6000000,
-     "cp": "1.2AA",
-     "vs_all": "+2.5%",
-     "vs_class": "+2.6%",
-     "date": "Dec 10, 2026"
-    },
-    "world-boss": {
-     "score": 7900000000000000,
-     "cp": "1.1AA",
-     "vs_all": "+28.7%",
-     "vs_class": "+43.9%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 20,
    "name": "NiteShadower",
    "class": "Shadower",
    "role": "",
    "level": 112,
-   "cp_text": "1AA 166T",
-   "cp": 1166,
+   "cp_text": "1AA 302T",
+   "cp": 1302,
    "scores": {
     "boss-battle": {
      "score": 50000000000,
@@ -918,13 +872,59 @@
    }
   },
   {
+   "rank": 20,
+   "name": "DBreak",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 113,
+   "cp_text": "1AA 243T",
+   "cp": 1243,
+   "scores": {
+    "boss-battle": {
+     "score": 31000000000,
+     "cp": "949T",
+     "vs_all": "-11.0%",
+     "vs_class": "-6.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 114000000000,
+     "cp": "1.1AA",
+     "vs_all": "+4.1%",
+     "vs_class": "+11.5%",
+     "date": "Nov 29, 2026"
+    },
+    "guild-war": {
+     "score": 64000000000,
+     "cp": "1.1AA",
+     "vs_all": "+2.8%",
+     "vs_class": "+5.5%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 6000000,
+     "cp": "1.2AA",
+     "vs_all": "+2.5%",
+     "vs_class": "+2.6%",
+     "date": "Dec 10, 2026"
+    },
+    "world-boss": {
+     "score": 7900000000000000,
+     "cp": "1.1AA",
+     "vs_all": "+28.7%",
+     "vs_class": "+43.9%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
    "rank": 21,
    "name": "zerofear",
    "class": "Buccaneer",
    "role": "",
    "level": 111,
-   "cp_text": "1AA 110T",
-   "cp": 1110,
+   "cp_text": "1AA 113T",
+   "cp": 1113,
    "scores": {
     "boss-battle": {
      "score": 18000000000,
@@ -969,8 +969,8 @@
    "class": "Shadower",
    "role": "",
    "level": 113,
-   "cp_text": "1AA 71T",
-   "cp": 1071,
+   "cp_text": "1AA 84T",
+   "cp": 1084,
    "scores": {
     "boss-battle": {
      "score": 29000000000,
@@ -1015,8 +1015,8 @@
    "class": "Hero",
    "role": "",
    "level": 111,
-   "cp_text": "865T 571B",
-   "cp": 865,
+   "cp_text": "873T 227B",
+   "cp": 873,
    "scores": {
     "boss-battle": {
      "score": 27000000000,
@@ -1153,8 +1153,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 111,
-   "cp_text": "481T 731B",
-   "cp": 481,
+   "cp_text": "499T 438B",
+   "cp": 499,
    "scores": {
     "boss-battle": {
      "score": 28000000000,
@@ -1195,6 +1195,52 @@
   },
   {
    "rank": 27,
+   "name": "Mizushino",
+   "class": "Buccaneer",
+   "role": "",
+   "level": 110,
+   "cp_text": "491T 207B",
+   "cp": 491,
+   "scores": {
+    "boss-battle": {
+     "score": 47000000000,
+     "cp": "356T",
+     "vs_all": "+120.9%",
+     "vs_class": "+105.3%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 136000000000,
+     "cp": "478T",
+     "vs_all": "+97.4%",
+     "vs_class": "+90.2%",
+     "date": "Dec 13, 2026"
+    },
+    "guild-war": {
+     "score": 69000000000,
+     "cp": "467T",
+     "vs_all": "+78.0%",
+     "vs_class": "+75.8%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 10000000,
+     "cp": "473T",
+     "vs_all": "+116.2%",
+     "vs_class": "+116.1%",
+     "date": "Dec 10, 2026"
+    },
+    "world-boss": {
+     "score": 7500000000000000,
+     "cp": "433T",
+     "vs_all": "+241.4%",
+     "vs_class": "+183.2%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 28,
    "name": "Alcan",
    "class": "Dark Knight",
    "role": "",
@@ -1240,59 +1286,13 @@
    }
   },
   {
-   "rank": 28,
-   "name": "Mizushino",
-   "class": "Buccaneer",
-   "role": "",
-   "level": 110,
-   "cp_text": "477T 563B",
-   "cp": 477,
-   "scores": {
-    "boss-battle": {
-     "score": 47000000000,
-     "cp": "356T",
-     "vs_all": "+120.9%",
-     "vs_class": "+105.3%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 136000000000,
-     "cp": "478T",
-     "vs_all": "+97.4%",
-     "vs_class": "+90.2%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 69000000000,
-     "cp": "467T",
-     "vs_all": "+78.0%",
-     "vs_class": "+75.8%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 10000000,
-     "cp": "473T",
-     "vs_all": "+116.2%",
-     "vs_class": "+116.1%",
-     "date": "Dec 10, 2026"
-    },
-    "world-boss": {
-     "score": 7500000000000000,
-     "cp": "433T",
-     "vs_all": "+241.4%",
-     "vs_class": "+183.2%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
    "rank": 29,
    "name": "FastFister",
    "class": "Buccaneer",
    "role": "",
    "level": 108,
-   "cp_text": "277T 700B",
-   "cp": 277,
+   "cp_text": "284T 475B",
+   "cp": 284,
    "scores": {
     "boss-battle": {
      "score": 22000000000,
@@ -1337,8 +1337,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 110,
-   "cp_text": "267T 606B",
-   "cp": 267,
+   "cp_text": "280T 501B",
+   "cp": 280,
    "scores": {
     "boss-battle": {
      "score": 22000000000,
@@ -1378,5 +1378,5 @@
    }
   }
  ],
- "page_hash": "268f277b57b857caa87acc724bfe0ec48878a433398d1c41d6385168590b4f26"
+ "page_hash": "5a7ce7ddad54b863f86cca93dfa594b064ddd51d4af90194aa80c4db1a15723f"
 }

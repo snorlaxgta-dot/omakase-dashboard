@@ -2,7 +2,7 @@
  "chilaquiles": {
   "name": "Chilaquiles",
   "image": "fashion/chilaquiles.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-15"
  },
  "rockywolves": {
   "name": "RockyWolves",
@@ -12,7 +12,7 @@
  "korpzed": {
   "name": "Korpzed",
   "image": "fashion/korpzed.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-15"
  },
  "lilsquishy": {
   "name": "LilSquishy",
@@ -32,12 +32,12 @@
  "bagdeleter": {
   "name": "BagDeleter",
   "image": "fashion/bagdeleter.png",
-  "updated": "2026-12-13"
+  "updated": "2026-12-15"
  },
  "notrenkki": {
   "name": "NotRenkki",
   "image": "fashion/notrenkki.png",
-  "updated": "2026-12-13"
+  "updated": "2026-12-15"
  },
  "anytony": {
   "name": "Anytony",
@@ -52,12 +52,12 @@
  "jayroller": {
   "name": "JayRoller",
   "image": "fashion/jayroller.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-15"
  },
  "voidlord": {
   "name": "VoidLord",
   "image": "fashion/voidlord.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-15"
  },
  "churbz": {
   "name": "Churbz",
@@ -67,17 +67,17 @@
  "cloud1224": {
   "name": "Cloud1224",
   "image": "fashion/cloud1224.png",
-  "updated": "2026-12-10"
+  "updated": "2026-12-15"
  },
  "cafeplaza": {
   "name": "Cafeplaza",
   "image": "fashion/cafeplaza.png",
-  "updated": "2026-12-06"
+  "updated": "2026-12-15"
  },
  "lilikoi206": {
   "name": "Lilikoi206",
   "image": "fashion/lilikoi206.png",
-  "updated": "2026-11-30"
+  "updated": "2026-12-15"
  },
  "sere": {
   "name": "Sere",
@@ -107,7 +107,7 @@
  "fishyyyy": {
   "name": "fishyyyy",
   "image": "fashion/fishyyyy.png",
-  "updated": "2026-11-30"
+  "updated": "2026-12-15"
  },
  "jcteee": {
   "name": "jcteee",
@@ -117,7 +117,7 @@
  "deefamemee": {
   "name": "DeeFameMee",
   "image": "fashion/deefamemee.png",
-  "updated": "2026-12-13"
+  "updated": "2026-12-15"
  },
  "konoylwflash": {
   "name": "KonoYlwFlash",
@@ -127,7 +127,7 @@
  "teslar": {
   "name": "Teslar",
   "image": "fashion/teslar.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-15"
  },
  "brolyy": {
   "name": "Brolyy",
@@ -137,7 +137,7 @@
  "pizookie": {
   "name": "pizookie",
   "image": "fashion/pizookie.png",
-  "updated": "2026-12-13"
+  "updated": "2026-12-15"
  },
  "patatoe": {
   "name": "patatoe",
@@ -147,7 +147,7 @@
  "burnvictim": {
   "name": "BurnVictim",
   "image": "fashion/burnvictim.png",
-  "updated": "2026-12-13"
+  "updated": "2026-12-15"
  },
  "3rdleg": {
   "name": "3rdLeg",
@@ -168,5 +168,10 @@
   "name": "Sohnofgod",
   "image": "fashion/sohnofgod.png",
   "updated": "2026-12-06"
+ },
+ "bedge": {
+  "name": "Bedge",
+  "image": "fashion/bedge.png",
+  "updated": "2026-12-15"
  }
 }

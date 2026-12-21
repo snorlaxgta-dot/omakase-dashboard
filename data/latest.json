@@ -2,7 +2,7 @@
  "guild": "Omakase",
  "server": "bera",
  "source": "https://mapleidle.gg/guild/bera/Omakase",
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "members": [
   {
    "rank": 1,
@@ -10,8 +10,8 @@
    "class": "Shadower",
    "role": "",
    "level": 120,
-   "cp_text": "133AA 350T",
-   "cp": 133350,
+   "cp_text": "133AA 613T",
+   "cp": 133613,
    "scores": {
     "boss-battle": {
      "score": 245000000000,
@@ -56,8 +56,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 120,
-   "cp_text": "75AA 8T",
-   "cp": 75008,
+   "cp_text": "75AA 341T",
+   "cp": 75341,
    "scores": {
     "boss-battle": {
      "score": 309000000000,
@@ -101,9 +101,9 @@
    "name": "Anytony",
    "class": "Fire/Poison Mage",
    "role": "",
-   "level": 119,
-   "cp_text": "48AA 133T",
-   "cp": 48133,
+   "level": 120,
+   "cp_text": "51AA 265T",
+   "cp": 51265,
    "scores": {
     "boss-battle": {
      "score": 357000000000,
@@ -148,8 +148,8 @@
    "class": "Shadower",
    "role": "",
    "level": 118,
-   "cp_text": "38AA 340T",
-   "cp": 38340,
+   "cp_text": "38AA 871T",
+   "cp": 38871,
    "scores": {
     "boss-battle": {
      "score": 179000000000,
@@ -203,8 +203,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "26AA 425T",
-   "cp": 26425
+   "cp_text": "28AA 217T",
+   "cp": 28217
   },
   {
    "rank": 7,
@@ -212,8 +212,8 @@
    "class": "Bishop",
    "role": "",
    "level": 116,
-   "cp_text": "24AA 144T",
-   "cp": 24144,
+   "cp_text": "26AA 688T",
+   "cp": 26688,
    "scores": {
     "boss-battle": {
      "score": 128000000000,
@@ -254,12 +254,21 @@
   },
   {
    "rank": 8,
+   "name": "Tazocin",
+   "class": "Ice/Lightning Mage",
+   "role": "",
+   "level": 115,
+   "cp_text": "24AA 854T",
+   "cp": 24854
+  },
+  {
+   "rank": 9,
    "name": "jcteee",
    "class": "Marksman",
    "role": "",
    "level": 117,
-   "cp_text": "23AA 420T",
-   "cp": 23420,
+   "cp_text": "24AA 326T",
+   "cp": 24326,
    "scores": {
     "boss-battle": {
      "score": 119000000000,
@@ -299,13 +308,13 @@
    }
   },
   {
-   "rank": 9,
+   "rank": 10,
    "name": "Sere",
    "class": "Marksman",
    "role": "",
    "level": 117,
-   "cp_text": "22AA 530T",
-   "cp": 22530,
+   "cp_text": "23AA 324T",
+   "cp": 23324,
    "scores": {
     "boss-battle": {
      "score": 149000000000,
@@ -345,13 +354,13 @@
    }
   },
   {
-   "rank": 10,
+   "rank": 11,
    "name": "Soreasy",
    "class": "Bowmaster",
    "role": "",
    "level": 118,
-   "cp_text": "22AA 167T",
-   "cp": 22167,
+   "cp_text": "22AA 361T",
+   "cp": 22361,
    "scores": {
     "boss-battle": {
      "score": 138000000000,
@@ -391,13 +400,13 @@
    }
   },
   {
-   "rank": 11,
+   "rank": 12,
    "name": "Churbz",
    "class": "Night Lord",
    "role": "",
    "level": 117,
-   "cp_text": "21AA 226T",
-   "cp": 21226,
+   "cp_text": "21AA 371T",
+   "cp": 21371,
    "scores": {
     "boss-battle": {
      "score": 135000000000,
@@ -437,13 +446,13 @@
    }
   },
   {
-   "rank": 12,
+   "rank": 13,
    "name": "Lilikoi206",
    "class": "Marksman",
    "role": "",
    "level": 116,
-   "cp_text": "20AA 404T",
-   "cp": 20404,
+   "cp_text": "20AA 915T",
+   "cp": 20915,
    "scores": {
     "boss-battle": {
      "score": 168000000000,
@@ -483,197 +492,13 @@
    }
   },
   {
-   "rank": 13,
-   "name": "fishyyyy",
-   "class": "Ice/Lightning Mage",
-   "role": "",
-   "level": 117,
-   "cp_text": "17AA 42T",
-   "cp": 17042,
-   "scores": {
-    "boss-battle": {
-     "score": 149000000000,
-     "cp": "8AA",
-     "vs_all": "+41.6%",
-     "vs_class": "+57.8%",
-     "date": "Nov 19, 2026"
-    },
-    "conquest": {
-     "score": 1100000000000,
-     "cp": "16AA",
-     "vs_all": "+103.1%",
-     "vs_class": "+129.8%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 297000000000,
-     "cp": "13AA",
-     "vs_all": "+28.2%",
-     "vs_class": "+43.6%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 14000000,
-     "cp": "12AA",
-     "vs_all": "+48.5%",
-     "vs_class": "+75.5%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 181000000000000000,
-     "cp": "12AA",
-     "vs_all": "+122.5%",
-     "vs_class": "+191.6%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
    "rank": 14,
-   "name": "Harrygor",
-   "class": "Paladin",
-   "role": "",
-   "level": 116,
-   "cp_text": "16AA 245T",
-   "cp": 16245,
-   "scores": {
-    "boss-battle": {
-     "score": 110000000000,
-     "cp": "10AA",
-     "vs_all": "-8.5%",
-     "vs_class": "-13.5%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 522000000000,
-     "cp": "11AA",
-     "vs_all": "+26.6%",
-     "vs_class": "+15.1%",
-     "date": "Nov 29, 2026"
-    },
-    "guild-war": {
-     "score": 205000000000,
-     "cp": "14AA",
-     "vs_all": "-14.0%",
-     "vs_class": "-16.0%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 8800000,
-     "cp": "12AA",
-     "vs_all": "-6.8%",
-     "vs_class": "+26.9%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 69000000000000000,
-     "cp": "11AA",
-     "vs_all": "-8.2%",
-     "vs_class": "-16.2%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 15,
-   "name": "DeeFameMee",
-   "class": "Paladin",
-   "role": "Leader",
-   "level": 116,
-   "cp_text": "15AA 111T",
-   "cp": 15111,
-   "scores": {
-    "boss-battle": {
-     "score": 132000000000,
-     "cp": "8AA",
-     "vs_all": "+25.9%",
-     "vs_class": "+19.1%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 1100000000000,
-     "cp": "13AA",
-     "vs_all": "+129.6%",
-     "vs_class": "+108.7%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 213000000000,
-     "cp": "11AA",
-     "vs_all": "-1.4%",
-     "vs_class": "-3.7%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 13000000,
-     "cp": "13AA",
-     "vs_all": "+33.8%",
-     "vs_class": "+82.2%",
-     "date": "Dec 10, 2026"
-    },
-    "world-boss": {
-     "score": 134000000000000000,
-     "cp": "10AA",
-     "vs_all": "+101.3%",
-     "vs_class": "+83.8%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 16,
-   "name": "patatoe",
-   "class": "Marksman",
-   "role": "",
-   "level": 115,
-   "cp_text": "15AA 5T",
-   "cp": 15005,
-   "scores": {
-    "boss-battle": {
-     "score": 131000000000,
-     "cp": "6.2AA",
-     "vs_all": "+42.3%",
-     "vs_class": "+35.2%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 637000000000,
-     "cp": "11AA",
-     "vs_all": "+52.2%",
-     "vs_class": "+43.3%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 289000000000,
-     "cp": "8.8AA",
-     "vs_all": "+53.9%",
-     "vs_class": "+47.0%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 17000000,
-     "cp": "7.1AA",
-     "vs_all": "+92.9%",
-     "vs_class": "+70.1%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 100000000000000000,
-     "cp": "7AA",
-     "vs_all": "+120.7%",
-     "vs_class": "+99.2%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 17,
    "name": "Teslar",
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "14AA 782T",
-   "cp": 14782,
+   "cp_text": "17AA 310T",
+   "cp": 17310,
    "scores": {
     "boss-battle": {
      "score": 115000000000,
@@ -713,13 +538,151 @@
    }
   },
   {
+   "rank": 15,
+   "name": "Harrygor",
+   "class": "Paladin",
+   "role": "",
+   "level": 117,
+   "cp_text": "16AA 805T",
+   "cp": 16805,
+   "scores": {
+    "boss-battle": {
+     "score": 110000000000,
+     "cp": "10AA",
+     "vs_all": "-8.5%",
+     "vs_class": "-13.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 522000000000,
+     "cp": "11AA",
+     "vs_all": "+26.6%",
+     "vs_class": "+15.1%",
+     "date": "Nov 29, 2026"
+    },
+    "guild-war": {
+     "score": 205000000000,
+     "cp": "14AA",
+     "vs_all": "-14.0%",
+     "vs_class": "-16.0%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 8800000,
+     "cp": "12AA",
+     "vs_all": "-6.8%",
+     "vs_class": "+26.9%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 69000000000000000,
+     "cp": "11AA",
+     "vs_all": "-8.2%",
+     "vs_class": "-16.2%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 16,
+   "name": "DeeFameMee",
+   "class": "Paladin",
+   "role": "Leader",
+   "level": 116,
+   "cp_text": "15AA 731T",
+   "cp": 15731,
+   "scores": {
+    "boss-battle": {
+     "score": 132000000000,
+     "cp": "8AA",
+     "vs_all": "+25.9%",
+     "vs_class": "+19.1%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 1100000000000,
+     "cp": "13AA",
+     "vs_all": "+129.6%",
+     "vs_class": "+108.7%",
+     "date": "Dec 13, 2026"
+    },
+    "guild-war": {
+     "score": 213000000000,
+     "cp": "11AA",
+     "vs_all": "-1.4%",
+     "vs_class": "-3.7%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 13000000,
+     "cp": "13AA",
+     "vs_all": "+33.8%",
+     "vs_class": "+82.2%",
+     "date": "Dec 10, 2026"
+    },
+    "world-boss": {
+     "score": 134000000000000000,
+     "cp": "10AA",
+     "vs_all": "+101.3%",
+     "vs_class": "+83.8%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 17,
+   "name": "patatoe",
+   "class": "Marksman",
+   "role": "",
+   "level": 115,
+   "cp_text": "15AA 547T",
+   "cp": 15547,
+   "scores": {
+    "boss-battle": {
+     "score": 131000000000,
+     "cp": "6.2AA",
+     "vs_all": "+42.3%",
+     "vs_class": "+35.2%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 637000000000,
+     "cp": "11AA",
+     "vs_all": "+52.2%",
+     "vs_class": "+43.3%",
+     "date": "Dec 13, 2026"
+    },
+    "guild-war": {
+     "score": 289000000000,
+     "cp": "8.8AA",
+     "vs_all": "+53.9%",
+     "vs_class": "+47.0%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 17000000,
+     "cp": "7.1AA",
+     "vs_all": "+92.9%",
+     "vs_class": "+70.1%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 100000000000000000,
+     "cp": "7AA",
+     "vs_all": "+120.7%",
+     "vs_class": "+99.2%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
    "rank": 18,
    "name": "Bedge",
    "class": "Bishop",
    "role": "",
    "level": 116,
-   "cp_text": "14AA 553T",
-   "cp": 14553,
+   "cp_text": "15AA 467T",
+   "cp": 15467,
    "scores": {
     "boss-battle": {
      "score": 134000000000,
@@ -760,6 +723,15 @@
   },
   {
    "rank": 19,
+   "name": "Jerry2wDad",
+   "class": "Bishop",
+   "role": "",
+   "level": 116,
+   "cp_text": "14AA 38T",
+   "cp": 14038
+  },
+  {
+   "rank": 20,
    "name": "Brolyy",
    "class": "Night Lord",
    "role": "",
@@ -805,7 +777,53 @@
    }
   },
   {
-   "rank": 20,
+   "rank": 21,
+   "name": "pizookie",
+   "class": "Shadower",
+   "role": "",
+   "level": 117,
+   "cp_text": "12AA 873T",
+   "cp": 12873,
+   "scores": {
+    "boss-battle": {
+     "score": 136000000000,
+     "cp": "5.5AA",
+     "vs_all": "+56.1%",
+     "vs_class": "+58.9%",
+     "date": "Nov 19, 2026"
+    },
+    "conquest": {
+     "score": 756000000000,
+     "cp": "10AA",
+     "vs_all": "+93.0%",
+     "vs_class": "+100.9%",
+     "date": "Dec 13, 2026"
+    },
+    "guild-war": {
+     "score": 297000000000,
+     "cp": "9.4AA",
+     "vs_all": "+53.4%",
+     "vs_class": "+53.7%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 17000000,
+     "cp": "9.7AA",
+     "vs_all": "+89.8%",
+     "vs_class": "+130.5%",
+     "date": "Dec 10, 2026"
+    },
+    "world-boss": {
+     "score": 166000000000000000,
+     "cp": "7.7AA",
+     "vs_all": "+235.6%",
+     "vs_class": "+272.9%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 22,
    "name": "HealBeach",
    "class": "Bishop",
    "role": "",
@@ -851,59 +869,13 @@
    }
   },
   {
-   "rank": 21,
-   "name": "pizookie",
-   "class": "Shadower",
-   "role": "",
-   "level": 116,
-   "cp_text": "10AA 898T",
-   "cp": 10898,
-   "scores": {
-    "boss-battle": {
-     "score": 136000000000,
-     "cp": "5.5AA",
-     "vs_all": "+56.1%",
-     "vs_class": "+58.9%",
-     "date": "Nov 19, 2026"
-    },
-    "conquest": {
-     "score": 756000000000,
-     "cp": "10AA",
-     "vs_all": "+93.0%",
-     "vs_class": "+100.9%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 297000000000,
-     "cp": "9.4AA",
-     "vs_all": "+53.4%",
-     "vs_class": "+53.7%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 17000000,
-     "cp": "9.7AA",
-     "vs_all": "+89.8%",
-     "vs_class": "+130.5%",
-     "date": "Dec 10, 2026"
-    },
-    "world-boss": {
-     "score": 166000000000000000,
-     "cp": "7.7AA",
-     "vs_all": "+235.6%",
-     "vs_class": "+272.9%",
-     "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 22,
+   "rank": 23,
    "name": "KonoYlwFlash",
    "class": "Night Lord",
    "role": "",
    "level": 115,
-   "cp_text": "9AA 833T",
-   "cp": 9833,
+   "cp_text": "10AA 7T",
+   "cp": 10007,
    "scores": {
     "boss-battle": {
      "score": 133000000000,
@@ -943,7 +915,7 @@
    }
   },
   {
-   "rank": 23,
+   "rank": 24,
    "name": "KremePiePro",
    "class": "Dark Knight",
    "role": "",
@@ -952,31 +924,31 @@
    "cp": 9041
   },
   {
-   "rank": 24,
+   "rank": 25,
    "name": "DeepenCider",
    "class": "Bowmaster",
    "role": "",
    "level": 115,
-   "cp_text": "8AA 383T",
-   "cp": 8383
-  },
-  {
-   "rank": 25,
-   "name": "JustHarry",
-   "class": "Dark Knight",
-   "role": "",
-   "level": 114,
-   "cp_text": "7AA 195T",
-   "cp": 7195
+   "cp_text": "8AA 962T",
+   "cp": 8962
   },
   {
    "rank": 26,
+   "name": "JustHarry",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 115,
+   "cp_text": "8AA 488T",
+   "cp": 8488
+  },
+  {
+   "rank": 27,
    "name": "BurnVictim",
    "class": "Fire/Poison Mage",
    "role": "",
    "level": 115,
-   "cp_text": "7AA 59T",
-   "cp": 7059,
+   "cp_text": "7AA 654T",
+   "cp": 7654,
    "scores": {
     "boss-battle": {
      "score": 96000000000,
@@ -1016,14 +988,14 @@
    }
   },
   {
-   "rank": 27,
+   "rank": 28,
    "name": "XSIV",
    "class": "Shadower",
    "role": "",
-   "level": 113,
-   "cp_text": "3AA 111T",
-   "cp": 3111
+   "level": 114,
+   "cp_text": "3AA 187T",
+   "cp": 3187
   }
  ],
- "page_hash": "b5c1624f3e0b2377eb3840d05c865e55d1fe2c60aa393a84d43d7688db153e98"
+ "page_hash": "6337ed634ded846cd1f5b93def4c8633e4d2bbc85dae4228d8a97da6ea6be315"
 }

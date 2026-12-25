@@ -12,7 +12,7 @@
  "korpzed": {
   "name": "Korpzed",
   "image": "fashion/korpzed.png",
-  "updated": "2026-12-16"
+  "updated": "2026-12-25"
  },
  "lilsquishy": {
   "name": "LilSquishy",
@@ -57,17 +57,17 @@
  "voidlord": {
   "name": "VoidLord",
   "image": "fashion/voidlord.png",
-  "updated": "2026-12-16"
+  "updated": "2026-12-25"
  },
  "churbz": {
   "name": "Churbz",
   "image": "fashion/churbz.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-25"
  },
  "cloud1224": {
   "name": "Cloud1224",
   "image": "fashion/cloud1224.png",
-  "updated": "2026-12-16"
+  "updated": "2026-12-25"
  },
  "cafeplaza": {
   "name": "Cafeplaza",
@@ -82,7 +82,7 @@
  "sere": {
   "name": "Sere",
   "image": "fashion/sere.png",
-  "updated": "2026-12-09"
+  "updated": "2026-12-25"
  },
  "healbeach": {
   "name": "HealBeach",
@@ -102,7 +102,7 @@
  "soreasy": {
   "name": "Soreasy",
   "image": "fashion/soreasy.png",
-  "updated": "2026-12-10"
+  "updated": "2026-12-25"
  },
  "fishyyyy": {
   "name": "fishyyyy",
@@ -117,7 +117,7 @@
  "deefamemee": {
   "name": "DeeFameMee",
   "image": "fashion/deefamemee.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-25"
  },
  "konoylwflash": {
   "name": "KonoYlwFlash",
@@ -142,12 +142,12 @@
  "patatoe": {
   "name": "patatoe",
   "image": "fashion/patatoe.png",
-  "updated": "2026-12-10"
+  "updated": "2026-12-25"
  },
  "burnvictim": {
   "name": "BurnVictim",
   "image": "fashion/burnvictim.png",
-  "updated": "2026-12-16"
+  "updated": "2026-12-25"
  },
  "3rdleg": {
   "name": "3rdLeg",
@@ -182,7 +182,7 @@
  "deepencider": {
   "name": "DeepenCider",
   "image": "fashion/deepencider.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "justharry": {
   "name": "JustHarry",
@@ -202,12 +202,12 @@
  "xsiv": {
   "name": "XSIV",
   "image": "fashion/xsiv.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "tazocin": {
   "name": "Tazocin",
   "image": "fashion/tazocin.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "jerry2wdad": {
   "name": "Jerry2wDad",
@@ -217,16 +217,26 @@
  "kvvothe": {
   "name": "Kvvothe",
   "image": "fashion/kvvothe.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "fathergreeb": {
   "name": "FatherGreeb",
   "image": "fashion/fathergreeb.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "jovfjovf": {
   "name": "jovfjovf",
   "image": "fashion/jovfjovf.png",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
+ },
+ "wabbisabbi": {
+  "name": "WabbiSabbi",
+  "image": "fashion/wabbisabbi.png",
+  "updated": "2026-12-25"
+ },
+ "delsonpls": {
+  "name": "delsonpls",
+  "image": "fashion/delsonpls.png",
+  "updated": "2026-12-25"
  }
 }

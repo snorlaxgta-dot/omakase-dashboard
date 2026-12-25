@@ -2,7 +2,7 @@
  "guild": "Omakase",
  "server": "bera",
  "source": "https://mapleidle.gg/guild/bera/Omakase",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "members": [
   {
    "rank": 1,
@@ -10,8 +10,8 @@
    "class": "Shadower",
    "role": "",
    "level": 120,
-   "cp_text": "143AA 665T",
-   "cp": 143665,
+   "cp_text": "144AA 469T",
+   "cp": 144469,
    "scores": {
     "boss-battle": {
      "score": 245000000000,
@@ -56,8 +56,8 @@
    "class": "Buccaneer",
    "role": "",
    "level": 120,
-   "cp_text": "78AA 787T",
-   "cp": 78787,
+   "cp_text": "80AA 995T",
+   "cp": 80995,
    "scores": {
     "boss-battle": {
      "score": 309000000000,
@@ -148,8 +148,8 @@
    "class": "Shadower",
    "role": "",
    "level": 118,
-   "cp_text": "49AA 820T",
-   "cp": 49820,
+   "cp_text": "51AA 19T",
+   "cp": 51019,
    "scores": {
     "boss-battle": {
      "score": 179000000000,
@@ -194,8 +194,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 117,
-   "cp_text": "35AA 873T",
-   "cp": 35873
+   "cp_text": "36AA 120T",
+   "cp": 36120
   },
   {
    "rank": 6,
@@ -212,8 +212,8 @@
    "class": "Bishop",
    "role": "",
    "level": 116,
-   "cp_text": "32AA 618T",
-   "cp": 32618,
+   "cp_text": "32AA 903T",
+   "cp": 32903,
    "scores": {
     "boss-battle": {
      "score": 128000000000,
@@ -313,8 +313,8 @@
    "class": "Marksman",
    "role": "",
    "level": 117,
-   "cp_text": "24AA 402T",
-   "cp": 24402,
+   "cp_text": "25AA 55T",
+   "cp": 25055,
    "scores": {
     "boss-battle": {
      "score": 119000000000,
@@ -359,8 +359,8 @@
    "class": "Bowmaster",
    "role": "",
    "level": 118,
-   "cp_text": "23AA 561T",
-   "cp": 23561,
+   "cp_text": "24AA 425T",
+   "cp": 24425,
    "scores": {
     "boss-battle": {
      "score": 138000000000,
@@ -405,8 +405,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 117,
-   "cp_text": "22AA 780T",
-   "cp": 22780,
+   "cp_text": "22AA 822T",
+   "cp": 22822,
    "scores": {
     "boss-battle": {
      "score": 135000000000,
@@ -497,17 +497,17 @@
    "class": "Shadower",
    "role": "",
    "level": 117,
-   "cp_text": "20AA 62T",
-   "cp": 20062
+   "cp_text": "20AA 539T",
+   "cp": 20539
   },
   {
    "rank": 15,
    "name": "Teslar",
    "class": "Night Lord",
    "role": "",
-   "level": 116,
-   "cp_text": "18AA 341T",
-   "cp": 18341,
+   "level": 117,
+   "cp_text": "20AA 341T",
+   "cp": 20341,
    "scores": {
     "boss-battle": {
      "score": 115000000000,
@@ -548,12 +548,21 @@
   },
   {
    "rank": 16,
+   "name": "WabbiSabbi",
+   "class": "Night Lord",
+   "role": "",
+   "level": 116,
+   "cp_text": "18AA 225T",
+   "cp": 18225
+  },
+  {
+   "rank": 17,
    "name": "patatoe",
    "class": "Marksman",
    "role": "",
    "level": 116,
-   "cp_text": "17AA 423T",
-   "cp": 17423,
+   "cp_text": "17AA 452T",
+   "cp": 17452,
    "scores": {
     "boss-battle": {
      "score": 131000000000,
@@ -593,7 +602,7 @@
    }
   },
   {
-   "rank": 17,
+   "rank": 18,
    "name": "Harrygor",
    "class": "Paladin",
    "role": "",
@@ -639,13 +648,13 @@
    }
   },
   {
-   "rank": 18,
+   "rank": 19,
    "name": "DeeFameMee",
    "class": "Paladin",
    "role": "Leader",
    "level": 116,
-   "cp_text": "16AA 881T",
-   "cp": 16881,
+   "cp_text": "17AA 113T",
+   "cp": 17113,
    "scores": {
     "boss-battle": {
      "score": 132000000000,
@@ -685,13 +694,13 @@
    }
   },
   {
-   "rank": 19,
+   "rank": 20,
    "name": "Brolyy",
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "13AA 938T",
-   "cp": 13938,
+   "cp_text": "14AA 43T",
+   "cp": 14043,
    "scores": {
     "boss-battle": {
      "score": 126000000000,
@@ -731,22 +740,13 @@
    }
   },
   {
-   "rank": 20,
-   "name": "DeepenCider",
-   "class": "Bowmaster",
-   "role": "",
-   "level": 115,
-   "cp_text": "13AA 348T",
-   "cp": 13348
-  },
-  {
    "rank": 21,
    "name": "pizookie",
    "class": "Shadower",
    "role": "",
    "level": 117,
-   "cp_text": "13AA 120T",
-   "cp": 13120,
+   "cp_text": "13AA 491T",
+   "cp": 13491,
    "scores": {
     "boss-battle": {
      "score": 136000000000,
@@ -787,15 +787,24 @@
   },
   {
    "rank": 22,
-   "name": "jovfjovf",
-   "class": "Marksman",
+   "name": "DeepenCider",
+   "class": "Bowmaster",
    "role": "",
-   "level": 114,
-   "cp_text": "11AA 493T",
-   "cp": 11493
+   "level": 116,
+   "cp_text": "13AA 348T",
+   "cp": 13348
   },
   {
    "rank": 23,
+   "name": "jovfjovf",
+   "class": "Marksman",
+   "role": "",
+   "level": 115,
+   "cp_text": "11AA 509T",
+   "cp": 11509
+  },
+  {
+   "rank": 24,
    "name": "KonoYlwFlash",
    "class": "Night Lord",
    "role": "",
@@ -841,13 +850,22 @@
    }
   },
   {
-   "rank": 24,
+   "rank": 25,
+   "name": "KremePiePro",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 113,
+   "cp_text": "9AA 281T",
+   "cp": 9281
+  },
+  {
+   "rank": 26,
    "name": "BurnVictim",
    "class": "Fire/Poison Mage",
    "role": "",
    "level": 116,
-   "cp_text": "9AA 70T",
-   "cp": 9070,
+   "cp_text": "9AA 152T",
+   "cp": 9152,
    "scores": {
     "boss-battle": {
      "score": 96000000000,
@@ -887,41 +905,41 @@
    }
   },
   {
-   "rank": 25,
-   "name": "KremePiePro",
-   "class": "Dark Knight",
-   "role": "",
-   "level": 113,
-   "cp_text": "9AA 41T",
-   "cp": 9041
-  },
-  {
-   "rank": 26,
+   "rank": 27,
    "name": "JustHarry",
    "class": "Dark Knight",
    "role": "",
    "level": 115,
-   "cp_text": "8AA 875T",
-   "cp": 8875
+   "cp_text": "9AA 67T",
+   "cp": 9067
   },
   {
-   "rank": 27,
+   "rank": 28,
    "name": "FatherGreeb",
    "class": "Ice/Lightning Mage",
    "role": "",
    "level": 114,
-   "cp_text": "3AA 994T",
-   "cp": 3994
+   "cp_text": "4AA 235T",
+   "cp": 4235
   },
   {
-   "rank": 28,
+   "rank": 29,
+   "name": "delsonpls",
+   "class": "Bishop",
+   "role": "",
+   "level": 115,
+   "cp_text": "3AA 469T",
+   "cp": 3469
+  },
+  {
+   "rank": 30,
    "name": "XSIV",
    "class": "Shadower",
    "role": "",
    "level": 114,
-   "cp_text": "3AA 287T",
-   "cp": 3287
+   "cp_text": "3AA 301T",
+   "cp": 3301
   }
  ],
- "page_hash": "6b3290a8f463a2aca14cae626fbff4a9dd69801fe1f5af700a3b4f59bd641e32"
+ "page_hash": "3b73b8426c5044f61305c85d74a9626d93e7fa4c00f25a68cd20e0f1676937cd"
 }

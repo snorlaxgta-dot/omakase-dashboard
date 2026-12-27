@@ -2,27 +2,27 @@
  "wabbisabbi": {
   "name": "WabbiSabbi",
   "image": "fashion/purify/wabbisabbi.png",
-  "updated": "2026-12-10"
+  "updated": "2026-12-27"
  },
  "deepencider": {
   "name": "DeepenCider",
   "image": "fashion/purify/deepencider.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "kirasdaad": {
   "name": "KirasDaad",
   "image": "fashion/purify/kirasdaad.png",
-  "updated": "2026-12-14"
+  "updated": "2026-12-27"
  },
  "jovfjovf": {
   "name": "jovfjovf",
   "image": "fashion/purify/jovfjovf.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "kremepiepro": {
   "name": "KremePiePro",
   "image": "fashion/purify/kremepiepro.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "iquy": {
   "name": "Iquy",
@@ -32,22 +32,22 @@
  "justharry": {
   "name": "JustHarry",
   "image": "fashion/purify/justharry.png",
-  "updated": "2026-11-29"
+  "updated": "2026-12-27"
  },
  "baucer": {
   "name": "Baucer",
   "image": "fashion/purify/baucer.png",
-  "updated": "2026-12-14"
+  "updated": "2026-12-27"
  },
  "turtleclurp": {
   "name": "Turtleclurp",
   "image": "fashion/purify/turtleclurp.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "aokun": {
   "name": "aokun",
   "image": "fashion/purify/aokun.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "delsonpls": {
   "name": "delsonpls",
@@ -62,17 +62,17 @@
  "xsiv": {
   "name": "XSIV",
   "image": "fashion/purify/xsiv.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "birkenstalk": {
   "name": "birkenstalk",
   "image": "fashion/purify/birkenstalk.png",
-  "updated": "2026-12-14"
+  "updated": "2026-12-27"
  },
  "fathergreeb": {
   "name": "FatherGreeb",
   "image": "fashion/purify/fathergreeb.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "dbreak": {
   "name": "DBreak",
@@ -107,46 +107,56 @@
  "tooomie": {
   "name": "tooomie",
   "image": "fashion/purify/tooomie.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "brodyy": {
   "name": "Brodyy",
   "image": "fashion/purify/brodyy.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "soloing": {
   "name": "Soloing",
   "image": "fashion/purify/soloing.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "mizushino": {
   "name": "Mizushino",
   "image": "fashion/purify/mizushino.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "xxmeb00ty": {
   "name": "XxMeB00ty",
   "image": "fashion/purify/xxmeb00ty.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "alcan": {
   "name": "Alcan",
   "image": "fashion/purify/alcan.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "fastfister": {
   "name": "FastFister",
   "image": "fashion/purify/fastfister.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "aj114": {
   "name": "AJ114",
   "image": "fashion/purify/aj114.png",
-  "updated": "2026-12-15"
+  "updated": "2026-12-27"
  },
  "codedheart": {
   "name": "Codedheart",
   "image": "fashion/purify/codedheart.png",
   "updated": "2026-12-06"
+ },
+ "kuta": {
+  "name": "Kuta",
+  "image": "fashion/purify/kuta.png",
+  "updated": "2026-12-27"
+ },
+ "holybroly": {
+  "name": "HolyBroly",
+  "image": "fashion/purify/holybroly.png",
+  "updated": "2026-12-27"
  }
 }

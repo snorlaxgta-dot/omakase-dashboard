@@ -2,7 +2,7 @@
  "guild": "Omakase",
  "server": "bera",
  "source": "https://mapleidle.gg/guild/bera/Omakase",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "members": [
   {
    "rank": 1,
@@ -10,8 +10,8 @@
    "class": "Shadower",
    "role": "",
    "level": 121,
-   "cp_text": "153AA 141T",
-   "cp": 153141,
+   "cp_text": "153AA 217T",
+   "cp": 153217,
    "scores": {
     "boss-battle": {
      "score": 245000000000,
@@ -194,8 +194,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 117,
-   "cp_text": "36AA 125T",
-   "cp": 36125
+   "cp_text": "39AA 113T",
+   "cp": 39113
   },
   {
    "rank": 6,
@@ -257,7 +257,7 @@
    "name": "Sere",
    "class": "Marksman",
    "role": "",
-   "level": 117,
+   "level": 118,
    "cp_text": "29AA 579T",
    "cp": 29579,
    "scores": {
@@ -313,8 +313,8 @@
    "class": "Marksman",
    "role": "",
    "level": 117,
-   "cp_text": "25AA 799T",
-   "cp": 25799,
+   "cp_text": "25AA 854T",
+   "cp": 25854,
    "scores": {
     "boss-battle": {
      "score": 119000000000,
@@ -401,6 +401,52 @@
   },
   {
    "rank": 12,
+   "name": "Churbz",
+   "class": "Night Lord",
+   "role": "",
+   "level": 117,
+   "cp_text": "24AA 47T",
+   "cp": 24047,
+   "scores": {
+    "boss-battle": {
+     "score": 135000000000,
+     "cp": "13AA",
+     "vs_all": "-1.3%",
+     "vs_class": "+0.9%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 970000000000,
+     "cp": "18AA",
+     "vs_all": "+78.6%",
+     "vs_class": "+84.4%",
+     "date": "Dec 13, 2026"
+    },
+    "guild-war": {
+     "score": 311000000000,
+     "cp": "17AA",
+     "vs_all": "+17.6%",
+     "vs_class": "+18.4%",
+     "date": "Dec 8, 2026"
+    },
+    "training": {
+     "score": 9400000,
+     "cp": "16AA",
+     "vs_all": "-7.9%",
+     "vs_class": "-3.2%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 66000000000000000,
+     "cp": "9.3AA",
+     "vs_all": "+7.8%",
+     "vs_class": "+19.4%",
+     "date": "Nov 18, 2026"
+    }
+   }
+  },
+  {
+   "rank": 13,
    "name": "Teslar",
    "class": "Night Lord",
    "role": "",
@@ -442,52 +488,6 @@
      "vs_all": "+82.7%",
      "vs_class": "+102.4%",
      "date": "Dec 2, 2026"
-    }
-   }
-  },
-  {
-   "rank": 13,
-   "name": "Churbz",
-   "class": "Night Lord",
-   "role": "",
-   "level": 117,
-   "cp_text": "23AA 438T",
-   "cp": 23438,
-   "scores": {
-    "boss-battle": {
-     "score": 135000000000,
-     "cp": "13AA",
-     "vs_all": "-1.3%",
-     "vs_class": "+0.9%",
-     "date": "Nov 26, 2026"
-    },
-    "conquest": {
-     "score": 970000000000,
-     "cp": "18AA",
-     "vs_all": "+78.6%",
-     "vs_class": "+84.4%",
-     "date": "Dec 13, 2026"
-    },
-    "guild-war": {
-     "score": 311000000000,
-     "cp": "17AA",
-     "vs_all": "+17.6%",
-     "vs_class": "+18.4%",
-     "date": "Dec 8, 2026"
-    },
-    "training": {
-     "score": 9400000,
-     "cp": "16AA",
-     "vs_all": "-7.9%",
-     "vs_class": "-3.2%",
-     "date": "Dec 3, 2026"
-    },
-    "world-boss": {
-     "score": 66000000000000000,
-     "cp": "9.3AA",
-     "vs_all": "+7.8%",
-     "vs_class": "+19.4%",
-     "date": "Nov 18, 2026"
     }
    }
   },
@@ -539,21 +539,12 @@
   },
   {
    "rank": 15,
-   "name": "Kvvothe",
-   "class": "Shadower",
-   "role": "",
-   "level": 117,
-   "cp_text": "20AA 544T",
-   "cp": 20544
-  },
-  {
-   "rank": 16,
    "name": "Harrygor",
    "class": "Paladin",
    "role": "",
    "level": 117,
-   "cp_text": "20AA 466T",
-   "cp": 20466,
+   "cp_text": "21AA 322T",
+   "cp": 21322,
    "scores": {
     "boss-battle": {
      "score": 110000000000,
@@ -593,13 +584,22 @@
    }
   },
   {
+   "rank": 16,
+   "name": "Kvvothe",
+   "class": "Shadower",
+   "role": "",
+   "level": 117,
+   "cp_text": "21AA 230T",
+   "cp": 21230
+  },
+  {
    "rank": 17,
    "name": "WabbiSabbi",
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "18AA 425T",
-   "cp": 18425
+   "cp_text": "19AA 36T",
+   "cp": 19036
   },
   {
    "rank": 18,
@@ -607,8 +607,8 @@
    "class": "Marksman",
    "role": "",
    "level": 116,
-   "cp_text": "17AA 549T",
-   "cp": 17549,
+   "cp_text": "18AA 139T",
+   "cp": 18139,
    "scores": {
     "boss-battle": {
      "score": 131000000000,
@@ -653,8 +653,8 @@
    "class": "Paladin",
    "role": "Leader",
    "level": 116,
-   "cp_text": "17AA 202T",
-   "cp": 17202,
+   "cp_text": "17AA 499T",
+   "cp": 17499,
    "scores": {
     "boss-battle": {
      "score": 132000000000,
@@ -699,8 +699,8 @@
    "class": "Night Lord",
    "role": "",
    "level": 116,
-   "cp_text": "14AA 107T",
-   "cp": 14107,
+   "cp_text": "14AA 404T",
+   "cp": 14404,
    "scores": {
     "boss-battle": {
      "score": 126000000000,
@@ -800,8 +800,8 @@
    "class": "Marksman",
    "role": "",
    "level": 115,
-   "cp_text": "11AA 509T",
-   "cp": 11509
+   "cp_text": "11AA 718T",
+   "cp": 11718
   },
   {
    "rank": 24,
@@ -855,8 +855,8 @@
    "class": "Fire/Poison Mage",
    "role": "",
    "level": 116,
-   "cp_text": "9AA 821T",
-   "cp": 9821,
+   "cp_text": "10AA 603T",
+   "cp": 10603,
    "scores": {
     "boss-battle": {
      "score": 96000000000,
@@ -901,8 +901,8 @@
    "class": "Dark Knight",
    "role": "",
    "level": 113,
-   "cp_text": "9AA 734T",
-   "cp": 9734
+   "cp_text": "9AA 738T",
+   "cp": 9738
   },
   {
    "rank": 27,
@@ -910,8 +910,8 @@
    "class": "Dark Knight",
    "role": "",
    "level": 115,
-   "cp_text": "9AA 67T",
-   "cp": 9067
+   "cp_text": "9AA 117T",
+   "cp": 9117
   },
   {
    "rank": 28,
@@ -919,27 +919,27 @@
    "class": "Ice/Lightning Mage",
    "role": "",
    "level": 114,
-   "cp_text": "4AA 235T",
-   "cp": 4235
+   "cp_text": "4AA 242T",
+   "cp": 4242
   },
   {
    "rank": 29,
-   "name": "delsonpls",
-   "class": "Bishop",
-   "role": "",
-   "level": 115,
-   "cp_text": "3AA 469T",
-   "cp": 3469
-  },
-  {
-   "rank": 30,
    "name": "XSIV",
    "class": "Shadower",
    "role": "",
    "level": 114,
-   "cp_text": "3AA 331T",
-   "cp": 3331
+   "cp_text": "3AA 549T",
+   "cp": 3549
+  },
+  {
+   "rank": 30,
+   "name": "delsonpls",
+   "class": "Bishop",
+   "role": "",
+   "level": 115,
+   "cp_text": "3AA 471T",
+   "cp": 3471
   }
  ],
- "page_hash": "f88357168f03e1ba2e706dc50503186ea3001ade8c016f5e0d9fd5e60644fc29"
+ "page_hash": "441c00a0b3ef034d4000b353d4d54124f6bff59b296bd402612654747b1419a0"
 }

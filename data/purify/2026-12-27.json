@@ -1,0 +1,193 @@
+{
+ "guild": "Purify",
+ "server": "bera",
+ "source": "https://mapleidle.gg/guild/bera/Purify",
+ "updated": "2026-12-27",
+ "members": [
+  {
+   "rank": 1,
+   "name": "DBreak",
+   "class": "Dark Knight",
+   "role": "",
+   "level": 113,
+   "cp_text": "1AA 493T",
+   "cp": 1493,
+   "scores": {
+    "boss-battle": {
+     "score": 31000000000,
+     "cp": "949T",
+     "vs_all": "-11.0%",
+     "vs_class": "-6.5%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 114000000000,
+     "cp": "1.1AA",
+     "vs_all": "+4.3%",
+     "vs_class": "+12.0%",
+     "date": "Nov 29, 2026"
+    },
+    "guild-war": {
+     "score": 68000000000,
+     "cp": "1.2AA",
+     "vs_all": "+4.2%",
+     "vs_class": "+6.7%",
+     "date": "Dec 15, 2026"
+    },
+    "training": {
+     "score": 7200000,
+     "cp": "1.4AA",
+     "vs_all": "+21.5%",
+     "vs_class": "+24.7%",
+     "date": "Dec 17, 2026"
+    },
+    "world-boss": {
+     "score": 7900000000000000,
+     "cp": "1.1AA",
+     "vs_all": "+28.7%",
+     "vs_class": "+43.9%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "name": "NiteShadower",
+   "class": "Shadower",
+   "role": "",
+   "level": 113,
+   "cp_text": "1AA 304T",
+   "cp": 1304,
+   "scores": {
+    "boss-battle": {
+     "score": 50000000000,
+     "cp": "944T",
+     "vs_all": "+43.3%",
+     "vs_class": "+45.9%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 143000000000,
+     "cp": "1.3AA",
+     "vs_all": "+17.5%",
+     "vs_class": "+23.9%",
+     "date": "Dec 20, 2026"
+    },
+    "guild-war": {
+     "score": 91000000000,
+     "cp": "1.3AA",
+     "vs_all": "+36.5%",
+     "vs_class": "+36.8%",
+     "date": "Dec 15, 2026"
+    },
+    "training": {
+     "score": 6400000,
+     "cp": "1.3AA",
+     "vs_all": "+9.1%",
+     "vs_class": "+32.8%",
+     "date": "Dec 17, 2026"
+    },
+    "world-boss": {
+     "score": 8300000000000001,
+     "cp": "1.1AA",
+     "vs_all": "+39.1%",
+     "vs_class": "+54.6%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "name": "zerofear",
+   "class": "Buccaneer",
+   "role": "",
+   "level": 112,
+   "cp_text": "1AA 158T",
+   "cp": 1158,
+   "scores": {
+    "boss-battle": {
+     "score": 18000000000,
+     "cp": "567T",
+     "vs_all": "-32.3%",
+     "vs_class": "-37.1%",
+     "date": "Nov 26, 2026"
+    },
+    "conquest": {
+     "score": 71000000000,
+     "cp": "1.2AA",
+     "vs_all": "-37.5%",
+     "vs_class": "-39.3%",
+     "date": "Dec 20, 2026"
+    },
+    "guild-war": {
+     "score": 64000000000,
+     "cp": "1.1AA",
+     "vs_all": "+3.1%",
+     "vs_class": "+2.0%",
+     "date": "Dec 15, 2026"
+    },
+    "training": {
+     "score": 6000000,
+     "cp": "765T",
+     "vs_all": "+15.2%",
+     "vs_class": "+14.1%",
+     "date": "Dec 3, 2026"
+    },
+    "world-boss": {
+     "score": 3200000000000000,
+     "cp": "740T",
+     "vs_all": "-17.8%",
+     "vs_class": "-31.8%",
+     "date": "Dec 2, 2026"
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "name": "HolyBroly",
+   "class": "Bishop",
+   "role": "Leader",
+   "level": 106,
+   "cp_text": "100T 786B",
+   "cp": 100,
+   "scores": {
+    "boss-battle": {
+     "score": 11000000000,
+     "cp": "24T",
+     "vs_all": "+99.9%",
+     "vs_class": "+105.9%",
+     "date": "Sep 3, 2026"
+    },
+    "conquest": {
+     "score": 46000000000,
+     "cp": "98T",
+     "vs_all": "+63.7%",
+     "vs_class": "+63.7%",
+     "date": "Oct 18, 2026"
+    },
+    "guild-war": {
+     "score": 21000000000,
+     "cp": "97T",
+     "vs_all": "+28.2%",
+     "vs_class": "+28.4%",
+     "date": "Oct 6, 2026"
+    },
+    "training": {
+     "score": 5800000,
+     "cp": "56T",
+     "vs_all": "+93.9%",
+     "vs_class": "+101.2%",
+     "date": "Sep 24, 2026"
+    },
+    "world-boss": {
+     "score": 668000000000000,
+     "cp": "90T",
+     "vs_all": "+67.2%",
+     "vs_class": "+68.2%",
+     "date": "Oct 4, 2026"
+    }
+   }
+  }
+ ],
+ "page_hash": "3b191e1efab3de3994364cbe746eb63dde9e8b69c51fe7f39f715c708e77d986"
+}
